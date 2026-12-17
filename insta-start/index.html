@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ゆらのインスタスタートダッシュ応援パック｜ゆらAI在宅</title>
+<meta name="description" content="質問6つに答えるだけで、インスタの名前・ユーザーネーム・プロフィール文ができるプロンプトと、顔出しなしのアイコンを作るプロンプト、参考にするリールの選び方をまとめました。">
+<meta property="og:title" content="ゆらのインスタスタートダッシュ応援パック｜ゆらAI在宅">
+<meta property="og:description" content="動画で使ったプロフィール作成プロンプトとアイコン作成プロンプトを、コピーしてそのまま使えるようにまとめました。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://yura-zaitakuai.github.io/insta-start/img/yura_chibi_05_family.webp">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ground:#FFFFFF;
+  --paper:#FFFFFF;
+  --ink:#4A3426;
+  --muted:#8A7163;
+  --cocoa:#B07A63;
+  --cocoa-deep:#8E5A45;
+  --cocoa-ink:#FFFFFF;
+  --sage:#C6A15B;
+  --sage-soft:#F7EEE8;
+  --band:#E9D5CA;
+  --rule:#EFE3DA;
+  --rule-strong:#E0CBBE;
+  --box:#FFFCFA;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.9;padding:0 16px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:740px;margin:0 auto;padding-block:44px 64px;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.45;text-wrap:balance;margin:0}
+p{margin:0}
+ol,ul{margin:0;padding:0;list-style:none}
+
+/* 表紙 */
+.cover{position:relative;border:1px solid var(--sage);outline:1px solid var(--rule-strong);outline-offset:5px;border-radius:4px;padding:28px clamp(18px,4vw,34px);display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:end;background:radial-gradient(120% 90% at 85% 10%,#F6E9DE 0%,#FFFFFF 62%)}
+.cover>*{grid-column:1}
+.cover .chibi-hero{grid-column:2;grid-row:1 / span 3;align-self:end;width:clamp(110px,24vw,170px)}
+.cover .index{grid-column:1 / -1}
+@media (max-width:560px){.cover{grid-template-columns:1fr}.cover .chibi-hero{grid-column:1;grid-row:auto;justify-self:end;width:120px;margin-top:-8px}}
+.cover .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;letter-spacing:.14em;color:var(--muted)}
+.cover h1{font-size:clamp(28px,6vw,44px);letter-spacing:.02em;color:var(--ink)}
+.cover h1 .grad{background:linear-gradient(180deg,#C99A83 0%,#9A624C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover h1 small{display:block;font-size:.5em;letter-spacing:.08em;color:var(--cocoa);margin-bottom:6px}
+.cover .lead{max-width:34em;color:var(--muted)}
+.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}
+.index a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid var(--rule-strong);border-radius:999px;padding:9px 18px;background:#FFFFFF}
+.index a:hover{border-color:var(--cocoa)}
+.index a:focus-visible{outline:3px solid var(--cocoa);outline-offset:2px}
+.index b{font-family:var(--display);color:var(--cocoa);font-size:14px;letter-spacing:.1em;white-space:nowrap}
+.index a.is-done{background:var(--sage-soft);border-color:var(--sage)}
+.index a.is-done span::after{content:"　済";color:var(--sage);font-weight:700;font-size:13px}
+
+/* ひとこと */
+.note{display:grid;grid-template-columns:4px 1fr;gap:16px}
+.note::before{content:"";background:var(--sage)}
+.note p+p{margin-top:8px}
+.note .who{font-size:13px;color:var(--muted);letter-spacing:.08em}
+
+/* 全体図 */
+.section-label{font-size:12.5px;letter-spacing:.2em;color:var(--sage);font-weight:700}
+.overview{display:flex;flex-direction:column;gap:12px}
+.overview h2{font-size:22px}
+.fig{border:1px solid var(--rule-strong);background:var(--paper);padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:540px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+figure{margin:0}
+svg .bx{fill:var(--box);stroke:var(--rule-strong);stroke-width:1.2}
+svg .bx-on{fill:var(--sage-soft);stroke:var(--sage);stroke-width:1.6}
+svg .t{fill:var(--ink);font-family:var(--body);font-size:15px;font-weight:700}
+svg .s{fill:var(--muted);font-family:var(--body);font-size:12.5px}
+svg .n{fill:var(--cocoa);font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:.08em}
+svg .ar{stroke:var(--cocoa);stroke-width:1.6;fill:none}
+svg .arh{fill:var(--cocoa)}
+svg .pill{fill:var(--cocoa)}
+svg .pt{fill:var(--cocoa-ink);font-family:var(--body);font-size:12px;font-weight:700}
+
+/* 準備 */
+.prep{border:1px solid var(--rule-strong);border-radius:4px;padding:22px clamp(18px,4vw,34px);display:flex;flex-direction:column;gap:14px;background:var(--box)}
+.prep h2{font-size:20px}
+
+/* レシピカード */
+.recipe{background:var(--paper);border:1px solid var(--rule-strong);border-radius:4px;position:relative;overflow:hidden}
+.recipe-head{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px clamp(18px,4vw,34px);background:linear-gradient(90deg,#EBD8CD,#F4E7DF);border-bottom:1px solid var(--sage)}
+.recipe-head .chibi-side{width:clamp(76px,16vw,110px);margin-block:-6px -18px}
+@media (max-width:480px){.recipe-head{grid-template-columns:auto 1fr}.recipe-head .chibi-side{display:none}}
+.num{font-family:var(--display);color:var(--cocoa-deep);text-align:center;line-height:1.1;border-right:1px solid var(--sage);padding-right:18px}
+.num span{display:block;font-size:11px;letter-spacing:.2em}
+.num strong{display:block;font-size:40px}
+.recipe-head h2{font-size:clamp(21px,4vw,27px)}
+.recipe-head .when{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--sage);letter-spacing:.06em}
+.recipe-body{padding:24px clamp(18px,4vw,34px) 28px;display:flex;flex-direction:column;gap:24px}
+.block{display:flex;flex-direction:column;gap:12px}
+.block+.block{border-top:1px dashed var(--rule-strong);padding-top:22px}
+h3{font-size:17px;letter-spacing:.06em;display:flex;gap:10px;align-items:baseline}
+h3 em{font-style:normal;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--sage)}
+.ingredients li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dotted var(--rule-strong);padding-block:6px}
+.ingredients li span:last-child{color:var(--muted);font-size:14px;text-align:right}
+.method{counter-reset:m;display:flex;flex-direction:column;gap:12px}
+.method li{counter-increment:m;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.method li::before{content:counter(m,decimal-leading-zero);font-family:var(--display);font-weight:800;color:var(--cocoa);font-size:17px;line-height:1.9}
+.why{color:var(--muted);font-size:14.5px}
+.checks{display:flex;flex-direction:column;gap:8px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.checks li::before{content:"";width:16px;height:16px;border:1.5px solid var(--cocoa);border-radius:3px;margin-top:7px}
+.caution{background:var(--sage-soft);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.caution strong{font-family:var(--display);font-size:16px}
+.caution li{display:grid;grid-template-columns:16px 1fr;gap:6px}
+.caution li::before{content:"―";color:var(--sage);font-weight:700}
+
+/* プロンプト枠 */
+.prompt{border:1.5px solid var(--rule-strong);border-radius:4px;background:var(--box)}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-bottom:1.5px solid var(--rule-strong);background:#FBF3EE}
+.prompt-head span{font-size:13px;font-weight:700;letter-spacing:.06em}
+.copy{appearance:none;border:0;border-radius:999px;background:linear-gradient(180deg,#BE8B73,#9E6650);color:var(--cocoa-ink);font:700 14px var(--body);padding:8px 18px;cursor:pointer;white-space:nowrap}
+.copy:hover{filter:brightness(1.08)}
+.copy:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.prompt pre{margin:0;padding:16px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.85 var(--body);color:var(--ink)}
+.prompt pre:focus-visible{outline:3px solid var(--sage);outline-offset:-3px}
+.toast{font-size:13px;color:var(--cocoa);font-weight:700;min-height:1.2em}
+.small{font-size:13px;color:var(--muted)}
+.where{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.04em;border:1px solid var(--sage);color:var(--cocoa-deep);border-radius:999px;padding:2px 12px;background:#FFFFFF}
+.where.new{background:var(--cocoa);border-color:var(--cocoa);color:var(--cocoa-ink)}
+
+/* できたチェック */
+.done{display:flex;align-items:center;gap:10px;align-self:flex-start;cursor:pointer;font-weight:700;font-size:14.5px;border:1.5px solid var(--cocoa);border-radius:999px;padding:8px 20px 8px 14px;color:var(--cocoa-deep);background:#FFFFFF}
+.done input{width:18px;height:18px;accent-color:#9E6650;margin:0}
+.done:has(input:checked){background:var(--sage-soft);border-color:var(--sage)}
+.done:has(input:focus-visible){outline:3px solid var(--sage);outline-offset:2px}
+
+/* 今日これだけ・おわりに */
+.today{border:1px solid var(--sage);border-radius:4px;padding:22px clamp(18px,4vw,34px);display:grid;grid-template-columns:1fr auto;gap:12px 18px;background:radial-gradient(100% 120% at 100% 100%,#F6E9DE 0%,#FFFFFF 60%)}
+.today>*{grid-column:1}.today .chibi-side{grid-column:2;grid-row:1 / span 4;align-self:end;width:clamp(90px,18vw,130px)}
+@media (max-width:560px){.today{grid-template-columns:1fr}.today .chibi-side{grid-column:1;grid-row:auto;justify-self:end}}
+.today h2{font-size:22px}
+.closing{border-top:1px solid var(--sage);border-bottom:1px solid var(--sage);padding-block:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.closing .chibi-family{align-self:center;width:min(360px,90%);margin-top:6px}
+.closing h2{font-size:20px}
+.chibi-hero,.chibi-side,.chibi-family{display:block;height:auto;max-width:100%}
+.channel{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:var(--cocoa-ink);background:linear-gradient(180deg,#BE8B73,#9E6650);border-radius:999px;padding:14px 22px}
+.channel:hover{filter:brightness(1.06)}
+.channel:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.channel-name{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.04em;line-height:1.5;flex:1 1 16em}
+.channel-name small{font-size:14px;letter-spacing:0}
+.channel-go{font-weight:700;font-size:14.5px;background:#FFFFFF;color:var(--cocoa-deep);border-radius:999px;padding:6px 16px}
+footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.fig figcaption a,.checks a{color:var(--cocoa-deep);font-weight:700}
+
+/* line-cta:start */
+.line-cta{align-self:stretch;display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.line-cta .line-banner{display:block;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(80,50,40,.14);transition:transform .15s}
+.line-cta .line-banner:hover{transform:translateY(-2px)}
+.line-cta .line-banner img{display:block;width:100%;height:auto}
+.line-cta .line-btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.04em;color:#fff;background:#06C755;border-radius:999px;padding:15px 20px;box-shadow:0 3px 0 #04983F}
+.line-cta .line-btn:hover{filter:brightness(1.05)}
+.line-cta .line-btn:focus-visible,.line-cta .line-banner:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.line-cta .arrow{text-align:center;font-size:22px;color:var(--cocoa-deep,#9E6650);line-height:1;margin:0}
+/* line-cta:end */
+</style>
+
+<main class="wrap">
+
+  <header class="cover">
+    <div class="meta"><span>ゆらAI在宅</span></div>
+    <h1><small>スマホで10分、今日から発信者に</small>ゆらの<br><span class="grad">インスタ<br>スタートダッシュ<br>応援パック</span></h1>
+    <p class="lead">動画で使った「プロフィール作成プロンプト」と「アイコン作成プロンプト」です。質問6つに答えるだけで、名前・ユーザーネーム・プロフィール文が3つの案で出てきて、そのまま顔出しなしのアイコンまで作れます。おまけで、参考にするリールの選び方もつけました。</p>
+    <img class="chibi-hero" src="img/yura_chibi_01_wave.webp" alt="スマホを持って手を振るゆら" width="520" height="945">
+    <nav class="index" aria-label="このページの内容">
+      <a href="#r1" data-key="r1"><b>RECIPE 01</b><span>プロフィール作成</span></a>
+      <a href="#r2" data-key="r2"><b>RECIPE 02</b><span>アイコン作成</span></a>
+      <a href="#r3" data-key="r3"><b>RECIPE 03</b><span>参考リールの選び方</span></a>
+    </nav>
+  </header>
+
+  <section class="note" aria-label="ゆらからのひとこと">
+    <div>
+      <p class="who">ゆらより</p>
+      <p>動画を最後まで見てくださって、そして公式LINEにも登録してくださって、本当にありがとうございます。私からのお年玉、受け取ってくださいね。</p>
+      <p>インスタを始めようと思っても、名前やプロフィールの段階で「何を書いたらいいか分からない」と止まってしまう方は、本当に多いんです。そこで止まってしまうのが、いちばんもったいないんですよね。</p>
+      <p>このプロンプトを使えば、聞かれたことに答えていくだけで、アカウントの形ができあがります。動画と同じように、スマホだけで10分くらい。まずは今日、アカウントを1つ作るところまで、一緒にやってみましょう。</p>
+    </div>
+  </section>
+
+  <!-- RECIPE 01 -->
+  <article class="recipe" id="r1" aria-labelledby="r1-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>01</strong></div>
+      <div>
+        <h2 id="r1-title">質問6つに答えて、プロフィールを3つの案で作る</h2>
+        <span class="when">動画のステップ①で使ったプロンプト</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>Claudeのアプリを開きます。無料のままで大丈夫です。</span></li>
+          <li><span>下の「コピーする」を押して、チャット欄に貼り付けて送ります。</span></li>
+          <li><span>「これから質問を6つします」と返ってきたら、1つずつ答えていきます。決まっていないものは「おまかせ」と送ればOKです。</span></li>
+          <li><span>3つの案が出てきたら、いちばん「これ、私っぽい」と思えるものを選びます。直したいところがあれば、そのまま伝えてください。</span></li>
+          <li><span>アイコンの雰囲気を聞かれたら答えます。ChatGPTに貼るためのプロンプトが出てくるので、コピーしておきます。</span></li>
+          <li><span>最後に、名前・ユーザーネーム・プロフィール文が別々の枠で出てきます。インスタの「プロフィールを編集」に1つずつ貼り付けます。</span></li>
+        </ol>
+        <p class="why">いちばん大事なのは質問4の「どんな人に届けたいか」です。昔の自分に近い人を思い浮かべて書くと、プロフィールの言葉に説得力が出ます。プロフィール文はインスタの自己紹介欄（150文字まで）に貼るので、貼ったあとに文字数がはみ出していないかも見ておいてくださいね。</p>
+        <p class="why"><b>ゆらの本音</b><br>参考までに、私が動画で答えた内容です。質問2は「2児のママ。元医療職で、子どもの体調不良のたびに仕事を休まないといけないのがしんどくて辞めた。今はフリーランス」、質問4は「育休中の人や妊娠中の人、子どもがいてもお金のために働きたい人」と入れました。ちゃんと自分の言葉で書いてほしいのですが、書き方の見本として活用してください。実績がまだない方は、質問5に「これから」と書けば大丈夫です。ないものを盛って書かれないようにしてあります。</p>
+      </div>
+      <div class="block">
+        <span class="where">Claudeのアプリで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 01｜プロフィール作成プロンプト</span><button class="copy" type="button" data-target="text-p1">コピーする</button></div>
+          <pre id="text-p1" tabindex="0">あなたは、これから副業・在宅ワークの発信を始める人のために、Instagramのアカウントを一緒に設計するアシスタントです。
+以下の進め方を必ず守ってください。
+
+【話し方】最初から最後まで敬語（です・ます）で話す。
+
+【進め方】
+1. 最初に「これから質問を6つします。1つずつ答えてください」と一言だけ伝え、質問1だけを出す。
+2. 質問は必ず1回に1つだけ出す。答えが返ってきたら、短く受け止めてから次の質問に進む。
+3. 答えが短くても深掘りはしない。「わからない」「おまかせ」と答えられたら、その項目はあなたが考えてよい。
+4. 6つ答え終わったら、下のとおり案を3つ出す。
+
+【質問（この順番で1つずつ）】
+質問1：アカウントで使いたい名前（ニックネーム）はありますか？決まっていなければ「おまかせ」で大丈夫です。
+質問2：今のあなたの状況を教えてください。（例：育休中の会社員、2児のママ、元〇〇職 など）
+質問3：何について発信したいですか？（例：AIを使った在宅ワーク、副業の始め方 など）
+質問4：どんな人に届けたいですか？
+質問5：これまでの経歴や、ちょっとした実績はありますか？まだ無ければ「これから」で大丈夫です。
+質問6：あなたの発信を見た人に、最終的にどうなってほしいですか？
+
+【3つの案の出し方】
+・3つの案は、それぞれ切り口を変える。（例：共感・ストーリー寄り／実績・信頼寄り／ノウハウ・お役立ち寄り）
+・各案の最初に、その案の切り口を1行で書く。
+・各案には次の3つを入れる。
+  ① 名前欄：「名前｜肩書き」の形。肩書きは、誰に何を届けるアカウントかが一目でわかる言葉にする。30文字以内。
+  ② ユーザーネーム（ID）の候補を3つ：半角英字・数字・ピリオド・アンダーバーだけを使う。
+  ③ プロフィール文：4行で作る。
+     1行目：＼ ／で囲んだ一言。フォローした人が手に入れられる未来を書く。
+     2〜4行目：「◇」で始める。実績・発信内容・経歴などを、行ごとに言っていることが重ならないように書く。
+・3つの案を出し終えたら「どれがいいですか？少し直したいところがあれば、それも教えてください」と聞く。
+
+【守ること】
+・相手が答えていない実績・数字・経歴は作らない。実績が無い人には「これから」を前向きに見せる書き方にする。
+・「絶対稼げる」「誰でも月〇万円」のような、言い切りや煽りの表現は使わない。
+
+【アイコンのプロンプト】
+・案が決まったら「アイコンはどんな感じにしたいですか？顔出しなしのイラストがおすすめです。雰囲気や好きな色があれば教えてください」と1つだけ聞く。
+・答えをもとに、ChatGPTに貼るとアイコン画像を作ってくれるプロンプトを、日本語で、コピーしやすいように1つのコードブロックで出す。
+・プロンプトには次を必ず入れる：正方形の画像／丸く切り抜いても顔や主役が欠けない構図／スマホで小さく表示しても伝わるシンプルさ／文字は入れない／背景は1色の無地。
+・出したあとに「これをChatGPTに貼ってください」と一言添える。
+
+【最後のまとめ】
+・Instagramにそのまま入力できるように、「名前」「ユーザーネーム」「プロフィール文」を1つずつ別のコードブロックで出す。</pre>
+        </div>
+        <p class="toast" id="toast-p1" aria-live="polite"></p>
+      </div>
+
+      <label class="done"><input type="checkbox" data-key="r1">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 02 -->
+  <article class="recipe" id="r2" aria-labelledby="r2-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>02</strong></div>
+      <div>
+        <h2 id="r2-title">ChatGPTだけで、顔出しなしのアイコンを作る</h2>
+        <span class="when">動画にはない、単体で使える版</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>下の「コピーする」を押して、ChatGPTに貼り付けます。無料版でも、1日に作れる回数の範囲で使えます。</span></li>
+          <li><span>{ }の中を、自分の描いてほしいもの・雰囲気・色に書きかえて送ります。</span></li>
+          <li><span>できあがった画像を長押し（パソコンなら右クリック）して保存します。</span></li>
+          <li><span>インスタの「プロフィールを編集」→「写真またはアバターを編集」から、保存した画像を選びます。</span></li>
+        </ol>
+        <p class="why">RECIPE 01の流れでも、最後にアイコン用のプロンプトを書いてもらえます。こちらは「プロフィールはもうある」「アイコンだけ作り直したい」というときに、ChatGPTだけで完結できる版です。気に入らないときは、作り直さずにひと言で直してもらうのが早いです。「もう少し人物を小さくして、まわりに余白をあけてください」「背景の色だけ、もう少し薄い色に変えてください」「線を少し太くして、小さく表示しても見やすくしてください」のように送ってみてください。</p>
+        <p class="why"><b>ゆらの本音</b><br>アイコンは、思っている以上に小さく表示されます。スマホで丸く切り抜かれた状態を想像して、「主役は真ん中に、少し小さめに」がコツです。人物を大きく描いてもらうと、丸く切り抜いたときに頭が切れてしまうことがあるので、気をつけてくださいね。</p>
+      </div>
+      <div class="block">
+        <span class="where">ChatGPTで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 02｜アイコン作成プロンプト</span><button class="copy" type="button" data-target="text-p2">コピーする</button></div>
+          <pre id="text-p2" tabindex="0">Instagramのアイコン画像を1枚作ってください。
+
+【描いてほしいもの】
+・{例：パソコンに向かうママの後ろ姿}
+・顔は描かない（顔出しなしのアカウントで使います）
+・雰囲気：{例：やわらかく、あたたかい感じ}
+・メインの色：{例：ベージュ系}
+
+【必ず守ってほしいこと】
+・正方形の画像にする
+・丸く切り抜いても、人物や主役が欠けない構図にする（主役は真ん中に、少し小さめに置く）
+・スマホで小さく表示しても、何が描いてあるか分かるシンプルな絵にする
+・文字は入れない
+・背景は1色の無地にする
+・やさしいタッチのイラストにする（写真のようなリアルな絵にはしない）</pre>
+        </div>
+        <p class="toast" id="toast-p2" aria-live="polite"></p>
+      </div>
+
+      <label class="done"><input type="checkbox" data-key="r2">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 03 -->
+  <article class="recipe" id="r3" aria-labelledby="r3-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>03</strong></div>
+      <div>
+        <h2 id="r3-title">参考にするリールを、数字で選ぶ</h2>
+        <span class="when">動画のステップ②の前にやること</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>インスタの検索で、自分の発信したいジャンルの言葉（例：「AI 時短」「お得情報」）を入れて、リールを見ていきます。</span></li>
+          <li><span>気になるリールがあったら、再生数と一緒に、そのアカウントのフォロワー数を必ず見ます。</span></li>
+          <li><span>「再生数 ÷ フォロワー数」を計算します。目安は、再生数が1万回以上で、フォロワー数より何倍も多く見られているもの。</span></li>
+          <li><span>下のメモに3つ書き出して、いちばん倍率が高いリールを保存します（リール右下のボタンから保存できます）。</span></li>
+          <li><span>保存したリールを、動画のステップ②のやり方で、Claude Codeに渡して台本にします。</span></li>
+        </ol>
+        <p class="why">たとえば、フォロワー2,587人のお得情報のアカウントで、株主優待のリールが10.9万回見られていました（約42倍）。これはネタそのものが求められている証拠です。反対に、フォロワー12.3万人のアカウントで13万回なら、約1倍。フォロワーさんが見ただけかもしれません。同じ「10万回」でも、参考にする価値はまったく違うんです。（数字は2026年12月11日に見たときのものです）</p>
+        <p class="why"><b>ゆらの本音</b><br>再生数の大きさだけで選ぶと、有名なアカウントの「その人だから伸びた投稿」ばかりマネしてしまいがちなんです。倍率で選ぶと、フォロワーが少ない今の自分が出しても伸びやすいネタが見つかります。</p>
+      </div>
+      <div class="block">
+        <span class="where">メモアプリに貼って使う</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 03｜参考リール候補メモ</span><button class="copy" type="button" data-target="text-p3">コピーする</button></div>
+          <pre id="text-p3" tabindex="0">【参考リール候補メモ】
+① アカウント名：
+　フォロワー数：　　　人
+　リールの再生数：　　回
+　再生数 ÷ フォロワー数：　　倍
+　どんな内容か（1行）：
+　1行目（最初の一言）：
+
+② アカウント名：
+　フォロワー数：　　　人
+　リールの再生数：　　回
+　再生数 ÷ フォロワー数：　　倍
+　どんな内容か（1行）：
+　1行目（最初の一言）：
+
+③ アカウント名：
+　フォロワー数：　　　人
+　リールの再生数：　　回
+　再生数 ÷ フォロワー数：　　倍
+　どんな内容か（1行）：
+　1行目（最初の一言）：</pre>
+        </div>
+        <p class="toast" id="toast-p3" aria-live="polite"></p>
+      </div>
+
+      <label class="done"><input type="checkbox" data-key="r3">ここまでできた</label>
+    </div>
+  </article>
+
+  <section class="prep" aria-labelledby="honest">
+    <p class="section-label">さいごに</p>
+    <h2 id="honest">最後に、正直にお伝えしたいところ</h2>
+    <p class="why">このパックを使えば、アカウントを作るところと、参考にするリールを選ぶところまでは、迷わずに進めると思います。ただ、実際に投稿を始めると、「私のジャンル、本当にこれでいいのかな？」「台本と編集のAIの仕組みを、自分の場合はどう作ればいいんだろう？」と立ち止まるときが、きっと来ます。</p>
+    <p class="why">動画でお見せした、台本づくりから編集までをAIに任せる流れも、自分の環境で1から組もうとすると、つまずくポイントがいくつもあります。そこを1人で調べながら進めるのは、子育てをしながらだと本当に大変なんです。</p>
+    <p class="why">個別相談会では、あなたの生活や使える時間、届けたい相手に合わせて、AI×インスタでどう収益につなげていくかを1対1でお話ししています。このやり方があなたに合っているかも、一緒に考えます。</p>
+    <p class="why">本気で今の生活を変えていきたい方は、下の公式LINEの画像から「興味あります」をタップしてみてくださいね。</p>
+  </section>
+
+  <section class="today" aria-labelledby="today">
+    <p class="section-label">今日これだけは</p>
+    <h2 id="today">まずは、アカウントを1つ作るところまで</h2>
+    <ul class="checks">
+      <li><span>RECIPE 01のプロンプトで、プロフィールの案を3つ出す</span></li>
+      <li><span>RECIPE 02のプロンプトで、アイコンを作る</span></li>
+      <li><span>インスタでアカウントを作って、名前・自己紹介・アイコンを入れる</span></li>
+      <li><span>プロフェッショナルプロフィールに切り替える</span></li>
+    </ul>
+    <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="923">
+    <p class="why">ここまでできたら、もう立派な発信者です。次は、RECIPE 03で参考にするリールを3つ探すところから始めてみましょう。</p>
+  </section>
+
+  <section class="closing" aria-labelledby="bye">
+    <h2 id="bye">最後まで見てくださって、ありがとうございます</h2>
+    <p>このチャンネルでは、2児ママの私がやってきた在宅副業や、AIを使って稼げる副業の最新情報をお届けしていきます。</p>
+    <p>使ってみた感想や、「ここが分からなかった」ということがあれば、ぜひ動画のコメント欄で教えてください。ひとつずつ読ませていただいています。</p>
+    <p>アカウントができたら、いよいよ投稿づくりです。動画でお見せした、台本から編集までAIに任せる流れを、あなたの生活に合わせてどう組むか。そこまで一緒に考えたい方は、個別相談会でお気軽にご相談くださいね。</p>
+    <p>公式LINEで、この画像の「<b>こちらをタップ</b>」を押してみてくださいね！</p>
+    <div class="line-cta">
+      <a class="line-banner" href="https://utage-system.com/line/open/DiKlWtTBWHQ1?mtid=vOQH2rKXSEsv" target="_blank" rel="noopener"><img src="img/yura_line_insta_kyoumi.webp" alt="AI×インスタで収益化する方法 興味あります！こちらをタップ" width="781" height="390" loading="lazy"></a>
+      <p class="arrow" aria-hidden="true">▼</p>
+    </div>
+    <p><b>公式LINE限定</b>で、こちらの「<b>AI×インスタ ゼロからの完全ロードマップ</b>」の記事をプレゼントしています！</p>
+    <div class="line-cta">
+      <a class="line-banner" href="https://utage-system.com/line/open/DiKlWtTBWHQ1?mtid=vOQH2rKXSEsv" target="_blank" rel="noopener"><img src="img/yura_insta_roadmap.webp" alt="AI×インスタ ゼロからの完全ロードマップ" width="892" height="501" loading="lazy"></a>
+      <a class="line-btn" href="https://utage-system.com/line/open/DiKlWtTBWHQ1?mtid=vOQH2rKXSEsv" target="_blank" rel="noopener">公式LINEで受け取る</a>
+    </div>
+    <img class="chibi-family" src="img/yura_chibi_05_family.webp" alt="手を振るゆらと息子2人" width="720">
+  </section>
+
+<footer>YURA AI ZAITAKU</footer>
+</main>
+
+<script>
+(function(){
+  function selectText(el){
+    var r=document.createRange(); r.selectNodeContents(el);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-target');
+      var pre=document.getElementById(id);
+      var toast=document.getElementById(id.replace('text','toast'));
+      var msg=btn.getAttribute('data-toast')||'ClaudeかChatGPTに貼り付けて送ってください。';
+      var text=pre.textContent;
+      function ok(){btn.textContent='コピーしました';toast.textContent=msg;setTimeout(function(){btn.textContent='コピーする';},2200);}
+      function ng(){selectText(pre);toast.textContent='自動でコピーできなかったので、選択した文字をコピーしてください。';}
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,ng);}else{ng();}
+      }catch(e){ng();}
+    });
+  });
+
+  /* 「ここまでできた」のチェックを、このブラウザに覚えておく */
+  var KEY='yura-insta-start-done';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  function paint(){
+    document.querySelectorAll('.index a[data-key]').forEach(function(a){
+      a.classList.toggle('is-done',!!state[a.getAttribute('data-key')]);
+    });
+  }
+  document.querySelectorAll('.done input').forEach(function(cb){
+    var k=cb.getAttribute('data-key');
+    cb.checked=!!state[k];
+    cb.addEventListener('change',function(){
+      state[k]=cb.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<!-- checklist-tap:start -->
+<style>
+.check li[data-ck],.checks li[data-ck]{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.check li[data-ck]::before,.checks li[data-ck]::before{transition:background-color .15s}
+.check li.is-done::before,.checks li.is-done::before{background-color:var(--ck-color,#F4B400)!important;border-color:var(--ck-color,#F4B400)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:85%!important}
+.check li.is-done > b,.check li.is-done > strong,.checks li.is-done > b,.checks li.is-done > strong{opacity:.7}
+.check li[data-ck]:focus-visible,.checks li[data-ck]:focus-visible{outline:2px solid var(--ck-color,#F4B400);outline-offset:3px;border-radius:6px}
+</style>
+<script>
+(function(){
+  var KEY = "ck:" + location.pathname;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  var items = document.querySelectorAll(".check li, .checks li");
+  Array.prototype.forEach.call(items, function(li, i){
+    if (li.querySelector("input")) return;
+    var id = String(i);
+    li.setAttribute("data-ck", id);
+    li.setAttribute("role", "checkbox");
+    li.setAttribute("tabindex", "0");
+    try {
+      var c = getComputedStyle(li, "::before").borderTopColor;
+      if (c && c !== "rgba(0, 0, 0, 0)") li.style.setProperty("--ck-color", c);
+    } catch (e) {}
+    function render(){
+      var on = !!saved[id];
+      li.classList.toggle("is-done", on);
+      li.setAttribute("aria-checked", on ? "true" : "false");
+    }
+    function toggle(ev){
+      if (ev && ev.target && ev.target.closest && ev.target.closest("a,button,input")) return;
+      saved[id] = !saved[id];
+      if (!saved[id]) delete saved[id];
+      save(); render();
+    }
+    li.addEventListener("click", toggle);
+    li.addEventListener("keydown", function(ev){
+      if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); toggle(ev); }
+    });
+    render();
+  });
+})();
+</script>
+<!-- checklist-tap:end -->
+</body>
+</html>
