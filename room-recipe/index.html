@@ -153,6 +153,7 @@ h3 em{font-style:normal;font-family:var(--body);font-size:11.5px;font-weight:700
 footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 .fig figcaption a,.checks a{color:var(--cocoa-deep);font-weight:700}
+.num strong.mark{font-size:26px;line-height:1.5}
 .swipe{display:none}
 @media (max-width:600px){.swipe{display:block;color:var(--cocoa);font-weight:700}}
 
@@ -179,9 +180,11 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <a href="#r1" data-key="r1"><b>RECIPE 01</b><span>テーマを決める</span></a>
       <a href="#r2" data-key="r2"><b>RECIPE 02</b><span>名前と自己紹介</span></a>
       <a href="#r3" data-key="r3"><b>RECIPE 03</b><span>アイコンを作る</span></a>
+      <a href="#g1" data-key="g1"><b>ROOM</b><span>楽天ROOMに登録する</span></a>
       <a href="#r4" data-key="r4"><b>RECIPE 04</b><span>売れやすい商品を調べる</span></a>
       <a href="#r5" data-key="r5"><b>RECIPE 05</b><span>紹介文を作る</span></a>
       <a href="#r6" data-key="r6"><b>RECIPE 06</b><span>投稿前の仕上げ</span></a>
+      <a href="#g2" data-key="g2"><b>ROOM</b><span>楽天ROOMに投稿する</span></a>
       <a href="#r7" data-key="r7"><b>RECIPE 07</b><span>1日の振り返り</span></a>
     </nav>
   </header>
@@ -223,11 +226,12 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     <p class="section-label">はじめる前に</p>
     <h2 id="prep">うまく進めるための準備</h2>
     <ul class="checks">
-      <li><span>ChatGPTと楽天ROOMを開けるようにしておく</span></li>
+      <li><span>ChatGPTのアプリと、楽天ROOMのアプリをスマホに入れておく</span></li>
       <li><span>ChatGPTで新しいチャットを1つ作る（「一時チャット」ではアイコン画像が作れないので、通常のチャットで）</span></li>
       <li><span>01から07まで、ずっと同じチャットに貼る</span></li>
     </ul>
     <p class="why">同じチャットを使い続けると、決めたテーマや毎日の記録をChatGPTが引き継いでくれます。別のチャットに貼ると、また最初から説明することになるので気をつけてくださいね。本名や住所など、個人が分かることは入力しないでください。</p>
+    <p class="why">途中で「どこを押せばいいんだろう？」と止まったら、その画面をスクリーンショットに撮って、同じチャットに「この画面からどうすればいい？」と送ってみてください。次にやることを教えてくれます。名前やメールアドレスが映っているときは、隠してから送ってくださいね。</p>
   </section>
 
   <!-- RECIPE 01 -->
@@ -297,10 +301,10 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         <h3><em>使い方</em></h3>
         <ol class="method">
           <li><span>貼って送ると、ニックネームを聞かれるので答えます。</span></li>
-          <li><span>ユーザー名、自己紹介、URL、興味のあるジャンルの案が出てきます。</span></li>
-          <li><span>「ユーザー名は2、自己紹介はA」のように選ぶと、コピーしやすい形にまとめてくれます。</span></li>
+          <li><span>ユーザー名、自己紹介、URLの文字の案と、登録画面で選ぶジャンル3つが出てきます。</span></li>
+          <li><span>「ユーザー名は2、自己紹介はA、URLは1」のように選ぶと、コピーしやすい形にまとめてくれます。</span></li>
         </ol>
-        <p class="why">ROOMのURLは、一度決めるとあとから変えられないと案内されています。名前やテーマが変わっても使える、短い文字にしておくと安心です。ジャンルの名前は、登録画面でいちばん近いものを選んでください。</p>
+        <p class="why">ROOMのURLは、登録したあとに変えられません。名前やテーマが変わっても使える、短い文字にしておくと安心です。ここではまだ登録しなくて大丈夫。RECIPE 03でアイコンを作ってから、まとめて入力します。</p>
       </div>
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
@@ -312,16 +316,17 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 答えたら、次の4つを出してください。
 
 1. ユーザー名を3案：ニックネームと、何を紹介するROOMかが一目でわかるもの
-2. 自己紹介を2案：最初の1文で、どんなことに困っている人のためのROOMかを伝える。そのあとに私の暮らしと、紹介するものを短く書く
+2. 自己紹介を2案：最初の1文で、どんなことに困っている人のためのROOMかを伝える。そのあとに私の暮らしと、紹介するものを短く書く。全部で200字以内（ROOMの上限は232字）
 3. ROOMのURLに使う文字を3案：短い半角の英数字。「URLはあとから変えられないので、よく考えて決めてください」と必ず添える
-4. 登録画面で選ぶ「興味のあるジャンル」を3〜5個
+4. 登録画面で選ぶ「興味のあるジャンル」を3つ：次の中から、名前を変えずに選ぶ
+（インテリア・雑貨／キッチン・食器／レディースファッション／メンズファッション／グルメ／家電／美容・コスメ／スイーツ／PC・ガジェット／キッズ・ベビー／音楽／スポーツ）
 
 【守ること】
 ・本名や住んでいる場所がわかる言葉は入れない。
 ・私が話していない経歴や実績は書かない。
 ・絵文字は1〜2個まで。飾りの特殊な記号は使わない。
 
-私が選んだら、ユーザー名と自己紹介を、コピーできるように別々のコードブロックで出してください。</pre>
+私が選んだら、ユーザー名、URLの文字、自己紹介を、コピーできるように別々のコードブロックで出してください。最後に、選んだジャンル3つと「URLの欄には最初から仮の文字が入っています。登録ボタンを押す前に、上の文字に書きかえてください」を添えてください。</pre>
         </div>
         <p class="toast" id="toast-p2" aria-live="polite"></p>
       </div>
@@ -355,7 +360,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         <h3><em>使い方</em></h3>
         <ol class="method">
           <li><span>貼って送り、どんな人物や雰囲気がいいか、好きな色と一緒に答えます。</span></li>
-          <li><span>できあがった画像を保存して、ROOMのプロフィール画像に設定します。</span></li>
+          <li><span>できあがった画像を、スマホに保存します。</span></li>
           <li><span>直したいときは「背景をもう少し薄い色にしてください」のように、ひと言で伝えます。</span></li>
         </ol>
         <p class="why">ChatGPTは、1日に作れる画像の枚数に限りがあることがあります。作れないと出たら、時間をおいてもう一度試してみてください。</p>
@@ -378,6 +383,32 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         <p class="toast" id="toast-p3" aria-live="polite"></p>
       </div>
       <label class="done"><input type="checkbox" data-key="r3">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- 手順 楽天ROOMに登録する -->
+  <article class="recipe" id="g1" aria-labelledby="g1-title">
+    <div class="recipe-head">
+      <div class="num"><span>ROOM</span><strong class="mark">登録</strong></div>
+      <div>
+        <h2 id="g1-title">楽天ROOMに登録する</h2>
+        <span class="when">最初に1回・ChatGPTは使いません</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <div class="block">
+        <h3><em>手順</em></h3>
+        <ol class="method">
+          <li><span>楽天ROOMを開いて、楽天会員でログインします。会員でない場合は、先に会員登録をします。</span></li>
+          <li><span>アカウント登録の画面で、プロフィール画像にアイコンを、ユーザー名にRECIPE 02で決めた名前を入れます。</span></li>
+          <li><span>URLの欄を、RECIPE 02で決めた文字に書きかえます。最初から「room_」で始まる仮の文字が入っているので、そのまま進まないように気をつけてください。</span></li>
+          <li><span>興味のあるジャンルを3つ以上選びます。最初からチェックが入っているものもあるので、いらないものは外します。</span></li>
+          <li><span>登録できたら「my ROOM」のプロフィール編集を開いて、自己紹介を貼ります。</span></li>
+        </ol>
+        <p class="why">この中でやり直しができないのは、URLだけです。名前や自己紹介、アイコンは、あとから何度でも変えられます。「おすすめユーザーをフォロー」のチェックは、外しても登録できます。</p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="g1">ここまでできた</label>
     </div>
   </article>
 
@@ -413,7 +444,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
           <li><span>一覧の「楽天ROOMで検索する言葉」で検索して、その商品が今も買えるかを確認します。</span></li>
           <li><span>紹介したい商品が決まったら、RECIPE 05に進みます。</span></li>
         </ol>
-        <p class="why">家にあるものや、実際に使ってよかったものが一覧に入っていたら、それがいちばん紹介しやすいです。ランキングや価格は毎日変わりますし、ChatGPTが間違えることもあるので、最後は必ず自分の目で商品ページを見てくださいね。一覧を使い切ったら、もう一度このプロンプトを貼れば、新しい商品を探してくれます。</p>
+        <p class="why">家にあるものや、実際に使ってよかったものが一覧に入っていたら、それがいちばん紹介しやすいです。ランキングや価格は毎日変わりますし、ChatGPTが間違えることもあるので、最後は必ず自分の目で商品ページを見てくださいね。一覧を使い切ったら、もう一度このプロンプトを貼れば、新しい商品を探してくれます。無料版のChatGPTは、商品を調べたあとに「上限に達しました」と出ることがあります。8商品を何日かに分けて紹介して、次に調べるのは時間をおいてからで大丈夫です。</p>
       </div>
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
@@ -426,15 +457,16 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 ・前にこのチャットで紹介した商品は外す。
 
 【出し方】
-商品を8個、A〜Hの記号をつけて、次の表にしてください。
+商品を8個、A〜Hの記号をつけて、1つずつ箇条書きにしてください。スマホで見るので、横に長い表にはしないでください。
 記号／商品名（ブランド名まで）／どんな困りごとに合うか／売れやすいと考えた理由／価格の目安／楽天ROOMで検索する言葉／参考にしたページのリンク
 
 ・「楽天ROOMで検索する言葉」は、その商品がすぐ見つかるように、ブランド名と商品名を短くまとめる。
-・表の下に、最初に紹介するならどれがいいか、おすすめを3つ、理由と一緒に書く。
+・一覧の下に、最初に紹介するならどれがいいか、おすすめを3つ、理由と一緒に書く。
 
 【守ること】
 ・実際にページで確認できた商品だけを出す。8個に足りなければ、少ないままでよい。
 ・ランキングの順位、レビューの数、価格は、確認できたものだけを書く。わからないものは「未確認」と書く。
+・投稿の割合やROOMの方向性など、頼んでいない提案は書かない。
 
 最後に「気になる商品を楽天ROOMで検索して、今も買えるかを確認してください。紹介したい商品が決まったら、次のプロンプトに進みましょう」と伝えてください。</pre>
         </div>
@@ -471,10 +503,10 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         <ol class="method">
           <li><span>貼って送ると、どの商品にするかを聞かれます。</span></li>
           <li><span>「Aにします」のように記号で送ります。使ったことがあれば「Aにします。片付けは早いけど、思ったより大きかったです」のように、感想も一緒に送ります。</span></li>
-          <li><span>出てきた紹介文をコピーして、ROOMの投稿画面に貼ります。</span></li>
+          <li><span>紹介文と一緒に「ROOMの検索に入れる言葉」も出てきます。そのまま使うなら、RECIPE 06は飛ばして「楽天ROOMに投稿する」に進みます。</span></li>
           <li><span>2つ目からは「次はC」と送るだけ。同じ形で、どんどん作れます。</span></li>
         </ol>
-        <p class="why">一覧にない商品も、商品名と特徴を送れば同じように作れます。投稿の前に「確認すること」に出てきた内容を、商品ページと見比べてくださいね。惜しかったところまで書いてある紹介文のほうが、読む人は安心して選べます。文字数の上限は投稿画面で確認してください。</p>
+        <p class="why">一覧にない商品も、商品名と特徴を送れば同じように作れます。投稿の前に「確認すること」に出てきた内容を、商品ページと見比べてくださいね。惜しかったところまで書いてある紹介文のほうが、読む人は安心して選べます。ROOMの紹介文は500字までなので、少し余裕をもって400字以内で出るようにしてあります。</p>
       </div>
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
@@ -497,7 +529,8 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 5. 「こんな人におすすめ」を2〜3個
 6. ハッシュタグを3〜5個：商品を探す人が検索しそうな言葉。「#」は半角
 
-コードブロックの下に、次の3つを短く書いてください。
+コードブロックの下に、次の4つを短く書いてください。
+・楽天ROOMの検索に入れる言葉（コピーできるように、別のコードブロックで）
 ・別の書き出しの案を2つ
 ・投稿前に商品ページで確認すること（サイズ、色、価格など、この商品に合わせて具体的に）
 ・「次に紹介したい商品があれば、記号を送ってください」のひと言
@@ -507,7 +540,8 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 ・感想がない商品は、使ったように書かない。感想がある商品は、私の言葉をそのまま生かす。
 ・価格、順位、レビューの数、「今だけ」のように変わりやすいことは、紹介文に入れない。
 ・「絶対」「必ず」や、美容・健康の効果を言い切る表現は使わない。
-・絵文字は1〜2個まで。</pre>
+・絵文字は1〜2個まで。
+・紹介文は、ハッシュタグも入れて400字以内にする。</pre>
         </div>
         <p class="toast" id="toast-p5" aria-live="polite"></p>
       </div>
@@ -530,7 +564,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <div class="block">
         <h3><em>使い方</em></h3>
         <ol class="method">
-          <li><span>紹介文を直したいときに、貼って送ります。</span></li>
+          <li><span>直したいところがなければ、ここは飛ばして大丈夫です。直したいときだけ、貼って送ります。</span></li>
           <li><span>好きな書き出しと、「自分ならこう言わない」と思うところを伝えます。</span></li>
           <li><span>直した紹介文と、投稿前に確認することが出てきます。</span></li>
           <li><span>終わったら、また「次はC」と送れば、次の紹介文に進めます。</span></li>
@@ -553,6 +587,32 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         <p class="toast" id="toast-p6" aria-live="polite"></p>
       </div>
       <label class="done"><input type="checkbox" data-key="r6">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- 手順 楽天ROOMに投稿する -->
+  <article class="recipe" id="g2" aria-labelledby="g2-title">
+    <div class="recipe-head">
+      <div class="num"><span>ROOM</span><strong class="mark">投稿</strong></div>
+      <div>
+        <h2 id="g2-title">楽天ROOMに投稿する</h2>
+        <span class="when">紹介文ができたら・ChatGPTは使いません</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <div class="block">
+        <h3><em>手順</em></h3>
+        <ol class="method">
+          <li><span>楽天ROOMのアプリで、RECIPE 05の「検索に入れる言葉」を貼って検索します。</span></li>
+          <li><span>紹介したい商品を開きます。色やサイズ、価格が紹介文と合っているかも、ここで見ておきます。</span></li>
+          <li><span>画面の左下にある「投稿」を押します。</span></li>
+          <li><span>「商品紹介」の欄に、紹介文を貼ります。自分で撮った写真があれば「オリジナル写真」に入れます。なくても投稿できます。</span></li>
+          <li><span>右上の「投稿」を押します。「投稿が完了しました」と出たら、できあがりです。</span></li>
+        </ol>
+        <p class="why">「コレクション作成」は、投稿した商品をまとめる棚のような機能です。まだ投稿していないときに開いても、商品を選べません。先に商品を投稿してから使ってくださいね。投稿できたら「my ROOM」を開いて、商品が1つ増えているかを見てみましょう。</p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="g2">ここまでできた</label>
     </div>
   </article>
 
@@ -583,34 +643,35 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <div class="block">
         <h3><em>使い方</em></h3>
         <ol class="method">
-          <li><span>貼ったら、「〇日目」の数字と、その日の記録を書き込みます。</span></li>
-          <li><span>分からない数字は、空欄のままで大丈夫です。</span></li>
+          <li><span>貼って送ると、何日目か、投稿した数、いいねの数などを6つ聞かれます。</span></li>
+          <li><span>「1日目。1件、20時ごろ。30分くらい」のように、短く答えます。分からない数字は「不明」で大丈夫です。</span></li>
           <li><span>変わったこと、考えられる理由、明日試すことが返ってきます。1日目からの記録も表で残ります。</span></li>
         </ol>
-        <p class="why">売上だけを見ていると、最初の時期はどうしても不安になります。クリックやいいねの小さな変化も一緒に残しておくと、次に何を変えればいいかが見えてきます。いいねは、気になった投稿に自分の手でつけてくださいね。</p>
+        <p class="why">いいねとフォロワーの数は「my ROOM」で見られます。クリック数は、「my ROOM」の右上にある歯車の「売上確認」から確認します。同じ歯車の中の「ダッシュボード」では、投稿が見られた回数の目安も分かります（更新は毎週月曜日の予定）。売上だけを見ていると、最初の時期はどうしても不安になります。クリックやいいねの小さな変化も一緒に残しておくと、次に何を変えればいいかが見えてきます。いいねは、気になった投稿に自分の手でつけてくださいね。</p>
       </div>
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
         <div class="prompt">
-          <div class="prompt-head"><span>RECIPE 07｜プロンプト</span><button class="copy" type="button" data-target="text-p7" data-toast="貼り付けたら、今日の記録を書き込んでから送ってください。">コピーする</button></div>
+          <div class="prompt-head"><span>RECIPE 07｜プロンプト</span><button class="copy" type="button" data-target="text-p7">コピーする</button></div>
           <pre id="text-p7" tabindex="0">今日の楽天ROOMの振り返りをします。
 
-〇日目
-投稿数と時間：
-クリック数：
-いいね・フォロワー：
-投稿以外にやったこと：
-今日の出来事や感じたこと：
+まず、次の6つをまとめて聞いてください。「わからないものは、不明で大丈夫です」と添えてください。
+1. 何日目か
+2. 今日投稿した数と、投稿した時刻（例：2件、20時ごろ）
+3. 作業にかかった時間（例：30分）
+4. いいねの数と、フォロワーの数
+5. クリック数
+6. 投稿以外にやったことと、今日の出来事や感じたこと
 
-次の3つを短く教えてください。
+私が答えたら、次の3つを短く教えてください。
 1. 昨日と比べて変わったこと（1日目は、できたことを1つ）
 2. 反応が少ない場合、考えられる理由を2つまで。「商品がテーマに合っているか」「書き出しが具体的か」「プロフィールで何のROOMかわかるか」「まだ見つけてもらえていないだけか」から考える
 3. 明日試すことを1つだけ。何を、いつ、何回やるかまで
 
-最後に「日にち／投稿数／クリック数／いいね／やったこと／明日試すこと」の表に今日の分を足して、1日目からの記録を全部見せてください。
+最後に「日にち／投稿数／時刻／かかった時間／クリック数／いいね／やったこと／明日試すこと」の表に今日の分を足して、1日目からの記録を全部見せてください。
 
 【守ること】
-・空欄は「不明」とし、数字を作らない。
+・答えがないものは「不明」とし、数字を作らない。
 ・1日の結果だけで、効果があったと決めつけない。
 ・明日試すことは、反応を見るだけで終わらせず、自分から動くことにする。前の日と同じことは選ばない。（例：投稿数を増やす、時間帯を変える、ランキングから商品を選ぶ、書き出しを変える、プロフィールを直す、同じテーマの人の投稿にいいねする）
 ・忙しい日の前は、5〜10分でできることにする。</pre>
@@ -639,7 +700,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <li><span>続けられそうなテーマを1つ選ぶ</span></li>
     </ul>
     <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="923">
-    <p class="why">時間がある日は、そのままRECIPE 05まで進めて、1投稿目を出してみましょう。</p>
+    <p class="why">時間がある日は、そのまま「楽天ROOMに投稿する」まで進めて、1投稿目を出してみましょう。全部を1日でやろうとすると1時間近くかかることもあるので、2日に分けても大丈夫です。</p>
   </section>
 
   <section class="closing" aria-labelledby="bye">
