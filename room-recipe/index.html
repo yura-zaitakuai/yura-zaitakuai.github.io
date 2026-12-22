@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ゆらの楽天ROOMスタートレシピ｜ゆらAI在宅</title>
+<meta name="description" content="ChatGPTに順番に貼るだけで、楽天ROOMのテーマ決めから、プロフィール、アイコン、商品選び、紹介文、7日間の振り返りまで進められる9つのプロンプトです。">
+<meta property="og:title" content="ゆらの楽天ROOMスタートレシピ｜ゆらAI在宅">
+<meta property="og:description" content="ChatGPTに順番に貼るだけで、楽天ROOMのテーマ決めから、プロフィール、アイコン、商品選び、紹介文、7日間の振り返りまで進められる9つのプロンプトです。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://yura-zaitakuai.github.io/room-recipe/img/yura_chibi_05_family.webp">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ground:#FFFFFF;
+  --paper:#FFFFFF;
+  --ink:#4A3426;
+  --muted:#8A7163;
+  --cocoa:#B07A63;
+  --cocoa-deep:#8E5A45;
+  --cocoa-ink:#FFFFFF;
+  --sage:#C6A15B;
+  --sage-soft:#F7EEE8;
+  --band:#E9D5CA;
+  --rule:#EFE3DA;
+  --rule-strong:#E0CBBE;
+  --box:#FFFCFA;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.9;padding:0 16px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:740px;margin:0 auto;padding-block:44px 64px;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.45;text-wrap:balance;margin:0}
+p{margin:0}
+ol,ul{margin:0;padding:0;list-style:none}
+
+/* 表紙 */
+.cover{position:relative;border:1px solid var(--sage);outline:1px solid var(--rule-strong);outline-offset:5px;border-radius:4px;padding:28px clamp(18px,4vw,34px);display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:end;background:radial-gradient(120% 90% at 85% 10%,#F6E9DE 0%,#FFFFFF 62%)}
+.cover>*{grid-column:1}
+.cover .chibi-hero{grid-column:2;grid-row:1 / span 3;align-self:end;width:clamp(110px,24vw,170px)}
+.cover .index{grid-column:1 / -1}
+@media (max-width:560px){.cover{grid-template-columns:1fr}.cover .chibi-hero{grid-column:1;grid-row:auto;justify-self:end;width:120px;margin-top:-8px}}
+.cover .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;letter-spacing:.14em;color:var(--muted)}
+.cover h1{font-size:clamp(28px,6vw,44px);letter-spacing:.02em;color:var(--ink)}
+.cover h1 .grad{background:linear-gradient(180deg,#C99A83 0%,#9A624C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover h1 small{display:block;font-size:.5em;letter-spacing:.08em;color:var(--cocoa);margin-bottom:6px}
+.cover .lead{max-width:34em;color:var(--muted)}
+.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}
+.index a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid var(--rule-strong);border-radius:999px;padding:9px 18px;background:#FFFFFF}
+.index a:hover{border-color:var(--cocoa)}
+.index a:focus-visible{outline:3px solid var(--cocoa);outline-offset:2px}
+.index b{font-family:var(--display);color:var(--cocoa);font-size:14px;letter-spacing:.1em;white-space:nowrap}
+.index a.is-done{background:var(--sage-soft);border-color:var(--sage)}
+.index a.is-done span::after{content:"　済";color:var(--sage);font-weight:700;font-size:13px}
+
+/* ひとこと */
+.note{display:grid;grid-template-columns:4px 1fr;gap:16px}
+.note::before{content:"";background:var(--sage)}
+.note p+p{margin-top:8px}
+.note .who{font-size:13px;color:var(--muted);letter-spacing:.08em}
+
+/* 全体図 */
+.section-label{font-size:12.5px;letter-spacing:.2em;color:var(--sage);font-weight:700}
+.overview{display:flex;flex-direction:column;gap:12px}
+.overview h2{font-size:22px}
+.fig{border:1px solid var(--rule-strong);background:var(--paper);padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:540px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+figure{margin:0}
+svg .bx{fill:var(--box);stroke:var(--rule-strong);stroke-width:1.2}
+svg .bx-on{fill:var(--sage-soft);stroke:var(--sage);stroke-width:1.6}
+svg .t{fill:var(--ink);font-family:var(--body);font-size:15px;font-weight:700}
+svg .s{fill:var(--muted);font-family:var(--body);font-size:12.5px}
+svg .n{fill:var(--cocoa);font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:.08em}
+svg .ar{stroke:var(--cocoa);stroke-width:1.6;fill:none}
+svg .arh{fill:var(--cocoa)}
+svg .pill{fill:var(--cocoa)}
+svg .pt{fill:var(--cocoa-ink);font-family:var(--body);font-size:12px;font-weight:700}
+
+/* 準備 */
+.prep{border:1px solid var(--rule-strong);border-radius:4px;padding:22px clamp(18px,4vw,34px);display:flex;flex-direction:column;gap:14px;background:var(--box)}
+.prep h2{font-size:20px}
+
+/* レシピカード */
+.recipe{background:var(--paper);border:1px solid var(--rule-strong);border-radius:4px;position:relative;overflow:hidden}
+.recipe-head{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px clamp(18px,4vw,34px);background:linear-gradient(90deg,#EBD8CD,#F4E7DF);border-bottom:1px solid var(--sage)}
+.recipe-head .chibi-side{width:clamp(76px,16vw,110px);margin-block:-6px -18px}
+@media (max-width:480px){.recipe-head{grid-template-columns:auto 1fr}.recipe-head .chibi-side{display:none}}
+.num{font-family:var(--display);color:var(--cocoa-deep);text-align:center;line-height:1.1;border-right:1px solid var(--sage);padding-right:18px}
+.num span{display:block;font-size:11px;letter-spacing:.2em}
+.num strong{display:block;font-size:40px}
+.recipe-head h2{font-size:clamp(21px,4vw,27px)}
+.recipe-head .when{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--sage);letter-spacing:.06em}
+.recipe-body{padding:24px clamp(18px,4vw,34px) 28px;display:flex;flex-direction:column;gap:24px}
+.block{display:flex;flex-direction:column;gap:12px}
+.block+.block{border-top:1px dashed var(--rule-strong);padding-top:22px}
+h3{font-size:17px;letter-spacing:.06em;display:flex;gap:10px;align-items:baseline}
+h3 em{font-style:normal;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--sage)}
+.ingredients li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dotted var(--rule-strong);padding-block:6px}
+.ingredients li span:last-child{color:var(--muted);font-size:14px;text-align:right}
+.method{counter-reset:m;display:flex;flex-direction:column;gap:12px}
+.method li{counter-increment:m;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.method li::before{content:counter(m,decimal-leading-zero);font-family:var(--display);font-weight:800;color:var(--cocoa);font-size:17px;line-height:1.9}
+.why{color:var(--muted);font-size:14.5px}
+.checks{display:flex;flex-direction:column;gap:8px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.checks li::before{content:"";width:16px;height:16px;border:1.5px solid var(--cocoa);border-radius:3px;margin-top:7px}
+.caution{background:var(--sage-soft);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.caution strong{font-family:var(--display);font-size:16px}
+.caution li{display:grid;grid-template-columns:16px 1fr;gap:6px}
+.caution li::before{content:"―";color:var(--sage);font-weight:700}
+
+/* プロンプト枠 */
+.prompt{border:1.5px solid var(--rule-strong);border-radius:4px;background:var(--box)}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-bottom:1.5px solid var(--rule-strong);background:#FBF3EE}
+.prompt-head span{font-size:13px;font-weight:700;letter-spacing:.06em}
+.copy{appearance:none;border:0;border-radius:999px;background:linear-gradient(180deg,#BE8B73,#9E6650);color:var(--cocoa-ink);font:700 14px var(--body);padding:8px 18px;cursor:pointer;white-space:nowrap}
+.copy:hover{filter:brightness(1.08)}
+.copy:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.prompt pre{margin:0;padding:16px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.85 var(--body);color:var(--ink)}
+.prompt pre:focus-visible{outline:3px solid var(--sage);outline-offset:-3px}
+.toast{font-size:13px;color:var(--cocoa);font-weight:700;min-height:1.2em}
+.small{font-size:13px;color:var(--muted)}
+.where{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.04em;border:1px solid var(--sage);color:var(--cocoa-deep);border-radius:999px;padding:2px 12px;background:#FFFFFF}
+.where.new{background:var(--cocoa);border-color:var(--cocoa);color:var(--cocoa-ink)}
+
+/* できたチェック */
+.done{display:flex;align-items:center;gap:10px;align-self:flex-start;cursor:pointer;font-weight:700;font-size:14.5px;border:1.5px solid var(--cocoa);border-radius:999px;padding:8px 20px 8px 14px;color:var(--cocoa-deep);background:#FFFFFF}
+.done input{width:18px;height:18px;accent-color:#9E6650;margin:0}
+.done:has(input:checked){background:var(--sage-soft);border-color:var(--sage)}
+.done:has(input:focus-visible){outline:3px solid var(--sage);outline-offset:2px}
+
+/* 今日これだけ・おわりに */
+.today{border:1px solid var(--sage);border-radius:4px;padding:22px clamp(18px,4vw,34px);display:grid;grid-template-columns:1fr auto;gap:12px 18px;background:radial-gradient(100% 120% at 100% 100%,#F6E9DE 0%,#FFFFFF 60%)}
+.today>*{grid-column:1}.today .chibi-side{grid-column:2;grid-row:1 / span 4;align-self:end;width:clamp(90px,18vw,130px)}
+@media (max-width:560px){.today{grid-template-columns:1fr}.today .chibi-side{grid-column:1;grid-row:auto;justify-self:end}}
+.today h2{font-size:22px}
+.closing{border-top:1px solid var(--sage);border-bottom:1px solid var(--sage);padding-block:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.closing .chibi-family{align-self:center;width:min(360px,90%);margin-top:6px}
+.closing h2{font-size:20px}
+.chibi-hero,.chibi-side,.chibi-family{display:block;height:auto;max-width:100%}
+.channel{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:var(--cocoa-ink);background:linear-gradient(180deg,#BE8B73,#9E6650);border-radius:999px;padding:14px 22px}
+.channel:hover{filter:brightness(1.06)}
+.channel:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.channel-name{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.04em;line-height:1.5;flex:1 1 16em}
+.channel-name small{font-size:14px;letter-spacing:0}
+.channel-go{font-weight:700;font-size:14.5px;background:#FFFFFF;color:var(--cocoa-deep);border-radius:999px;padding:6px 16px}
+footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.fig figcaption a,.checks a{color:var(--cocoa-deep);font-weight:700}
+.swipe{display:none}
+@media (max-width:600px){.swipe{display:block;color:var(--cocoa);font-weight:700}}
+
+/* line-cta:start */
+.line-cta{align-self:stretch;display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.line-cta .line-banner{display:block;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(80,50,40,.14);transition:transform .15s}
+.line-cta .line-banner:hover{transform:translateY(-2px)}
+.line-cta .line-banner img{display:block;width:100%;height:auto}
+.line-cta .line-btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.04em;color:#fff;background:#06C755;border-radius:999px;padding:15px 20px;box-shadow:0 3px 0 #04983F}
+.line-cta .line-btn:hover{filter:brightness(1.05)}
+.line-cta .line-btn:focus-visible,.line-cta .line-banner:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.line-cta .arrow{text-align:center;font-size:22px;color:var(--cocoa-deep,#9E6650);line-height:1;margin:0}
+/* line-cta:end */
+</style>
+
+<main class="wrap">
+
+  <header class="cover">
+    <div class="meta"><span>ゆらAI在宅</span></div>
+    <h1><small>ChatGPTに、順番に貼るだけ</small>ゆらの<br><span class="grad">楽天ROOM<br>スタートレシピ</span></h1>
+    <p class="lead">何を紹介するROOMにするかを決めるところから、最初の1投稿、そして7日間の振り返りまで。動画の7日間チャレンジの流れを、そのままたどれる9つのプロンプトです。</p>
+    <img class="chibi-hero" src="img/yura_chibi_01_wave.webp" alt="スマホを持って手を振るゆら" width="520" height="945">
+    <nav class="index" aria-label="このページの内容">
+      <a href="#r1" data-key="r1"><b>RECIPE 01</b><span>テーマを決める</span></a>
+      <a href="#r2" data-key="r2"><b>RECIPE 02</b><span>名前と自己紹介</span></a>
+      <a href="#r3" data-key="r3"><b>RECIPE 03</b><span>アイコンを作る</span></a>
+      <a href="#r4" data-key="r4"><b>RECIPE 04</b><span>商品を選ぶ</span></a>
+      <a href="#r5" data-key="r5"><b>RECIPE 05</b><span>紹介文を作る</span></a>
+      <a href="#r6" data-key="r6"><b>RECIPE 06</b><span>投稿前の仕上げ</span></a>
+      <a href="#r7" data-key="r7"><b>RECIPE 07</b><span>7日間の作業表</span></a>
+      <a href="#r8" data-key="r8"><b>RECIPE 08</b><span>2投稿目からの紹介文</span></a>
+      <a href="#r9" data-key="r9"><b>RECIPE 09</b><span>1日の振り返り</span></a>
+    </nav>
+  </header>
+
+  <section class="note" aria-label="ゆらからのひとこと">
+    <div>
+      <p class="who">ゆらより</p>
+      <p>動画を見てくださって、本当にありがとうございます。</p>
+      <p>楽天ROOMは、登録そのものよりも「何を紹介したらいいんだろう？」「紹介文に何を書けばいいんだろう？」で手が止まりやすいんですよね。</p>
+      <p>このレシピでは、そこをChatGPTに質問してもらいながら決めていきます。ジャンルが決まっていなくても大丈夫。まずは1投稿目まで、一緒にやってみましょう。</p>
+    </div>
+  </section>
+
+  <section class="overview" aria-labelledby="flow">
+    <p class="section-label">全体の地図</p>
+    <h2 id="flow">テーマ決めから7日間の振り返りまで、9つのレシピ</h2>
+    <figure class="fig">
+      <svg viewBox="0 0 700 396" role="img" aria-label="9つのレシピの順番。01から03は最初に1回、04から06は1投稿目、07は7日間の予定、08と09は毎日使う">
+<text class="n" x="6" y="20">最初に1回だけ（ROOMの土台を作る）</text>
+<rect class="bx" x="6" y="32" width="214" height="84" rx="3"/><text class="n" x="22" y="56">01</text><text class="t" x="22" y="81">テーマ決め</text><text class="s" x="22" y="102">質問に答えて決める</text>
+<path class="arh" d="M223 68 L235 74 L223 80 Z"/>
+<rect class="bx" x="238" y="32" width="214" height="84" rx="3"/><text class="n" x="254" y="56">02</text><text class="t" x="254" y="81">名前と自己紹介</text><text class="s" x="254" y="102">案から選ぶ</text>
+<path class="arh" d="M455 68 L467 74 L455 80 Z"/>
+<rect class="bx" x="470" y="32" width="214" height="84" rx="3"/><text class="n" x="486" y="56">03</text><text class="t" x="486" y="81">アイコン</text><text class="s" x="486" y="102">顔出しなしで作る</text>
+<text class="n" x="6" y="154">1投稿目（ここまでできたらスタート）</text>
+<rect class="bx-on" x="6" y="166" width="214" height="84" rx="3"/><text class="n" x="22" y="190">04</text><text class="t" x="22" y="215">商品選び</text><text class="s" x="22" y="236">4つの目線で確認</text>
+<path class="arh" d="M223 202 L235 208 L223 214 Z"/>
+<rect class="bx-on" x="238" y="166" width="214" height="84" rx="3"/><text class="n" x="254" y="190">05</text><text class="t" x="254" y="215">紹介文</text><text class="s" x="254" y="236">書き出しは3案</text>
+<path class="arh" d="M455 202 L467 208 L455 214 Z"/>
+<rect class="bx-on" x="470" y="166" width="214" height="84" rx="3"/><text class="n" x="486" y="190">06</text><text class="t" x="486" y="215">仕上げ</text><text class="s" x="486" y="236">自分の言葉に直す</text>
+<text class="n" x="6" y="288">ここから7日間（08と09は毎日使う）</text>
+<rect class="bx" x="6" y="300" width="214" height="84" rx="3"/><text class="n" x="22" y="324">07</text><text class="t" x="22" y="349">作業表</text><text class="s" x="22" y="370">7日分の予定</text>
+<path class="arh" d="M223 336 L235 342 L223 348 Z"/>
+<rect class="bx" x="238" y="300" width="214" height="84" rx="3"/><text class="n" x="254" y="324">08</text><text class="t" x="254" y="349">2投稿目から</text><text class="s" x="254" y="370">投稿のたびに使う</text>
+<path class="arh" d="M455 336 L467 342 L455 348 Z"/>
+<rect class="bx" x="470" y="300" width="214" height="84" rx="3"/><text class="n" x="486" y="324">09</text><text class="t" x="486" y="349">振り返り</text><text class="s" x="486" y="370">明日試すことを1つ</text>
+      </svg>
+      <figcaption>01から順番に、同じチャットに貼っていくだけです。<span class="swipe">図は横に動かせます →</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="prep" aria-labelledby="prep">
+    <p class="section-label">はじめる前に</p>
+    <h2 id="prep">うまく進めるための準備</h2>
+    <ul class="checks">
+      <li><span>ChatGPTと楽天ROOMを開けるようにしておく</span></li>
+      <li><span>ChatGPTで新しいチャットを1つ作る（「一時チャット」ではアイコン画像が作れないので、通常のチャットで）</span></li>
+      <li><span>01から09まで、ずっと同じチャットに貼る</span></li>
+    </ul>
+    <p class="why">同じチャットを使い続けると、決めたテーマや毎日の記録をChatGPTが引き継いでくれます。別のチャットに貼ると、また最初から説明することになるので気をつけてくださいね。本名や住所など、個人が分かることは入力しないでください。</p>
+  </section>
+
+  <!-- RECIPE 01 -->
+  <article class="recipe" id="r1" aria-labelledby="r1-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>01</strong></div>
+      <div>
+        <h2 id="r1-title">何を紹介するROOMにするかを決める</h2>
+        <span class="when">最初に1回</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>「コピーする」を押して、ChatGPTに貼って送ります。</span></li>
+          <li><span>質問が1つずつ、全部で3つ届くので答えます。思いつかないときは「わからない」と送れば、例を3つ出してくれます。</span></li>
+          <li><span>テーマの候補が3つ出てきたら、いちばん続けられそうなものを選びます。2つを組み合わせても大丈夫です。</span></li>
+        </ol>
+        <p class="why">迷ったら「自分が本当に困ったことがあるもの」を選ぶのがおすすめです。同じことで困っている人の気持ちが分かるので、紹介文の言葉も出てきやすくなります。</p>
+      </div>
+      <div class="block">
+        <span class="where">ChatGPTの同じチャットで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 01｜プロンプト</span><button class="copy" type="button" data-target="text-p1">コピーする</button></div>
+          <pre id="text-p1" tabindex="0">これから楽天ROOMを始めます。誰の、どんな困りごとに役立つROOMにするかを、一緒に決めてください。
+
+【進め方】
+・やさしい敬語で、質問は1回に1つだけ。私が答えてから次に進む。
+・「わからない」と答えたら、例を3つ出して選ばせる。
+
+【質問】
+1. 今の暮らしを教えてください。（例：2人の子育て中、共働き、一人暮らし）
+2. 毎日の中で、面倒だな、困るなと感じることは何ですか？
+3. 買ってよかったものや、つい見てしまう売り場はありますか？
+
+【答えがそろったら】
+テーマの候補を3つ出してください。それぞれに次の内容を書いてください。
+・「誰の、どんな困りごとを、何でラクにするROOMか」を1文で
+・私のどの答えから考えたか
+・紹介できそうな商品の例を3つ
+
+最後に「どれが一番続けられそうですか？組み合わせても大丈夫です」と聞いてください。
+私が選んだら、決まったテーマを1文でまとめて終わりにしてください。</pre>
+        </div>
+        <p class="toast" id="toast-p1" aria-live="polite"></p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="r1">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 02 -->
+  <article class="recipe" id="r2" aria-labelledby="r2-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>02</strong></div>
+      <div>
+        <h2 id="r2-title">名前と自己紹介を作る</h2>
+        <span class="when">最初に1回</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>貼って送ると、ニックネームを聞かれるので答えます。</span></li>
+          <li><span>ユーザー名、自己紹介、URL、興味のあるジャンルの案が出てきます。</span></li>
+          <li><span>「ユーザー名は2、自己紹介はA」のように選ぶと、コピーしやすい形にまとめてくれます。</span></li>
+        </ol>
+        <p class="why">ROOMのURLは、一度決めるとあとから変えられないと案内されています。名前やテーマが変わっても使える、短い文字にしておくと安心です。ジャンルの名前は、登録画面でいちばん近いものを選んでください。</p>
+      </div>
+      <div class="block">
+        <span class="where">ChatGPTの同じチャットで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 02｜プロンプト</span><button class="copy" type="button" data-target="text-p2">コピーする</button></div>
+          <pre id="text-p2" tabindex="0">決まったテーマに合わせて、楽天ROOMのプロフィールを作ってください。
+
+まず「ROOMで使いたいニックネームはありますか？」とだけ聞いてください。
+答えたら、次の4つを出してください。
+
+1. ユーザー名を3案：ニックネームと、何を紹介するROOMかが一目でわかるもの
+2. 自己紹介を2案：最初の1文で、どんなことに困っている人のためのROOMかを伝える。そのあとに私の暮らしと、紹介するものを短く書く
+3. ROOMのURLに使う文字を3案：短い半角の英数字。「URLはあとから変えられないので、よく考えて決めてください」と必ず添える
+4. 登録画面で選ぶ「興味のあるジャンル」を3〜5個
+
+【守ること】
+・本名や住んでいる場所がわかる言葉は入れない。
+・私が話していない経歴や実績は書かない。
+・絵文字は1〜2個まで。飾りの特殊な記号は使わない。
+
+私が選んだら、ユーザー名と自己紹介を、コピーできるように別々のコードブロックで出してください。</pre>
+        </div>
+        <p class="toast" id="toast-p2" aria-live="polite"></p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="r2">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 03 -->
+  <article class="recipe" id="r3" aria-labelledby="r3-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>03</strong></div>
+      <div>
+        <h2 id="r3-title">顔出しなしのアイコンを作る</h2>
+        <span class="when">最初に1回</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <figure class="fig">
+      <svg viewBox="0 0 700 202" role="img" aria-label="アイコンの比較。端まで描くと丸く切り抜いたときに欠け、真ん中に7割の大きさで描くときれいに入る">
+<defs><clipPath id="c1"><circle cx="110" cy="100" r="72"/></clipPath><clipPath id="c2"><circle cx="460" cy="100" r="72"/></clipPath></defs>
+<rect class="bx" x="6" y="6" width="336" height="190" rx="3"/><rect class="bx-on" x="356" y="6" width="338" height="190" rx="3"/>
+<circle cx="110" cy="100" r="72" fill="#F7EEE8"/><g clip-path="url(#c1)"><circle cx="62" cy="79.0" r="25.5" fill="#8E5A45"/><path d="M17.0 169.0 Q20.0 106.0 62 106.0 Q104.0 106.0 107.0 169.0 Z" fill="#C99A83"/><circle cx="158" cy="79.0" r="25.5" fill="#8E5A45"/><path d="M113.0 169.0 Q116.0 106.0 158 106.0 Q200.0 106.0 203.0 169.0 Z" fill="#C99A83"/></g><circle cx="110" cy="100" r="72" fill="none" stroke="#B07A63" stroke-width="2"/>
+<text class="n" x="200" y="76">欠けてしまう</text><text class="t" x="200" y="104">端まで描く</text><text class="s" x="200" y="126">丸くすると切れる</text>
+<circle cx="460" cy="100" r="72" fill="#FFFFFF"/><g clip-path="url(#c2)"><circle cx="436" cy="86.0" r="17.0" fill="#8E5A45"/><path d="M406.0 146.0 Q408.0 104.0 436 104.0 Q464.0 104.0 466.0 146.0 Z" fill="#C99A83"/><circle cx="484" cy="86.0" r="17.0" fill="#8E5A45"/><path d="M454.0 146.0 Q456.0 104.0 484 104.0 Q512.0 104.0 514.0 146.0 Z" fill="#C99A83"/></g><circle cx="460" cy="100" r="72" fill="none" stroke="#B07A63" stroke-width="2"/>
+<text class="n" x="550" y="76">きれいに入る</text><text class="t" x="550" y="104">真ん中に7割</text><text class="s" x="550" y="126">四隅は背景だけ</text>
+      </svg>
+      <figcaption>プロンプトには「真ん中に7割くらい」と、あらかじめ入れてあります。<span class="swipe">図は横に動かせます →</span></figcaption>
+    </figure>
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>貼って送り、どんな人物や雰囲気がいいか、好きな色と一緒に答えます。</span></li>
+          <li><span>できあがった画像を保存して、ROOMのプロフィール画像に設定します。</span></li>
+          <li><span>直したいときは「背景をもう少し薄い色にしてください」のように、ひと言で伝えます。</span></li>
+        </ol>
+        <p class="why">ChatGPTは、1日に作れる画像の枚数に限りがあることがあります。作れないと出たら、時間をおいてもう一度試してみてください。</p>
+      </div>
+      <div class="block">
+        <span class="where">ChatGPTの同じチャットで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 03｜プロンプト</span><button class="copy" type="button" data-target="text-p3">コピーする</button></div>
+          <pre id="text-p3" tabindex="0">このROOMのアイコン画像を作ります。
+まず「どんな人物や雰囲気にしたいですか？好きな色もあれば教えてください」とだけ聞いてください。
+答えたら、次の条件でイラストを1枚作ってください。
+
+・正方形
+・顔は出さず、後ろ姿か横顔にする
+・背景は、ROOMのテーマが伝わる場面をシンプルに描く
+・人物は真ん中に集め、画面の7割くらいの大きさにする。四隅は背景だけにする（丸く切り抜いても欠けないように）
+・小さく表示されても見やすい、明るい色にする
+・文字は入れない</pre>
+        </div>
+        <p class="toast" id="toast-p3" aria-live="polite"></p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="r3">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 04 -->
+  <article class="recipe" id="r4" aria-labelledby="r4-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>04</strong></div>
+      <div>
+        <h2 id="r4-title">紹介する商品を選ぶ</h2>
+        <span class="when">1投稿目</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>貼って送ると、困りごとが3つ出てくるので1つ選びます。</span></li>
+          <li><span>教えてもらった言葉で、楽天市場を検索します。家にあるものや、購入履歴から探すのもおすすめです。</span></li>
+          <li><span>気になる商品が見つかったら、商品名・特徴・注意点・在庫や送料・レビューの数を送ります。</span></li>
+          <li><span>「紹介に向いている」か「情報が足りない」かを、理由と一緒に教えてくれます。</span></li>
+        </ol>
+        <p class="why">ChatGPTが確認できるのは、あなたが送った情報だけです。値段や在庫は変わるので、必ず自分の目で商品ページを見て書き写してくださいね。</p>
+      </div>
+      <div class="block">
+        <span class="where">ChatGPTの同じチャットで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 04｜プロンプト</span><button class="copy" type="button" data-target="text-p4">コピーする</button></div>
+          <pre id="text-p4" tabindex="0">ROOMのテーマに合う、紹介する商品を一緒に選んでください。
+
+まず、テーマに合う困りごとを3つ出して、私に1つ選ばせてください。
+選んだら、その困りごとに合う商品を楽天市場で探すための検索の言葉を3つ出し、「家にあるものや購入履歴に合うものがあれば、それが一番紹介しやすいです」と伝えてください。
+
+私が商品を見つけたら、次の形で送ります。
+
+商品名：
+特徴（サイズ・使い方など）：
+注意点：
+在庫・色・送料：
+レビューの数や評価：
+
+送った内容を、次の4つで確認してください。
+1. 選んだ困りごとに合っているか
+2. 特徴と注意点がはっきりわかるか
+3. 今すぐ買える状態か
+4. すでに買っている人がいる商品か
+
+最後に「紹介に向いている」「情報が足りない」「別の商品がよさそう」のどれかを、理由と一緒に1〜2文で教えてください。</pre>
+        </div>
+        <p class="toast" id="toast-p4" aria-live="polite"></p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="r4">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 05 -->
+  <article class="recipe" id="r5" aria-labelledby="r5-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>05</strong></div>
+      <div>
+        <h2 id="r5-title">紹介文を作る</h2>
+        <span class="when">1投稿目</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <figure class="fig">
+      <svg viewBox="0 0 700 354" role="img" aria-label="紹介文の型。書き出し、どう変わるか、特徴、注意点、おすすめの人、ハッシュタグの順">
+<rect class="pill" x="6" y="16" width="112" height="30" rx="15"/><text class="pt" x="62" y="35" text-anchor="middle">書き出し</text><rect class="bx-on" x="130" y="6" width="564" height="50" rx="3"/><text class="t" x="144" y="27" style="font-size:14px">散らかるおもちゃをポイポイ収納</text><text class="s" x="144" y="47">30字以内。困りごとがラクになる一言</text>
+<rect class="pill" x="6" y="74" width="112" height="30" rx="15"/><text class="pt" x="62" y="93" text-anchor="middle">どう変わるか</text><rect class="bx" x="130" y="64" width="564" height="50" rx="3"/><text class="t" x="144" y="85" style="font-size:14px">ボックスに分けて入れられるので、お片付けがラクになりそうです</text><text class="s" x="144" y="105">使っていない商品は「〜そうです」</text>
+<rect class="pill" x="6" y="132" width="112" height="30" rx="15"/><text class="pt" x="62" y="151" text-anchor="middle">特徴</text><rect class="bx" x="130" y="122" width="564" height="50" rx="3"/><text class="t" x="144" y="143" style="font-size:14px">✔ 引き出しボックス6個付き　✔ 取り外しできる</text><text class="s" x="144" y="163">商品ページで確認したことだけ</text>
+<rect class="pill" x="6" y="190" width="112" height="30" rx="15"/><text class="pt" x="62" y="209" text-anchor="middle">注意点</text><rect class="bx" x="130" y="180" width="564" height="50" rx="3"/><text class="t" x="144" y="201" style="font-size:14px">※ 組み立てが必要です</text><text class="s" x="144" y="221">買う前に知りたいことを正直に</text>
+<rect class="pill" x="6" y="248" width="112" height="30" rx="15"/><text class="pt" x="62" y="267" text-anchor="middle">おすすめの人</text><rect class="bx" x="130" y="238" width="564" height="50" rx="3"/><text class="t" x="144" y="259" style="font-size:14px">・毎日のおもちゃの片付けに悩んでいるママ</text><text class="s" x="144" y="279">「私のことだ」と思ってもらう</text>
+<rect class="pill" x="6" y="306" width="112" height="30" rx="15"/><text class="pt" x="62" y="325" text-anchor="middle">ハッシュタグ</text><rect class="bx" x="130" y="296" width="564" height="50" rx="3"/><text class="t" x="144" y="317" style="font-size:14px">#おもちゃ収納　#子ども部屋収納</text><text class="s" x="144" y="337">探す人が検索しそうな言葉</text>
+      </svg>
+      <figcaption>おもちゃ収納ラックを紹介する場合の例です（説明用の架空の商品です）。<span class="swipe">図は横に動かせます →</span></figcaption>
+    </figure>
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>貼って送ると、その商品を使ったことがあるかを聞かれます。</span></li>
+          <li><span>使ったことがあれば、よかったところと惜しかったところの両方を伝えます。なければ「ない」で大丈夫です。</span></li>
+          <li><span>書き出しの案が3つと、紹介文が出てきます。</span></li>
+        </ol>
+        <p class="why">惜しかったところまで書いてある紹介文のほうが、読む人は安心して選べます。使っていない商品を、使ったように書くのはやめておきましょう。</p>
+      </div>
+      <div class="block">
+        <span class="where">ChatGPTの同じチャットで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 05｜プロンプト</span><button class="copy" type="button" data-target="text-p5">コピーする</button></div>
+          <pre id="text-p5" tabindex="0">選んだ商品の、楽天ROOMの紹介文を作ってください。
+
+まず「この商品は使ったことがありますか？あれば、よかったところと惜しかったところも教えてください」とだけ聞いてください。
+答えたら、次の順番で書いてください。
+
+1. 書き出しの1文を3案：30字以内。どんな困りごとがラクになるのかがわかる文
+2. その商品で、困りごとがどう変わるかを1〜2文
+3. 特徴を「✔」の箇条書きで3〜5個
+4. 買う前に知っておいてほしい注意点を「※」で1〜2個
+5. 「こんな人におすすめ」を2〜3個
+6. ハッシュタグを3〜5個：商品を探す人が検索しそうな言葉。「#」は半角
+
+【守ること】
+・私が送った情報だけを使う。足りないことは作らずに、私に聞く。
+・使ったことがない商品は、使った感想のように書かない。
+・使ったことがある商品は、私の感想をそのまま生かす。
+・「絶対」「必ず」や、美容・健康の効果を言い切る表現は使わない。</pre>
+        </div>
+        <p class="toast" id="toast-p5" aria-live="polite"></p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="r5">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 06 -->
+  <article class="recipe" id="r6" aria-labelledby="r6-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>06</strong></div>
+      <div>
+        <h2 id="r6-title">投稿前に仕上げる</h2>
+        <span class="when">1投稿目</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>貼って送り、好きな書き出しを番号で選びます。</span></li>
+          <li><span>「自分ならこう言わない」と思うところがあれば、一緒に伝えます。</span></li>
+          <li><span>直した紹介文をコピーして、ROOMの投稿画面に貼ります。</span></li>
+          <li><span>最後に出てくる「投稿前に確認すること」を、商品ページと見比べます。</span></li>
+        </ol>
+        <p class="why">ちゃんと自分の言葉で書いてほしいので、出てきた文は見本として活用してください。ひと言でも自分の言葉に変えると、ぐっとあなたらしい紹介になります。文字数の上限は投稿画面で確認してくださいね。</p>
+      </div>
+      <div class="block">
+        <span class="where">ChatGPTの同じチャットで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 06｜プロンプト</span><button class="copy" type="button" data-target="text-p6">コピーする</button></div>
+          <pre id="text-p6" tabindex="0">紹介文を仕上げます。
+まず「書き出しはどれにしますか？2つを組み合わせても大丈夫です。ほかに、自分なら言わない言い方があれば教えてください」とだけ聞いてください。
+
+答えたら、直した紹介文を、そのまま貼れるように1つのコードブロックで出してください。
+
+そのあとに「投稿前に確認すること」を3つ出してください。
+・商品ページと見比べたほうがいい情報（色、サイズ、価格など）を、この商品に合わせて具体的に書く。
+・期限のある言葉（「今だけ」など）が入っていたら、必ず知らせる。</pre>
+        </div>
+        <p class="toast" id="toast-p6" aria-live="polite"></p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="r6">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 07 -->
+  <article class="recipe" id="r7" aria-labelledby="r7-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>07</strong></div>
+      <div>
+        <h2 id="r7-title">7日間の作業表を作る</h2>
+        <span class="when">1投稿目のあと</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>貼って送り、1日に使える時間を答えます。</span></li>
+          <li><span>忙しくなりそうな日を伝えます。</span></li>
+          <li><span>7日分の「やること」と「その日に試すこと」が表で出てきます。</span></li>
+        </ol>
+        <p class="why">2日目からの予定は、あくまで仮のものです。RECIPE 09の振り返りで決まった「明日試すこと」を優先してください。予定どおりにできない日があっても、次の日から続ければ大丈夫です。</p>
+      </div>
+      <div class="block">
+        <span class="where">ChatGPTの同じチャットで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 07｜プロンプト</span><button class="copy" type="button" data-target="text-p7">コピーする</button></div>
+          <pre id="text-p7" tabindex="0">今日を1日目として、楽天ROOMを7日間続けるための作業表を作ってください。
+
+まず、次の2つを1つずつ聞いてください。
+1. 1日に使える時間は何分ですか？
+2. この7日間で、忙しくなりそうな日はありますか？
+
+答えたら「日にち／やること／その日に試すこと／投稿数の目安／かかる時間」の表だけを出してください。
+
+【守ること】
+・商品選び、紹介文、投稿、振り返りが、使える時間の中に収まるようにする。
+・1日目は、もう投稿した1件のほかに、あと2件投稿する予定にする。
+・忙しい日は時間を短くする。ただし、投稿は1件だけ残す。
+・毎日同じ作業のくり返しにせず、2日目からは「その日に試すこと」を1つずつ変えて入れる。（例：投稿数を増やす、時間帯を変える、ランキングから商品を選ぶ、同じテーマの人の投稿にいいねする）
+・2日目からは仮の予定にする。毎日の振り返りの結果で変えていく。
+・SNSでの発信は入れない。楽天ROOMの中でできることだけにする。</pre>
+        </div>
+        <p class="toast" id="toast-p7" aria-live="polite"></p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="r7">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 08 -->
+  <article class="recipe" id="r8" aria-labelledby="r8-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>08</strong></div>
+      <div>
+        <h2 id="r8-title">2投稿目からの紹介文を作る</h2>
+        <span class="when">投稿のたび</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>貼ったら、送る前に4つの項目を書き込みます。</span></li>
+          <li><span>書き出しの案と紹介文が、1投稿目と同じ形で出てきます。</span></li>
+          <li><span>好きな書き出しを選び、商品ページと見比べてから投稿します。</span></li>
+        </ol>
+        <p class="why">商品選びに迷った日は、RECIPE 04に戻ってもOKです。</p>
+      </div>
+      <div class="block">
+        <span class="where">ChatGPTの同じチャットで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 08｜プロンプト</span><button class="copy" type="button" data-target="text-p8" data-toast="貼り付けたら、4つの項目を書き込んでから送ってください。">コピーする</button></div>
+          <pre id="text-p8" tabindex="0">次の商品の紹介文を、前と同じ形で作ってください。書き出しは3案お願いします。
+
+商品名：
+どんな困りごとに合うか：
+商品ページで確認した特徴と注意点：
+使ったことがあるか（あれば感想）：</pre>
+        </div>
+        <p class="toast" id="toast-p8" aria-live="polite"></p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="r8">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 09 -->
+  <article class="recipe" id="r9" aria-labelledby="r9-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>09</strong></div>
+      <div>
+        <h2 id="r9-title">1日の振り返りをする</h2>
+        <span class="when">毎日の終わり</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <figure class="fig">
+      <svg viewBox="0 0 700 146" role="img" aria-label="毎日の流れ。投稿する、数字をメモする、振り返る、明日試すことを1つ決める、をくり返す">
+<rect class="bx" x="6" y="10" width="156" height="84" rx="3"/><text class="n" x="20" y="34">1</text><text class="t" x="20" y="59">投稿する</text><text class="s" x="20" y="80">RECIPE 08で作る</text>
+<path class="arh" d="M166 46 L177 52 L166 58 Z"/>
+<rect class="bx" x="181" y="10" width="156" height="84" rx="3"/><text class="n" x="195" y="34">2</text><text class="t" x="195" y="59">数字をメモ</text><text class="s" x="195" y="80">クリック・いいね</text>
+<path class="arh" d="M341 46 L352 52 L341 58 Z"/>
+<rect class="bx" x="356" y="10" width="156" height="84" rx="3"/><text class="n" x="370" y="34">3</text><text class="t" x="370" y="59">振り返る</text><text class="s" x="370" y="80">RECIPE 09に貼る</text>
+<path class="arh" d="M516 46 L527 52 L516 58 Z"/>
+<rect class="bx-on" x="531" y="10" width="156" height="84" rx="3"/><text class="n" x="545" y="34">4</text><text class="t" x="545" y="59">明日試すこと</text><text class="s" x="545" y="80">1つだけ変える</text>
+<path class="ar" d="M609 98 V120 H84 V104"/><path class="arh" d="M78 106 L84 96 L90 106 Z"/><text class="s" x="346" y="138" text-anchor="middle">次の日も、同じチャットで続ける</text>
+      </svg>
+      <figcaption>一度に全部を変えると、何がよかったのか分からなくなります。変えるのは1日1つだけ。<span class="swipe">図は横に動かせます →</span></figcaption>
+    </figure>
+      <div class="block">
+        <h3><em>使い方</em></h3>
+        <ol class="method">
+          <li><span>貼ったら、「〇日目」の数字と、その日の記録を書き込みます。</span></li>
+          <li><span>分からない数字は、空欄のままで大丈夫です。</span></li>
+          <li><span>変わったこと、考えられる理由、明日試すことが返ってきます。1日目からの記録も表で残ります。</span></li>
+        </ol>
+        <p class="why">売上だけを見ていると、最初の時期はどうしても不安になります。クリックやいいねの小さな変化も一緒に残しておくと、次に何を変えればいいかが見えてきます。いいねは、気になった投稿に自分の手でつけてくださいね。</p>
+      </div>
+      <div class="block">
+        <span class="where">ChatGPTの同じチャットで送る</span>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 09｜プロンプト</span><button class="copy" type="button" data-target="text-p9" data-toast="貼り付けたら、今日の記録を書き込んでから送ってください。">コピーする</button></div>
+          <pre id="text-p9" tabindex="0">今日の楽天ROOMの振り返りをします。
+
+〇日目
+投稿数と時間：
+クリック数：
+いいね・フォロワー：
+投稿以外にやったこと：
+今日の出来事や感じたこと：
+
+次の3つを短く教えてください。
+1. 昨日と比べて変わったこと（1日目は、できたことを1つ）
+2. 反応が少ない場合、考えられる理由を2つまで。「商品がテーマに合っているか」「書き出しが具体的か」「プロフィールで何のROOMかわかるか」「まだ見つけてもらえていないだけか」から考える
+3. 明日試すことを1つだけ。何を、いつ、何回やるかまで
+
+最後に「日にち／投稿数／クリック数／いいね／やったこと／明日試すこと」の表に今日の分を足して、1日目からの記録を全部見せてください。
+
+【守ること】
+・空欄は「不明」とし、数字を作らない。
+・1日の結果だけで、効果があったと決めつけない。
+・明日試すことは、反応を見るだけで終わらせず、自分から動くことにする。前の日と同じことは選ばない。（例：投稿数を増やす、時間帯を変える、ランキングから商品を選ぶ、書き出しを変える、プロフィールを直す、同じテーマの人の投稿にいいねする）
+・忙しい日の前は、5〜10分でできることにする。</pre>
+        </div>
+        <p class="toast" id="toast-p9" aria-live="polite"></p>
+      </div>
+      <label class="done"><input type="checkbox" data-key="r9">ここまでできた</label>
+    </div>
+  </article>
+
+  <section class="prep" aria-labelledby="honest">
+    <p class="section-label">さいごに</p>
+    <h2 id="honest">最後に、正直にお伝えしたいところ</h2>
+    <p class="why">このレシピは、楽天ROOMを迷わずに始めて、続けるためのものです。使えば必ず売れる、というものではありません。</p>
+    <p class="why">紹介文が整っても、見てくれる人がいなければ、なかなか購入まではつながりません。「自分の場合は、どうやって見てもらえばいいんだろう？」というところは、テーマや使える時間によって答えが変わります。</p>
+    <p class="why">個別相談会では、あなたの生活や得意なことに合わせて、どう組み合わせていくのがよさそうかを1対1でお話ししています。1人で考えて止まってしまったときは、頼ってくださいね。</p>
+    <p class="small">※このページは2026年12月22日時点の内容です。楽天ROOMやChatGPTの画面、ルール、報酬の条件は変わることがあります。投稿の前に、公式の案内と利用規約を確認してください。</p>
+  </section>
+
+  <section class="today" aria-labelledby="today">
+    <p class="section-label">今日これだけは</p>
+    <h2 id="today">まずは、テーマを1つ決めるところまで</h2>
+    <ul class="checks">
+      <li><span>ChatGPTで新しいチャットを1つ作る</span></li>
+      <li><span>RECIPE 01を貼って、3つの質問に答える</span></li>
+      <li><span>続けられそうなテーマを1つ選ぶ</span></li>
+    </ul>
+    <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="923">
+    <p class="why">時間がある日は、そのままRECIPE 06まで進めて、1投稿目を出してみましょう。</p>
+  </section>
+
+  <section class="closing" aria-labelledby="bye">
+    <h2 id="bye">最後まで見てくださって、ありがとうございます</h2>
+    <p>このチャンネルでは、2児ママの私がやってきた在宅副業や、AIを使って稼げる副業の最新情報をお届けしていきます。</p>
+    <p>使ってみた感想や、「ここが分からなかった」ということがあれば、ぜひ動画のコメント欄で教えてください。ひとつずつ読ませていただいています。</p>
+    <p>楽天ROOMに慣れてきたら、次にぜひ組み合わせてほしいのがインスタです。写真やリールで商品の使い心地まで伝えられるので、楽天ROOMとの相性がいいんです。投稿を続けるほど、発信の力が自分に積み上がっていきますよ。</p>
+    <p>公式LINEで、この画像の「<b>こちらをタップ</b>」を押してみてくださいね！</p>
+    <div class="line-cta">
+      <a class="line-banner" href="https://utage-system.com/line/open/DiKlWtTBWHQ1?mtid=vOQH2rKXSEsv" target="_blank" rel="noopener"><img src="img/yura_line_insta_kyoumi.webp" alt="AI×インスタで収益化する方法 興味あります！こちらをタップ" width="781" height="390" loading="lazy"></a>
+      <p class="arrow" aria-hidden="true">▼</p>
+    </div>
+    <p><b>公式LINE限定</b>で、こちらの「<b>AI×インスタ ゼロからの完全ロードマップ</b>」の記事をプレゼントしています！</p>
+    <div class="line-cta">
+      <a class="line-banner" href="https://utage-system.com/line/open/DiKlWtTBWHQ1?mtid=vOQH2rKXSEsv" target="_blank" rel="noopener"><img src="img/yura_insta_roadmap.webp" alt="AI×インスタ ゼロからの完全ロードマップ" width="892" height="501" loading="lazy"></a>
+      <a class="line-btn" href="https://utage-system.com/line/open/DiKlWtTBWHQ1?mtid=vOQH2rKXSEsv" target="_blank" rel="noopener">公式LINEで受け取る</a>
+    </div>
+    <img class="chibi-family" src="img/yura_chibi_05_family.webp" alt="手を振るゆらと息子2人" width="720">
+  </section>
+
+<footer>YURA AI ZAITAKU</footer>
+</main>
+
+<script>
+(function(){
+  function selectText(el){
+    var r=document.createRange(); r.selectNodeContents(el);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-target');
+      var pre=document.getElementById(id);
+      var toast=document.getElementById(id.replace('text','toast'));
+      var msg=btn.getAttribute('data-toast')||'ChatGPTの同じチャットに貼り付けて送ってください。';
+      var text=pre.textContent;
+      function ok(){btn.textContent='コピーしました';toast.textContent=msg;setTimeout(function(){btn.textContent='コピーする';},2200);}
+      function ng(){selectText(pre);toast.textContent='自動でコピーできなかったので、選択した文字をコピーしてください。';}
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,ng);}else{ng();}
+      }catch(e){ng();}
+    });
+  });
+
+  /* 「ここまでできた」のチェックを、このブラウザに覚えておく */
+  var KEY='yura-room-recipe-done';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  function paint(){
+    document.querySelectorAll('.index a[data-key]').forEach(function(a){
+      a.classList.toggle('is-done',!!state[a.getAttribute('data-key')]);
+    });
+  }
+  document.querySelectorAll('.done input').forEach(function(cb){
+    var k=cb.getAttribute('data-key');
+    cb.checked=!!state[k];
+    cb.addEventListener('change',function(){
+      state[k]=cb.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<!-- checklist-tap:start -->
+<style>
+.check li[data-ck],.checks li[data-ck]{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.check li[data-ck]::before,.checks li[data-ck]::before{transition:background-color .15s}
+.check li.is-done::before,.checks li.is-done::before{background-color:var(--ck-color,#F4B400)!important;border-color:var(--ck-color,#F4B400)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:85%!important}
+.check li.is-done > b,.check li.is-done > strong,.checks li.is-done > b,.checks li.is-done > strong{opacity:.7}
+.check li[data-ck]:focus-visible,.checks li[data-ck]:focus-visible{outline:2px solid var(--ck-color,#F4B400);outline-offset:3px;border-radius:6px}
+</style>
+<script>
+(function(){
+  var KEY = "ck:" + location.pathname;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  var items = document.querySelectorAll(".check li, .checks li");
+  Array.prototype.forEach.call(items, function(li, i){
+    if (li.querySelector("input")) return;
+    var id = String(i);
+    li.setAttribute("data-ck", id);
+    li.setAttribute("role", "checkbox");
+    li.setAttribute("tabindex", "0");
+    try {
+      var c = getComputedStyle(li, "::before").borderTopColor;
+      if (c && c !== "rgba(0, 0, 0, 0)") li.style.setProperty("--ck-color", c);
+    } catch (e) {}
+    function render(){
+      var on = !!saved[id];
+      li.classList.toggle("is-done", on);
+      li.setAttribute("aria-checked", on ? "true" : "false");
+    }
+    function toggle(ev){
+      if (ev && ev.target && ev.target.closest && ev.target.closest("a,button,input")) return;
+      saved[id] = !saved[id];
+      if (!saved[id]) delete saved[id];
+      save(); render();
+    }
+    li.addEventListener("click", toggle);
+    li.addEventListener("keydown", function(ev){
+      if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); toggle(ev); }
+    });
+    render();
+  });
+})();
+</script>
+<!-- checklist-tap:end -->
+</body>
+</html>
