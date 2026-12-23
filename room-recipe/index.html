@@ -153,6 +153,15 @@ h3 em{font-style:normal;font-family:var(--body);font-size:11.5px;font-weight:700
 footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 .fig figcaption a,.checks a{color:var(--cocoa-deep);font-weight:700}
+.cue{margin:-8px 0;padding:16px 20px;border-radius:10px;border:2px solid var(--cocoa);background:#fff;line-height:1.8}
+.cue b{display:block;font-size:17px;color:var(--cocoa-deep)}
+.cue span{display:block;font-size:14.5px}
+.cue i{display:inline-block;font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:1px 12px;margin-bottom:4px;background:#2F6F5E;color:#fff}
+.cue.room{border-color:#B0006A;background:#FFF6FB}
+.cue.room i{background:#B0006A}
+.cue.room b{color:#8A0053}
+.app{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:0 8px;margin-right:7px;background:#2F6F5E;color:#fff}
+.app.rm{background:#B0006A}
 .tag{display:inline-block;margin:4px 0 0 8px;padding:1px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--cocoa);color:#fff}
 .tag-do{background:#fff;color:var(--cocoa-deep);border:1px solid var(--cocoa)}
 .screens{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 10px}
@@ -263,9 +272,10 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     <p class="section-label">進め方</p>
     <h2 id="prep">このページの使い方</h2>
     <ul class="checks">
-      <li><span>「ChatGPTに貼る」のレシピは、プロンプトをコピーして送る</span></li>
-      <li><span>「自分で操作」のレシピは、手順と図を見ながら進める</span></li>
+      <li><span>「ChatGPTの画面」のレシピは、プロンプトをコピーして送る</span></li>
+      <li><span>「楽天ROOMの画面」のレシピは、手順と図を見ながら進める</span></li>
       <li><span>プロンプトは、最初から最後まで同じチャットに貼る</span></li>
+      <li><span>画面を切り替えるタイミングは、レシピの間にある案内を見る</span></li>
     </ul>
     <p class="why">同じチャットを使い続けると、決めたテーマや毎日の記録をChatGPTが引き継いでくれます。本名や住所など、個人が分かることは入力しないでください。</p>
     <p class="why">途中で「どこを押せばいいんだろう？」と止まったら、その画面をスクリーンショットに撮って、同じチャットに「この画面からどうすればいい？」と送ってみてください。次にやることを教えてくれます。名前やメールアドレスが映っているときは、隠してから送ってくださいね。</p>
@@ -277,7 +287,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <div class="num"><span>RECIPE</span><strong>01</strong></div>
       <div>
         <h2 id="r1-title">準備をする</h2>
-        <span class="when">最初に1回・どれも無料</span><span class="tag tag-do">自分で操作</span>
+        <span class="when">最初に1回・どれも無料</span><span class="tag tag-do">スマホの準備</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
     </div>
@@ -298,13 +308,15 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
+  <aside class="cue"><i>ChatGPT</i><b>ここで、ChatGPTを開きます</b><span>新しいチャットを1つ作ってください。RECIPE 07までは、ChatGPTで進めます。楽天ROOMは、まだ開かなくて大丈夫です。</span></aside>
+
   <!-- RECIPE 02 -->
   <article class="recipe" id="r2" aria-labelledby="r2-title">
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>02</strong></div>
       <div>
         <h2 id="r2-title">何を紹介するROOMにするかを決める</h2>
-        <span class="when">最初に1回</span><span class="tag">ChatGPTに貼る</span>
+        <span class="when">最初に1回</span><span class="tag">ChatGPTの画面</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
     </div>
@@ -350,13 +362,15 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
+  <aside class="cue"><i>ChatGPT</i><b>ChatGPTの画面は、このまま開いておきます</b><span>テーマが決まったら、このページに戻ってRECIPE 03をコピー。同じチャットに、そのまま続けて貼ります。</span></aside>
+
   <!-- RECIPE 03 -->
   <article class="recipe" id="r3" aria-labelledby="r3-title">
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>03</strong></div>
       <div>
         <h2 id="r3-title">名前と自己紹介を作る</h2>
-        <span class="when">最初に1回</span><span class="tag">ChatGPTに貼る</span>
+        <span class="when">最初に1回</span><span class="tag">ChatGPTの画面</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900">
     </div>
@@ -400,13 +414,15 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
+  <aside class="cue"><i>ChatGPT</i><b>ChatGPTの画面は、このまま続けます</b><span>名前、自己紹介、URLは、RECIPE 08で使います。チャットに残るので、メモしなくて大丈夫です。</span></aside>
+
   <!-- RECIPE 04 -->
   <article class="recipe" id="r4" aria-labelledby="r4-title">
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>04</strong></div>
       <div>
         <h2 id="r4-title">顔出しなしのアイコンを作る</h2>
-        <span class="when">最初に1回</span><span class="tag">ChatGPTに貼る</span>
+        <span class="when">最初に1回</span><span class="tag">ChatGPTの画面</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
     </div>
@@ -453,13 +469,15 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
+  <aside class="cue"><i>ChatGPT</i><b>画像を保存したら、同じチャットで続けます</b><span>楽天ROOMには、まだ登録しません。先に、紹介する商品を決めます。</span></aside>
+
   <!-- RECIPE 05 -->
   <article class="recipe" id="r5" aria-labelledby="r5-title">
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>05</strong></div>
       <div>
         <h2 id="r5-title">売れやすい商品を調べて、一覧にする</h2>
-        <span class="when">商品を探すとき</span><span class="tag">ChatGPTに貼る</span>
+        <span class="when">商品を探すとき</span><span class="tag">ChatGPTの画面</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
     </div>
@@ -526,13 +544,15 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
+  <aside class="cue"><i>ChatGPT</i><b>商品を確認したら、ChatGPTに戻ります</b><span>楽天市場で商品ページを見たあとも、同じチャットに戻って続けます。</span></aside>
+
   <!-- RECIPE 06 -->
   <article class="recipe" id="r6" aria-labelledby="r6-title">
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>06</strong></div>
       <div>
         <h2 id="r6-title">選んだ商品の紹介文を作る</h2>
-        <span class="when">最初に1回貼ればOK</span><span class="tag">ChatGPTに貼る</span>
+        <span class="when">最初に1回貼ればOK</span><span class="tag">ChatGPTの画面</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900">
     </div>
@@ -600,13 +620,15 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
+  <aside class="cue"><i>ChatGPT</i><b>紹介文を直したいときだけ、このままRECIPE 07へ</b><span>直さないときは、ここで楽天ROOMに移ります。はじめての投稿はRECIPE 08へ、2回目からはRECIPE 09へ進んでください。</span></aside>
+
   <!-- RECIPE 07 -->
   <article class="recipe" id="r7" aria-labelledby="r7-title">
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>07</strong></div>
       <div>
         <h2 id="r7-title">投稿前に仕上げる</h2>
-        <span class="when">直したいときだけ</span><span class="tag">ChatGPTに貼る</span>
+        <span class="when">直したいときだけ</span><span class="tag">ChatGPTの画面</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
     </div>
@@ -642,13 +664,15 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
+  <aside class="cue room"><i>楽天ROOM</i><b>ここで、楽天ROOMのアプリを開きます</b><span>ChatGPTは閉じずに、そのまま残しておいてください。名前や自己紹介をコピーするときに、行き来します。</span></aside>
+
   <!-- RECIPE 08 -->
   <article class="recipe" id="r8" aria-labelledby="r8-title">
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>08</strong></div>
       <div>
         <h2 id="r8-title">楽天ROOMに登録する</h2>
-        <span class="when">最初に1回</span><span class="tag tag-do">自分で操作</span>
+        <span class="when">最初に1回</span><span class="tag tag-do">楽天ROOMの画面</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
     </div>
@@ -681,13 +705,15 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
+  <aside class="cue room"><i>楽天ROOM</i><b>楽天ROOMは、このまま開いておきます</b><span>登録が終わったら、いよいよ投稿です。ChatGPTで作った紹介文を、楽天ROOMに貼っていきます。</span></aside>
+
   <!-- RECIPE 09 -->
   <article class="recipe" id="r9" aria-labelledby="r9-title">
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>09</strong></div>
       <div>
         <h2 id="r9-title">楽天ROOMに投稿する</h2>
-        <span class="when">紹介文ができたら</span><span class="tag tag-do">自分で操作</span>
+        <span class="when">紹介文ができたら</span><span class="tag tag-do">楽天ROOMの画面</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
     </div>
@@ -695,12 +721,12 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <div class="block">
         <h3><em>手順</em></h3>
         <ol class="method">
-          <li><span>ChatGPTの紹介文の下にある「検索に入れる言葉」をコピーします。</span></li>
-          <li><span>楽天ROOMのアプリを開いて、検索の欄（虫めがねのマーク）に貼って検索します。</span></li>
+          <li><span><b class="app">ChatGPT</b>紹介文の下にある「検索に入れる言葉」をコピーします。</span></li>
+          <li><span><b class="app rm">楽天ROOM</b>アプリに切り替えて、検索の欄（虫めがねのマーク）に貼って検索します。</span></li>
           <li><span>紹介したい商品を押して開きます。色やサイズ、価格が合っているかも、ここで見ておきます。</span></li>
           <li><span><b>画面の左下にある「投稿」</b>を押します。右の赤いボタン「楽天市場で詳細を見る」は、お買い物をするときのボタンです。</span></li>
-          <li><span>ChatGPTに戻って、紹介文をコピーします。</span></li>
-          <li><span>楽天ROOMの<b>「商品紹介」の欄</b>に、紹介文を貼ります。写真は、最初から入っている商品画像のままで大丈夫です。</span></li>
+          <li><span><b class="app">ChatGPT</b>投稿の画面は閉じずに、ChatGPTに戻って紹介文をコピーします。</span></li>
+          <li><span><b class="app rm">楽天ROOM</b>もう一度切り替えて、<b>「商品紹介」の欄</b>に、紹介文を貼ります。写真は、最初から入っている商品画像のままで大丈夫です。</span></li>
           <li><span>ハッシュタグの「#」が半角になっているか、紹介文の内容が商品と合っているかを見ます。</span></li>
           <li><span><b>右上の「投稿」</b>を押します。「投稿が完了しました」と出たら、右上の×で閉じます。</span></li>
           <li><span>右下の「my ROOM」を開いて、「商品」に投稿した商品が出ていれば完成です。</span></li>
@@ -735,13 +761,15 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
+  <aside class="cue room"><i>楽天ROOM</i><b>楽天ROOMの画面で、そのまま続けます</b><span>ChatGPTは、いったん使いません。</span></aside>
+
   <!-- RECIPE 10 -->
   <article class="recipe" id="r10" aria-labelledby="r10-title">
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>10</strong></div>
       <div>
         <h2 id="r10-title">投稿を見つけてもらう</h2>
-        <span class="when">1投稿目ができたら</span><span class="tag tag-do">自分で操作</span>
+        <span class="when">1投稿目ができたら</span><span class="tag tag-do">楽天ROOMの画面</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900">
     </div>
@@ -763,13 +791,15 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
+  <aside class="cue"><i>ChatGPT</i><b>1日の終わりに、ChatGPTに戻ります</b><span>今日使っていたのと同じチャットを開いて、RECIPE 11を貼ります。</span></aside>
+
   <!-- RECIPE 11 -->
   <article class="recipe" id="r11" aria-labelledby="r11-title">
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>11</strong></div>
       <div>
         <h2 id="r11-title">1日の振り返りをする</h2>
-        <span class="when">毎日の終わり</span><span class="tag">ChatGPTに貼る</span>
+        <span class="when">毎日の終わり</span><span class="tag">ChatGPTの画面</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
     </div>
@@ -836,6 +866,8 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <label class="done"><input type="checkbox" data-key="r11">ここまでできた</label>
     </div>
   </article>
+
+  <aside class="cue"><i>ChatGPT</i><b>次の日は、同じチャットで「次はC」から</b><span>一覧に残っている商品の記号を送ると、次の紹介文ができます。できたら楽天ROOMを開いて、RECIPE 09へ。これを毎日くり返します。</span></aside>
 
   <section class="prep" id="more" aria-labelledby="more-t">
     <p class="section-label">慣れてきたら読むところ</p>
