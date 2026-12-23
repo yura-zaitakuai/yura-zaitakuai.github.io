@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ゆらの楽天ROOMスタートレシピ｜ゆらAI在宅</title>
-<meta name="description" content="ChatGPTに順番に貼るだけで、楽天ROOMのテーマ決めから、プロフィール、アイコン、売れやすい商品のリサーチ、紹介文、毎日の振り返りまで進められる7つのプロンプトです。">
+<meta name="description" content="ChatGPTの登録からアイコン作り、紹介文、楽天ROOMへの投稿まで、上から順番に進めるだけで1投稿目が完成します。コピーして使えるプロンプト7つと、押す場所の図つきです。">
 <meta property="og:title" content="ゆらの楽天ROOMスタートレシピ｜ゆらAI在宅">
-<meta property="og:description" content="ChatGPTに順番に貼るだけで、楽天ROOMのテーマ決めから、プロフィール、アイコン、売れやすい商品のリサーチ、紹介文、毎日の振り返りまで進められる7つのプロンプトです。">
+<meta property="og:description" content="ChatGPTの登録からアイコン作り、紹介文、楽天ROOMへの投稿まで、上から順番に進めるだけで1投稿目が完成します。コピーして使えるプロンプト7つと、押す場所の図つきです。">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://yura-zaitakuai.github.io/room-recipe/img/yura_chibi_05_family.webp">
 </head>
@@ -153,7 +153,20 @@ h3 em{font-style:normal;font-family:var(--body);font-size:11.5px;font-weight:700
 footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 .fig figcaption a,.checks a{color:var(--cocoa-deep);font-weight:700}
-.num strong.mark{font-size:26px;line-height:1.5}
+.tag{display:inline-block;margin:4px 0 0 8px;padding:1px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--cocoa);color:#fff}
+.tag-do{background:#fff;color:var(--cocoa-deep);border:1px solid var(--cocoa)}
+.screens{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 10px}
+.screens figure{margin:0}
+.screens svg{display:block;width:100%;height:auto;min-width:0}
+.screens figcaption{font-size:13px;line-height:1.6;margin-top:6px}
+.screens figcaption b{color:var(--cocoa);margin-right:5px}
+.tipl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tipl li{border-left:3px solid var(--sage);padding:2px 0 2px 12px;line-height:1.75}
+.tipl b{display:block;color:var(--cocoa-deep)}
+.more{border:1px solid var(--rule-strong);border-radius:6px;background:#fff;margin-top:12px}
+.more summary{cursor:pointer;font-weight:700;padding:14px 16px;color:var(--cocoa-deep)}
+.more div{padding:0 16px 16px}
+@media (max-width:600px){.screens{grid-template-columns:1fr 1fr}}
 .swipe{display:none}
 @media (max-width:600px){.swipe{display:block;color:var(--cocoa);font-weight:700}}
 
@@ -173,19 +186,22 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 
   <header class="cover">
     <div class="meta"><span>ゆらAI在宅</span></div>
-    <h1><small>ChatGPTに、順番に貼るだけ</small>ゆらの<br><span class="grad">楽天ROOM<br>スタートレシピ</span></h1>
-    <p class="lead">何を紹介するROOMにするかを決めるところから、売れやすい商品のリサーチ、紹介文、毎日の振り返りまで。動画の7日間チャレンジの流れを、そのままたどれる7つのプロンプトです。</p>
+    <h1><small>登録から投稿まで、これ1つで</small>ゆらの<br><span class="grad">楽天ROOM<br>スタートレシピ</span></h1>
+    <p class="lead">ChatGPTの登録から、アイコン作り、紹介文、楽天ROOMへの投稿まで。上から順番に進めるだけで、1投稿目が完成します。コピーして使えるプロンプトは7つ。押す場所も、図でまとめました。</p>
     <img class="chibi-hero" src="img/yura_chibi_01_wave.webp" alt="スマホを持って手を振るゆら" width="520" height="945">
     <nav class="index" aria-label="このページの内容">
-      <a href="#r1" data-key="r1"><b>RECIPE 01</b><span>テーマを決める</span></a>
-      <a href="#r2" data-key="r2"><b>RECIPE 02</b><span>名前と自己紹介</span></a>
-      <a href="#r3" data-key="r3"><b>RECIPE 03</b><span>アイコンを作る</span></a>
-      <a href="#g1" data-key="g1"><b>ROOM</b><span>楽天ROOMに登録する</span></a>
-      <a href="#r4" data-key="r4"><b>RECIPE 04</b><span>売れやすい商品を調べる</span></a>
-      <a href="#r5" data-key="r5"><b>RECIPE 05</b><span>紹介文を作る</span></a>
-      <a href="#r6" data-key="r6"><b>RECIPE 06</b><span>投稿前の仕上げ</span></a>
-      <a href="#g2" data-key="g2"><b>ROOM</b><span>楽天ROOMに投稿する</span></a>
-      <a href="#r7" data-key="r7"><b>RECIPE 07</b><span>1日の振り返り</span></a>
+      <a href="#r1" data-key="r1"><b>RECIPE 01</b><span>準備をする</span></a>
+      <a href="#r2" data-key="r2"><b>RECIPE 02</b><span>テーマを決める</span></a>
+      <a href="#r3" data-key="r3"><b>RECIPE 03</b><span>名前と自己紹介</span></a>
+      <a href="#r4" data-key="r4"><b>RECIPE 04</b><span>アイコンを作る</span></a>
+      <a href="#r5" data-key="r5"><b>RECIPE 05</b><span>売れやすい商品を選ぶ</span></a>
+      <a href="#r6" data-key="r6"><b>RECIPE 06</b><span>紹介文を作る</span></a>
+      <a href="#r7" data-key="r7"><b>RECIPE 07</b><span>紹介文を仕上げる</span></a>
+      <a href="#r8" data-key="r8"><b>RECIPE 08</b><span>楽天ROOMに登録する</span></a>
+      <a href="#r9" data-key="r9"><b>RECIPE 09</b><span>楽天ROOMに投稿する</span></a>
+      <a href="#r10" data-key="r10"><b>RECIPE 10</b><span>見つけてもらう</span></a>
+      <a href="#r11" data-key="r11"><b>RECIPE 11</b><span>1日の振り返り</span></a>
+      <a href="#more" data-key="more"><b>MORE</b><span>ランク・続け方・注意点</span></a>
     </nav>
   </header>
 
@@ -194,43 +210,64 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <p class="who">ゆらより</p>
       <p>動画を見てくださって、本当にありがとうございます。</p>
       <p>楽天ROOMは、登録そのものよりも「何を紹介したらいいんだろう？」「紹介文に何を書けばいいんだろう？」で手が止まりやすいんですよね。</p>
-      <p>このレシピでは、そこをChatGPTに質問してもらいながら決めていきます。ジャンルが決まっていなくても大丈夫。まずは1投稿目まで、一緒にやってみましょう。</p>
+      <p>そして、いざ投稿しようとすると「どこを押せばいいの？」でも止まりやすいんです。</p>
+      <p>このレシピでは、考えるところはChatGPTに手伝ってもらって、操作するところは図を見ながら進めます。ジャンルが決まっていなくても大丈夫。まずは1投稿目まで、一緒にやってみましょう。</p>
     </div>
   </section>
 
   <section class="overview" aria-labelledby="flow">
     <p class="section-label">全体の地図</p>
-    <h2 id="flow">テーマ決めから毎日の振り返りまで、7つのレシピ</h2>
+    <h2 id="flow">準備から1投稿目、そのあとの続け方まで</h2>
     <figure class="fig">
-      <svg viewBox="0 0 700 396" role="img" aria-label="7つのレシピの順番。01から03は最初に1回、04から06で投稿、07は毎日の終わりに使う">
+      <svg viewBox="0 0 700 396" role="img" aria-label="11のレシピの順番。01から04で土台を作り、05から09で投稿、10と11で見てもらい続ける">
 <text class="n" x="6" y="20">最初に1回だけ（ROOMの土台を作る）</text>
-<rect class="bx" x="6" y="32" width="214" height="84" rx="3"/><text class="n" x="22" y="56">01</text><text class="t" x="22" y="81">テーマ決め</text><text class="s" x="22" y="102">質問に答えて決める</text>
-<path class="arh" d="M223 68 L235 74 L223 80 Z"/>
-<rect class="bx" x="238" y="32" width="214" height="84" rx="3"/><text class="n" x="254" y="56">02</text><text class="t" x="254" y="81">名前と自己紹介</text><text class="s" x="254" y="102">案から選ぶ</text>
-<path class="arh" d="M455 68 L467 74 L455 80 Z"/>
-<rect class="bx" x="470" y="32" width="214" height="84" rx="3"/><text class="n" x="486" y="56">03</text><text class="t" x="486" y="81">アイコン</text><text class="s" x="486" y="102">顔出しなしで作る</text>
-<text class="n" x="6" y="154">投稿する（商品を選んで、紹介文を作る）</text>
-<rect class="bx-on" x="6" y="166" width="214" height="84" rx="3"/><text class="n" x="22" y="190">04</text><text class="t" x="22" y="215">商品リサーチ</text><text class="s" x="22" y="236">売れやすい物を一覧に</text>
-<path class="arh" d="M223 202 L235 208 L223 214 Z"/>
-<rect class="bx-on" x="238" y="166" width="214" height="84" rx="3"/><text class="n" x="254" y="190">05</text><text class="t" x="254" y="215">紹介文</text><text class="s" x="254" y="236">「Aにします」と送る</text>
-<path class="arh" d="M455 202 L467 208 L455 214 Z"/>
-<rect class="bx-on" x="470" y="166" width="214" height="84" rx="3"/><text class="n" x="486" y="190">06</text><text class="t" x="486" y="215">仕上げ</text><text class="s" x="486" y="236">直したいときだけ</text>
-<text class="n" x="6" y="288">毎日の終わり</text>
-<rect class="bx" x="6" y="300" width="214" height="84" rx="3"/><text class="n" x="22" y="324">07</text><text class="t" x="22" y="349">振り返り</text><text class="s" x="22" y="370">明日試すことを1つ</text>
+<rect class="bx" x="6" y="32" width="124" height="84" rx="3"/><text class="n" x="18" y="56">01</text><text class="t" x="18" y="81">準備</text><text class="s" x="18" y="102">アプリを入れる</text>
+<path class="arh" d="M133 68 L143 74 L133 80 Z"/>
+<rect class="bx" x="145" y="32" width="124" height="84" rx="3"/><text class="n" x="157" y="56">02</text><text class="t" x="157" y="81">テーマ</text><text class="s" x="157" y="102">質問に答える</text>
+<path class="arh" d="M272 68 L282 74 L272 80 Z"/>
+<rect class="bx" x="284" y="32" width="124" height="84" rx="3"/><text class="n" x="296" y="56">03</text><text class="t" x="296" y="81">名前</text><text class="s" x="296" y="102">案から選ぶ</text>
+<path class="arh" d="M411 68 L421 74 L411 80 Z"/>
+<rect class="bx" x="423" y="32" width="124" height="84" rx="3"/><text class="n" x="435" y="56">04</text><text class="t" x="435" y="81">アイコン</text><text class="s" x="435" y="102">顔出しなし</text>
+<text class="n" x="6" y="154">投稿する（2回目からは、06と09をくり返す）</text>
+<rect class="bx-on" x="6" y="166" width="124" height="84" rx="3"/><text class="n" x="18" y="190">05</text><text class="t" x="18" y="215">商品を選ぶ</text><text class="s" x="18" y="236">一覧にする</text>
+<path class="arh" d="M133 202 L143 208 L133 214 Z"/>
+<rect class="bx-on" x="145" y="166" width="124" height="84" rx="3"/><text class="n" x="157" y="190">06</text><text class="t" x="157" y="215">紹介文</text><text class="s" x="157" y="236">「A」と送る</text>
+<path class="arh" d="M272 202 L282 208 L272 214 Z"/>
+<rect class="bx-on" x="284" y="166" width="124" height="84" rx="3"/><text class="n" x="296" y="190">07</text><text class="t" x="296" y="215">仕上げ</text><text class="s" x="296" y="236">直す時だけ</text>
+<path class="arh" d="M411 202 L421 208 L411 214 Z"/>
+<rect class="bx-on" x="423" y="166" width="124" height="84" rx="3"/><text class="n" x="435" y="190">08</text><text class="t" x="435" y="215">ROOM登録</text><text class="s" x="435" y="236">最初に1回</text>
+<path class="arh" d="M550 202 L560 208 L550 214 Z"/>
+<rect class="bx-on" x="562" y="166" width="124" height="84" rx="3"/><text class="n" x="574" y="190">09</text><text class="t" x="574" y="215">投稿</text><text class="s" x="574" y="236">図のとおりに</text>
+<text class="n" x="6" y="288">見てもらう・続ける</text>
+<rect class="bx" x="6" y="300" width="124" height="84" rx="3"/><text class="n" x="18" y="324">10</text><text class="t" x="18" y="349">広げる</text><text class="s" x="18" y="370">検索・いいね</text>
+<path class="arh" d="M133 336 L143 342 L133 348 Z"/>
+<rect class="bx" x="145" y="300" width="124" height="84" rx="3"/><text class="n" x="157" y="324">11</text><text class="t" x="157" y="349">振り返り</text><text class="s" x="157" y="370">明日の1つ</text>
       </svg>
-      <figcaption>01から順番に、同じチャットに貼っていくだけです。<span class="swipe">図は横に動かせます →</span></figcaption>
+      <figcaption>01から順番に進めれば、1投稿目まで終わります。<span class="swipe">図は横に動かせます →</span></figcaption>
     </figure>
   </section>
 
+  <section class="prep" aria-labelledby="money">
+    <p class="section-label">先に知っておくこと</p>
+    <h2 id="money">投稿してから、報酬が入るまで</h2>
+    <ol class="method">
+      <li><span>楽天ROOMに、おすすめの商品と紹介文を投稿する</span></li>
+      <li><span>商品を探している人が、投稿を見つける</span></li>
+      <li><span>「楽天市場で詳細を見る」から、楽天市場の商品ページに進む</span></li>
+      <li><span>お買い物をしてもらえると、紹介した人に報酬が入る</span></li>
+    </ol>
+    <p class="why">リンクを押してから24時間以内にカゴに入れて、89日以内に購入されたものが対象です。条件に合えば、紹介した商品と違うものが買われたときも報酬になります。いいねやクリックだけでは、報酬は入りません。</p>
+  </section>
+
   <section class="prep" aria-labelledby="prep">
-    <p class="section-label">はじめる前に</p>
-    <h2 id="prep">うまく進めるための準備</h2>
+    <p class="section-label">進め方</p>
+    <h2 id="prep">このページの使い方</h2>
     <ul class="checks">
-      <li><span>ChatGPTのアプリと、楽天ROOMのアプリをスマホに入れておく</span></li>
-      <li><span>ChatGPTで新しいチャットを1つ作る（「一時チャット」ではアイコン画像が作れないので、通常のチャットで）</span></li>
-      <li><span>01から07まで、ずっと同じチャットに貼る</span></li>
+      <li><span>「ChatGPTに貼る」のレシピは、プロンプトをコピーして送る</span></li>
+      <li><span>「自分で操作」のレシピは、手順と図を見ながら進める</span></li>
+      <li><span>プロンプトは、最初から最後まで同じチャットに貼る</span></li>
     </ul>
-    <p class="why">同じチャットを使い続けると、決めたテーマや毎日の記録をChatGPTが引き継いでくれます。別のチャットに貼ると、また最初から説明することになるので気をつけてくださいね。本名や住所など、個人が分かることは入力しないでください。</p>
+    <p class="why">同じチャットを使い続けると、決めたテーマや毎日の記録をChatGPTが引き継いでくれます。本名や住所など、個人が分かることは入力しないでください。</p>
     <p class="why">途中で「どこを押せばいいんだろう？」と止まったら、その画面をスクリーンショットに撮って、同じチャットに「この画面からどうすればいい？」と送ってみてください。次にやることを教えてくれます。名前やメールアドレスが映っているときは、隠してから送ってくださいね。</p>
   </section>
 
@@ -239,8 +276,35 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     <div class="recipe-head">
       <div class="num"><span>RECIPE</span><strong>01</strong></div>
       <div>
-        <h2 id="r1-title">何を紹介するROOMにするかを決める</h2>
-        <span class="when">最初に1回</span>
+        <h2 id="r1-title">準備をする</h2>
+        <span class="when">最初に1回・どれも無料</span><span class="tag tag-do">自分で操作</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <div class="block">
+        <h3><em>手順</em></h3>
+        <ol class="method">
+          <li><span>スマホに「ChatGPT」のアプリを入れて開きます。GoogleやAppleのアカウントか、メールアドレスで登録できます。</span></li>
+          <li><span>ChatGPTで新しいチャットを1つ作ります。画面の下の入力欄に文章を入れて送ると、返事が届きます。</span></li>
+          <li><span>楽天会員のIDとパスワードを確認します。楽天市場で買い物をしたことがあれば、そのIDが使えます。はじめての場合は、無料の会員登録をします。</span></li>
+          <li><span>スマホに「楽天ROOM」のアプリを入れておきます。登録はRECIPE 08で一緒に進めるので、まだしなくて大丈夫です。</span></li>
+        </ol>
+      </div>
+      
+      
+      <p class="why">ChatGPTは無料のままで使えます。「一時チャット」ではアイコンの画像が作れないことがあるので、通常のチャットを使ってください。楽天ROOMはブラウザでも開けますが、投稿の場所が分かりやすいので、アプリで進めるのがおすすめです。</p>
+      <label class="done"><input type="checkbox" data-key="r1">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 02 -->
+  <article class="recipe" id="r2" aria-labelledby="r2-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>02</strong></div>
+      <div>
+        <h2 id="r2-title">何を紹介するROOMにするかを決める</h2>
+        <span class="when">最初に1回</span><span class="tag">ChatGPTに貼る</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
     </div>
@@ -255,10 +319,11 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         </ol>
         <p class="why">迷ったら「自分が本当に困ったことがあるもの」を選ぶのがおすすめです。同じことで困っている人の気持ちが分かるので、紹介文の言葉も出てきやすくなります。</p>
       </div>
+      
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
         <div class="prompt">
-          <div class="prompt-head"><span>RECIPE 01｜プロンプト</span><button class="copy" type="button" data-target="text-p1">コピーする</button></div>
+          <div class="prompt-head"><span>RECIPE 02｜プロンプト</span><button class="copy" type="button" data-target="text-p1">コピーする</button></div>
           <pre id="text-p1" tabindex="0">これから楽天ROOMを始めます。誰の、どんな困りごとに役立つROOMにするかを、一緒に決めてください。
 
 【進め方】
@@ -281,17 +346,17 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         </div>
         <p class="toast" id="toast-p1" aria-live="polite"></p>
       </div>
-      <label class="done"><input type="checkbox" data-key="r1">ここまでできた</label>
+      <label class="done"><input type="checkbox" data-key="r2">ここまでできた</label>
     </div>
   </article>
 
-  <!-- RECIPE 02 -->
-  <article class="recipe" id="r2" aria-labelledby="r2-title">
+  <!-- RECIPE 03 -->
+  <article class="recipe" id="r3" aria-labelledby="r3-title">
     <div class="recipe-head">
-      <div class="num"><span>RECIPE</span><strong>02</strong></div>
+      <div class="num"><span>RECIPE</span><strong>03</strong></div>
       <div>
-        <h2 id="r2-title">名前と自己紹介を作る</h2>
-        <span class="when">最初に1回</span>
+        <h2 id="r3-title">名前と自己紹介を作る</h2>
+        <span class="when">最初に1回</span><span class="tag">ChatGPTに貼る</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900">
     </div>
@@ -304,12 +369,13 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
           <li><span>ユーザー名、自己紹介、URLの文字の案と、登録画面で選ぶジャンル3つが出てきます。</span></li>
           <li><span>「ユーザー名は2、自己紹介はA、URLは1」のように選ぶと、コピーしやすい形にまとめてくれます。</span></li>
         </ol>
-        <p class="why">ROOMのURLは、登録したあとに変えられません。名前やテーマが変わっても使える、短い文字にしておくと安心です。ここではまだ登録しなくて大丈夫。RECIPE 03でアイコンを作ってから、まとめて入力します。</p>
+        <p class="why">ROOMのURLは、登録したあとに変えられません。名前やテーマが変わっても使える、短い文字にしておくと安心です。ここではまだ登録しなくて大丈夫。RECIPE 08でまとめて入力します。</p>
       </div>
+      
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
         <div class="prompt">
-          <div class="prompt-head"><span>RECIPE 02｜プロンプト</span><button class="copy" type="button" data-target="text-p2">コピーする</button></div>
+          <div class="prompt-head"><span>RECIPE 03｜プロンプト</span><button class="copy" type="button" data-target="text-p2">コピーする</button></div>
           <pre id="text-p2" tabindex="0">決まったテーマに合わせて、楽天ROOMのプロフィールを作ってください。
 
 まず「ROOMで使いたいニックネームはありますか？」とだけ聞いてください。
@@ -330,17 +396,17 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         </div>
         <p class="toast" id="toast-p2" aria-live="polite"></p>
       </div>
-      <label class="done"><input type="checkbox" data-key="r2">ここまでできた</label>
+      <label class="done"><input type="checkbox" data-key="r3">ここまでできた</label>
     </div>
   </article>
 
-  <!-- RECIPE 03 -->
-  <article class="recipe" id="r3" aria-labelledby="r3-title">
+  <!-- RECIPE 04 -->
+  <article class="recipe" id="r4" aria-labelledby="r4-title">
     <div class="recipe-head">
-      <div class="num"><span>RECIPE</span><strong>03</strong></div>
+      <div class="num"><span>RECIPE</span><strong>04</strong></div>
       <div>
-        <h2 id="r3-title">顔出しなしのアイコンを作る</h2>
-        <span class="when">最初に1回</span>
+        <h2 id="r4-title">顔出しなしのアイコンを作る</h2>
+        <span class="when">最初に1回</span><span class="tag">ChatGPTに貼る</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
     </div>
@@ -360,15 +426,16 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         <h3><em>使い方</em></h3>
         <ol class="method">
           <li><span>貼って送り、どんな人物や雰囲気がいいか、好きな色と一緒に答えます。</span></li>
-          <li><span>できあがった画像を、スマホに保存します。</span></li>
+          <li><span>できあがった画像をタップして、保存のボタンからスマホに保存します。</span></li>
           <li><span>直したいときは「背景をもう少し薄い色にしてください」のように、ひと言で伝えます。</span></li>
         </ol>
-        <p class="why">ChatGPTは、1日に作れる画像の枚数に限りがあることがあります。作れないと出たら、時間をおいてもう一度試してみてください。</p>
+        <p class="why">ChatGPTは、1日に作れる画像の枚数に限りがあることがあります。作れないと出たら、時間をおいてもう一度試してみてください。小さく表示されるので、細かいところまでこだわらなくて大丈夫。テーマに合った雰囲気になっていれば十分です。</p>
       </div>
+      
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
         <div class="prompt">
-          <div class="prompt-head"><span>RECIPE 03｜プロンプト</span><button class="copy" type="button" data-target="text-p3">コピーする</button></div>
+          <div class="prompt-head"><span>RECIPE 04｜プロンプト</span><button class="copy" type="button" data-target="text-p3">コピーする</button></div>
           <pre id="text-p3" tabindex="0">このROOMのアイコン画像を作ります。
 まず「どんな人物や雰囲気にしたいですか？好きな色もあれば教えてください」とだけ聞いてください。
 答えたら、次の条件でイラストを1枚作ってください。
@@ -382,74 +449,57 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         </div>
         <p class="toast" id="toast-p3" aria-live="polite"></p>
       </div>
-      <label class="done"><input type="checkbox" data-key="r3">ここまでできた</label>
+      <label class="done"><input type="checkbox" data-key="r4">ここまでできた</label>
     </div>
   </article>
 
-  <!-- 手順 楽天ROOMに登録する -->
-  <article class="recipe" id="g1" aria-labelledby="g1-title">
+  <!-- RECIPE 05 -->
+  <article class="recipe" id="r5" aria-labelledby="r5-title">
     <div class="recipe-head">
-      <div class="num"><span>ROOM</span><strong class="mark">登録</strong></div>
+      <div class="num"><span>RECIPE</span><strong>05</strong></div>
       <div>
-        <h2 id="g1-title">楽天ROOMに登録する</h2>
-        <span class="when">最初に1回・ChatGPTは使いません</span>
-      </div>
-      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
-    </div>
-    <div class="recipe-body">
-      <div class="block">
-        <h3><em>手順</em></h3>
-        <ol class="method">
-          <li><span>楽天ROOMを開いて、楽天会員でログインします。会員でない場合は、先に会員登録をします。</span></li>
-          <li><span>アカウント登録の画面で、プロフィール画像にアイコンを、ユーザー名にRECIPE 02で決めた名前を入れます。</span></li>
-          <li><span>URLの欄を、RECIPE 02で決めた文字に書きかえます。最初から「room_」で始まる仮の文字が入っているので、そのまま進まないように気をつけてください。</span></li>
-          <li><span>興味のあるジャンルを3つ以上選びます。最初からチェックが入っているものもあるので、いらないものは外します。</span></li>
-          <li><span>登録できたら「my ROOM」のプロフィール編集を開いて、自己紹介を貼ります。</span></li>
-        </ol>
-        <p class="why">この中でやり直しができないのは、URLだけです。名前や自己紹介、アイコンは、あとから何度でも変えられます。「おすすめユーザーをフォロー」のチェックは、外しても登録できます。</p>
-      </div>
-      <label class="done"><input type="checkbox" data-key="g1">ここまでできた</label>
-    </div>
-  </article>
-
-  <!-- RECIPE 04 -->
-  <article class="recipe" id="r4" aria-labelledby="r4-title">
-    <div class="recipe-head">
-      <div class="num"><span>RECIPE</span><strong>04</strong></div>
-      <div>
-        <h2 id="r4-title">売れやすい商品を調べて、一覧にする</h2>
-        <span class="when">商品を探すとき</span>
+        <h2 id="r5-title">売れやすい商品を調べて、一覧にする</h2>
+        <span class="when">商品を探すとき</span><span class="tag">ChatGPTに貼る</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
     </div>
     <div class="recipe-body">
       <figure class="fig">
-      <svg viewBox="0 0 700 146" role="img" aria-label="商品を選んで投稿するまでの流れ。一覧を見る、ROOMで検索する、記号を送る、貼って投稿する">
+      <svg viewBox="0 0 700 146" role="img" aria-label="商品を選んで投稿するまでの流れ。一覧を見る、商品を確認する、記号を送る、貼って投稿する">
 <rect class="bx" x="6" y="10" width="156" height="84" rx="3"/><text class="n" x="20" y="34">1</text><text class="t" x="20" y="59">一覧を見る</text><text class="s" x="20" y="80">A〜Hの8商品</text>
 <path class="arh" d="M166 46 L177 52 L166 58 Z"/>
-<rect class="bx" x="181" y="10" width="156" height="84" rx="3"/><text class="n" x="195" y="34">2</text><text class="t" x="195" y="59">ROOMで検索</text><text class="s" x="195" y="80">今も買えるか確認</text>
+<rect class="bx" x="181" y="10" width="156" height="84" rx="3"/><text class="n" x="195" y="34">2</text><text class="t" x="195" y="59">商品を確認</text><text class="s" x="195" y="80">今も買えるか見る</text>
 <path class="arh" d="M341 46 L352 52 L341 58 Z"/>
 <rect class="bx-on" x="356" y="10" width="156" height="84" rx="3"/><text class="n" x="370" y="34">3</text><text class="t" x="370" y="59">記号を送る</text><text class="s" x="370" y="80">「Aにします」</text>
 <path class="arh" d="M516 46 L527 52 L516 58 Z"/>
 <rect class="bx" x="531" y="10" width="156" height="84" rx="3"/><text class="n" x="545" y="34">4</text><text class="t" x="545" y="59">貼って投稿</text><text class="s" x="545" y="80">紹介文をコピー</text>
 <path class="ar" d="M609 98 V120 H259 V104"/><path class="arh" d="M253 106 L259 96 L265 106 Z"/><text class="s" x="434" y="138" text-anchor="middle">2つ目からは「次はC」と送るだけ</text>
       </svg>
-      <figcaption>2と3は、RECIPE 05と合わせて使います。<span class="swipe">図は横に動かせます →</span></figcaption>
+      <figcaption>3はRECIPE 06、4はRECIPE 09でくわしく説明しています。<span class="swipe">図は横に動かせます →</span></figcaption>
     </figure>
       <div class="block">
         <h3><em>使い方</em></h3>
         <ol class="method">
           <li><span>貼って送ると、ChatGPTが楽天市場を調べて、テーマに合う商品をA〜Hの一覧にしてくれます。</span></li>
           <li><span>「売れやすいと考えた理由」と「おすすめ3つ」を見て、気になる商品を選びます。</span></li>
-          <li><span>一覧の「楽天ROOMで検索する言葉」で検索して、その商品が今も買えるかを確認します。</span></li>
-          <li><span>紹介したい商品が決まったら、RECIPE 05に進みます。</span></li>
+          <li><span>一覧の「検索する言葉」を使って、楽天市場でその商品を開き、今も買えるかを確認します。</span></li>
+          <li><span>紹介したい商品が決まったら、RECIPE 06に進みます。</span></li>
         </ol>
         <p class="why">家にあるものや、実際に使ってよかったものが一覧に入っていたら、それがいちばん紹介しやすいです。ランキングや価格は毎日変わりますし、ChatGPTが間違えることもあるので、最後は必ず自分の目で商品ページを見てくださいね。一覧を使い切ったら、もう一度このプロンプトを貼れば、新しい商品を探してくれます。無料版のChatGPTは、商品を調べたあとに「上限に達しました」と出ることがあります。8商品を何日かに分けて紹介して、次に調べるのは時間をおいてからで大丈夫です。</p>
       </div>
+      <div class="block tips">
+      <h3><em>商品を選ぶときに見る4つのポイント</em></h3>
+      <ul class="tipl">
+        <li><b>1. テーマの困りごとに合っているか</b><span>「料理の時間を短くしたい人」に紹介するなら、手間が減る理由を言えるものを選びます。</span></li>
+        <li><b>2. 特徴と注意点が分かるか</b><span>サイズ、素材、使える場所など、買う人が知りたいことが商品ページに書いてあるかを見ます。</span></li>
+        <li><b>3. 今も買えるか</b><span>在庫、色やサイズ、送料を確認します。せっかく見てもらえても、品切れだと買えません。</span></li>
+        <li><b>4. 買われている商品か</b><span>レビューの数やランキングを見ます。たくさんの人が選んでいると、見た人も安心しやすいです。</span></li>
+      </ul><p class="why">一覧から探すほかに、家にあるものや、楽天市場の購入履歴から選ぶのもおすすめです。使ったことがあると、よかったところも惜しかったところも自分の言葉で書けます。</p>
+    </div>
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
         <div class="prompt">
-          <div class="prompt-head"><span>RECIPE 04｜プロンプト</span><button class="copy" type="button" data-target="text-p4">コピーする</button></div>
+          <div class="prompt-head"><span>RECIPE 05｜プロンプト</span><button class="copy" type="button" data-target="text-p4">コピーする</button></div>
           <pre id="text-p4" tabindex="0">このROOMのテーマに合う、売れやすい商品を調べて、おすすめの一覧を作ってください。
 
 【調べ方】
@@ -472,17 +522,17 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         </div>
         <p class="toast" id="toast-p4" aria-live="polite"></p>
       </div>
-      <label class="done"><input type="checkbox" data-key="r4">ここまでできた</label>
+      <label class="done"><input type="checkbox" data-key="r5">ここまでできた</label>
     </div>
   </article>
 
-  <!-- RECIPE 05 -->
-  <article class="recipe" id="r5" aria-labelledby="r5-title">
+  <!-- RECIPE 06 -->
+  <article class="recipe" id="r6" aria-labelledby="r6-title">
     <div class="recipe-head">
-      <div class="num"><span>RECIPE</span><strong>05</strong></div>
+      <div class="num"><span>RECIPE</span><strong>06</strong></div>
       <div>
-        <h2 id="r5-title">選んだ商品の紹介文を作る</h2>
-        <span class="when">最初に1回貼ればOK</span>
+        <h2 id="r6-title">選んだ商品の紹介文を作る</h2>
+        <span class="when">最初に1回貼ればOK</span><span class="tag">ChatGPTに貼る</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900">
     </div>
@@ -503,15 +553,16 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         <ol class="method">
           <li><span>貼って送ると、どの商品にするかを聞かれます。</span></li>
           <li><span>「Aにします」のように記号で送ります。使ったことがあれば「Aにします。片付けは早いけど、思ったより大きかったです」のように、感想も一緒に送ります。</span></li>
-          <li><span>紹介文と一緒に「ROOMの検索に入れる言葉」も出てきます。そのまま使うなら、RECIPE 06は飛ばして「楽天ROOMに投稿する」に進みます。</span></li>
+          <li><span>紹介文と一緒に「ROOMの検索に入れる言葉」も出てきます。そのまま使うなら、RECIPE 07は飛ばします。はじめての投稿ならRECIPE 08で登録、2回目からはRECIPE 09に進みます。</span></li>
           <li><span>2つ目からは「次はC」と送るだけ。同じ形で、どんどん作れます。</span></li>
         </ol>
-        <p class="why">一覧にない商品も、商品名と特徴を送れば同じように作れます。投稿の前に「確認すること」に出てきた内容を、商品ページと見比べてくださいね。惜しかったところまで書いてある紹介文のほうが、読む人は安心して選べます。ROOMの紹介文は500字までなので、少し余裕をもって400字以内で出るようにしてあります。</p>
+        <p class="why">一覧にない商品も、商品名、特徴、使ったことがあるかを送れば同じように作れます。特徴は、商品ページで確認できたことだけを短くまとめて送ってください。ページを丸ごと貼ると、口コミやほかの商品の情報まで混ざってしまいます。投稿の前に「確認すること」に出てきた内容を、商品ページと見比べてくださいね。惜しかったところまで書いてある紹介文のほうが、読む人は安心して選べます。ROOMの紹介文は500字までなので、少し余裕をもって400字以内で出るようにしてあります。</p>
       </div>
+      
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
         <div class="prompt">
-          <div class="prompt-head"><span>RECIPE 05｜プロンプト</span><button class="copy" type="button" data-target="text-p5">コピーする</button></div>
+          <div class="prompt-head"><span>RECIPE 06｜プロンプト</span><button class="copy" type="button" data-target="text-p5">コピーする</button></div>
           <pre id="text-p5" tabindex="0">これから、私が選んだ商品の、楽天ROOMの紹介文を作ってください。
 
 【進め方】
@@ -545,17 +596,17 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         </div>
         <p class="toast" id="toast-p5" aria-live="polite"></p>
       </div>
-      <label class="done"><input type="checkbox" data-key="r5">ここまでできた</label>
+      <label class="done"><input type="checkbox" data-key="r6">ここまでできた</label>
     </div>
   </article>
 
-  <!-- RECIPE 06 -->
-  <article class="recipe" id="r6" aria-labelledby="r6-title">
+  <!-- RECIPE 07 -->
+  <article class="recipe" id="r7" aria-labelledby="r7-title">
     <div class="recipe-head">
-      <div class="num"><span>RECIPE</span><strong>06</strong></div>
+      <div class="num"><span>RECIPE</span><strong>07</strong></div>
       <div>
-        <h2 id="r6-title">投稿前に仕上げる</h2>
-        <span class="when">直したいときだけ</span>
+        <h2 id="r7-title">投稿前に仕上げる</h2>
+        <span class="when">直したいときだけ</span><span class="tag">ChatGPTに貼る</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
     </div>
@@ -571,10 +622,11 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         </ol>
         <p class="why">ちゃんと自分の言葉で書いてほしいので、出てきた文は見本として活用してください。ひと言でも自分の言葉に変えると、ぐっとあなたらしい紹介になります。</p>
       </div>
+      
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
         <div class="prompt">
-          <div class="prompt-head"><span>RECIPE 06｜プロンプト</span><button class="copy" type="button" data-target="text-p6">コピーする</button></div>
+          <div class="prompt-head"><span>RECIPE 07｜プロンプト</span><button class="copy" type="button" data-target="text-p6">コピーする</button></div>
           <pre id="text-p6" tabindex="0">紹介文を仕上げます。
 まず「書き出しはどれにしますか？2つを組み合わせても大丈夫です。ほかに、自分なら言わない言い方があれば教えてください」とだけ聞いてください。
 
@@ -586,17 +638,56 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         </div>
         <p class="toast" id="toast-p6" aria-live="polite"></p>
       </div>
-      <label class="done"><input type="checkbox" data-key="r6">ここまでできた</label>
+      <label class="done"><input type="checkbox" data-key="r7">ここまでできた</label>
     </div>
   </article>
 
-  <!-- 手順 楽天ROOMに投稿する -->
-  <article class="recipe" id="g2" aria-labelledby="g2-title">
+  <!-- RECIPE 08 -->
+  <article class="recipe" id="r8" aria-labelledby="r8-title">
     <div class="recipe-head">
-      <div class="num"><span>ROOM</span><strong class="mark">投稿</strong></div>
+      <div class="num"><span>RECIPE</span><strong>08</strong></div>
       <div>
-        <h2 id="g2-title">楽天ROOMに投稿する</h2>
-        <span class="when">紹介文ができたら・ChatGPTは使いません</span>
+        <h2 id="r8-title">楽天ROOMに登録する</h2>
+        <span class="when">最初に1回</span><span class="tag tag-do">自分で操作</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <div class="block">
+        <h3><em>手順</em></h3>
+        <ol class="method">
+          <li><span>楽天ROOMのアプリを開いて、楽天会員のIDでログインします。</span></li>
+          <li><span>アカウント登録の画面で、「プロフィール画像」にRECIPE 04のアイコンを、「ROOMユーザー名」にRECIPE 03の名前を入れます。</span></li>
+          <li><span>「あなたのROOM URL」を、RECIPE 03で決めた文字に書きかえます。最初から「room_」で始まる仮の文字が入っています。<b>URLはあとから変更できない</b>ので、「登録して次へ」を押す前に必ず見てください。</span></li>
+          <li><span>興味のあるジャンルを3つ以上選びます。最初からチェックが入っているものもあるので、いらないものは外します。</span></li>
+          <li><span>登録できたら、右下の「my ROOM」を開いて、右上の歯車（設定）から「プロフィール編集」に進みます。</span></li>
+          <li><span>自己紹介の欄に、RECIPE 03の自己紹介を貼って保存します。</span></li>
+          <li><span>「my ROOM」に戻って、アイコン、名前、自己紹介の最初の1文を見ます。何を紹介しているROOMなのかが伝われば完成です。</span></li>
+        </ol>
+      </div>
+      <div class="block">
+      <h3><em>登録で入力するところ</em></h3>
+      <div class="screens">
+        <figure><svg viewBox="0 0 160 240" role="img" aria-label="URLは、ここで必ず書きかえる"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><text x="80" y="30" font-size="11.5" fill="#4A3730" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">ROOMアカウント登録</text><text x="148" y="30" font-size="11" fill="#B0006A" font-weight="700" text-anchor="end" font-family="Noto Sans JP,sans-serif"></text><text x="12" y="30" font-size="12" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif"></text><path d="M6 40H154" stroke="#E5D8D0"/><text x="14" y="58" font-size="9" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">プロフィール画像</text><rect x="14" y="63" width="132" height="26" rx="3" fill="#F3ECE7" stroke="none"/><text x="22" y="80" font-size="9.5" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">アイコンを選ぶ</text><text x="14" y="106" font-size="9" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">ROOMユーザー名</text><rect x="14" y="111" width="132" height="26" rx="3" fill="#F3ECE7" stroke="none"/><text x="22" y="128" font-size="9.5" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">RECIPE 03の名前</text><text x="14" y="151" font-size="9" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">あなたのROOM URL</text><rect x="14" y="159" width="132" height="26" rx="3" fill="#F3ECE7" stroke="none"/><text x="22" y="176" font-size="9.5" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">room_ …を書きかえる</text><rect x="10" y="156" width="140" height="32" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/><rect x="14" y="200" width="132" height="24" rx="3" fill="#C94A5A" stroke="none"/><text x="80" y="216" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">登録して次へ</text></svg><figcaption><b>1</b>URLは、ここで必ず書きかえる</figcaption></figure>
+        <figure><svg viewBox="0 0 160 240" role="img" aria-label="テーマに合うものを3つ以上選ぶ"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><text x="80" y="30" font-size="11.5" fill="#4A3730" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">興味のあるジャンル</text><text x="148" y="30" font-size="11" fill="#B0006A" font-weight="700" text-anchor="end" font-family="Noto Sans JP,sans-serif"></text><text x="12" y="30" font-size="12" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif"></text><path d="M6 40H154" stroke="#E5D8D0"/><rect x="14" y="54" width="132" height="22" rx="3" fill="#F3ECE7" stroke="none"/><text x="38" y="69" font-size="9.5" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">インテリア・雑貨</text><rect x="20" y="60" width="10" height="10" rx="2" fill="#FFFFFF" stroke="#B0006A"/><rect x="14" y="82" width="132" height="22" rx="3" fill="#F3ECE7" stroke="none"/><text x="38" y="97" font-size="9.5" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">キッチン・食器</text><rect x="20" y="88" width="10" height="10" rx="2" fill="#B0006A" stroke="#B0006A"/><rect x="14" y="110" width="132" height="22" rx="3" fill="#F3ECE7" stroke="none"/><text x="38" y="125" font-size="9.5" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">グルメ</text><rect x="20" y="116" width="10" height="10" rx="2" fill="#B0006A" stroke="#B0006A"/><rect x="14" y="138" width="132" height="22" rx="3" fill="#F3ECE7" stroke="none"/><text x="38" y="153" font-size="9.5" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">美容・コスメ</text><rect x="20" y="144" width="10" height="10" rx="2" fill="#FFFFFF" stroke="#B0006A"/><rect x="14" y="166" width="132" height="22" rx="3" fill="#F3ECE7" stroke="none"/><text x="38" y="181" font-size="9.5" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">キッズ・ベビー</text><rect x="20" y="172" width="10" height="10" rx="2" fill="#B0006A" stroke="#B0006A"/><rect x="10" y="50" width="140" height="144" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/></svg><figcaption><b>2</b>テーマに合うものを3つ以上選ぶ</figcaption></figure>
+        <figure><svg viewBox="0 0 160 240" role="img" aria-label="my ROOMの歯車を押す"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><rect x="3" y="3" width="154" height="50" rx="13" fill="#EBD8CD" stroke="none"/><text x="142" y="32" font-size="17" fill="#4A3730" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">⚙</text><rect x="128" y="14" width="27" height="26" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/><circle cx="34" cy="62" r="18" fill="#C99A83"/><text x="14" y="98" font-size="10.5" fill="#4A3730" font-weight="700" text-anchor="start" font-family="Noto Sans JP,sans-serif">ROOMの名前</text><text x="14" y="114" font-size="9" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">自己紹介…</text><path d="M6 210H154" stroke="#E5D8D0"/><text x="20.0" y="226" font-size="6.3" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">ホーム</text><text x="49.5" y="226" font-size="6.3" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">見つける</text><text x="79.0" y="226" font-size="6.3" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">＋投稿</text><text x="108.5" y="226" font-size="6.3" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">お知らせ</text><text x="138.0" y="226" font-size="6.3" fill="#B0006A" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">my ROOM</text><rect x="124" y="213" width="31" height="20" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/></svg><figcaption><b>3</b>my ROOMの歯車を押す</figcaption></figure>
+        <figure><svg viewBox="0 0 160 240" role="img" aria-label="自己紹介はここから貼る"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><text x="80" y="30" font-size="11.5" fill="#4A3730" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">設定</text><text x="148" y="30" font-size="11" fill="#B0006A" font-weight="700" text-anchor="end" font-family="Noto Sans JP,sans-serif"></text><text x="12" y="30" font-size="12" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif"></text><path d="M6 40H154" stroke="#E5D8D0"/><rect x="10" y="52" width="140" height="26" rx="3" fill="#FFFFFF" stroke="none"/><text x="20" y="69" font-size="10.5" fill="#4A3730" font-weight="700" text-anchor="start" font-family="Noto Sans JP,sans-serif">プロフィール編集</text><rect x="10" y="52" width="140" height="26" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/><text x="20" y="98" font-size="10" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">my ROOMのQRコード</text><text x="20" y="124" font-size="10" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">お知らせ設定</text><text x="20" y="150" font-size="10" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">売上確認</text><text x="20" y="176" font-size="10" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">ダッシュボード</text></svg><figcaption><b>4</b>自己紹介はここから貼る</figcaption></figure>
+      </div>
+      <p class="why">画面はイメージです。赤い枠が、押すところや入力するところです。</p>
+    </div>
+      
+      <p class="why">名前や自己紹介、アイコンは、あとから何度でも変えられます。名前には、本名や住所が分かることを入れないでくださいね。「おすすめユーザーをフォロー」のチェックは、外しても登録できます。</p>
+      <label class="done"><input type="checkbox" data-key="r8">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 09 -->
+  <article class="recipe" id="r9" aria-labelledby="r9-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>09</strong></div>
+      <div>
+        <h2 id="r9-title">楽天ROOMに投稿する</h2>
+        <span class="when">紹介文ができたら</span><span class="tag tag-do">自分で操作</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900">
     </div>
@@ -604,25 +695,81 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <div class="block">
         <h3><em>手順</em></h3>
         <ol class="method">
-          <li><span>楽天ROOMのアプリで、RECIPE 05の「検索に入れる言葉」を貼って検索します。</span></li>
-          <li><span>紹介したい商品を開きます。色やサイズ、価格が紹介文と合っているかも、ここで見ておきます。</span></li>
-          <li><span>画面の左下にある「投稿」を押します。</span></li>
-          <li><span>「商品紹介」の欄に、紹介文を貼ります。自分で撮った写真があれば「オリジナル写真」に入れます。なくても投稿できます。</span></li>
-          <li><span>右上の「投稿」を押します。「投稿が完了しました」と出たら、できあがりです。</span></li>
+          <li><span>ChatGPTの紹介文の下にある「検索に入れる言葉」をコピーします。</span></li>
+          <li><span>楽天ROOMのアプリを開いて、検索の欄（虫めがねのマーク）に貼って検索します。</span></li>
+          <li><span>紹介したい商品を押して開きます。色やサイズ、価格が合っているかも、ここで見ておきます。</span></li>
+          <li><span><b>画面の左下にある「投稿」</b>を押します。右の赤いボタン「楽天市場で詳細を見る」は、お買い物をするときのボタンです。</span></li>
+          <li><span>ChatGPTに戻って、紹介文をコピーします。</span></li>
+          <li><span>楽天ROOMの<b>「商品紹介」の欄</b>に、紹介文を貼ります。写真は、最初から入っている商品画像のままで大丈夫です。</span></li>
+          <li><span>ハッシュタグの「#」が半角になっているか、紹介文の内容が商品と合っているかを見ます。</span></li>
+          <li><span><b>右上の「投稿」</b>を押します。「投稿が完了しました」と出たら、右上の×で閉じます。</span></li>
+          <li><span>右下の「my ROOM」を開いて、「商品」に投稿した商品が出ていれば完成です。</span></li>
         </ol>
-        <p class="why">「コレクション作成」は、投稿した商品をまとめる棚のような機能です。まだ投稿していないときに開いても、商品を選べません。先に商品を投稿してから使ってくださいね。投稿できたら「my ROOM」を開いて、商品が1つ増えているかを見てみましょう。</p>
       </div>
-      <label class="done"><input type="checkbox" data-key="g2">ここまでできた</label>
+      <div class="block">
+      <h3><em>投稿するときに押すところ</em></h3>
+      <div class="screens">
+        <figure><svg viewBox="0 0 160 240" role="img" aria-label="言葉を貼って検索し、商品を開く"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><rect x="12" y="16" width="136" height="24" rx="3" fill="#F3ECE7" stroke="none"/><text x="22" y="32" font-size="9.5" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">検索に入れる言葉</text><rect x="9" y="13" width="142" height="30" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/><rect x="12" y="54" width="66" height="48" rx="3" fill="#EBD8CD" stroke="none"/><rect x="12" y="106" width="50" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="12" y="116" width="34" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="82" y="54" width="66" height="48" rx="3" fill="#EBD8CD" stroke="none"/><rect x="82" y="106" width="50" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="82" y="116" width="34" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="12" y="132" width="66" height="48" rx="3" fill="#EBD8CD" stroke="none"/><rect x="12" y="184" width="50" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="12" y="194" width="34" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="82" y="132" width="66" height="48" rx="3" fill="#EBD8CD" stroke="none"/><rect x="82" y="184" width="50" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="82" y="194" width="34" height="6" rx="3" fill="#F3ECE7" stroke="none"/><path d="M6 210H154" stroke="#E5D8D0"/><text x="20.0" y="226" font-size="6.3" fill="#B0006A" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">ホーム</text><text x="49.5" y="226" font-size="6.3" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">見つける</text><text x="79.0" y="226" font-size="6.3" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">＋投稿</text><text x="108.5" y="226" font-size="6.3" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">お知らせ</text><text x="138.0" y="226" font-size="6.3" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">my ROOM</text></svg><figcaption><b>1</b>言葉を貼って検索し、商品を開く</figcaption></figure>
+        <figure><svg viewBox="0 0 160 240" role="img" aria-label="左下の「投稿」を押す"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><text x="80" y="30" font-size="11.5" fill="#4A3730" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">商品のページ</text><text x="148" y="30" font-size="11" fill="#B0006A" font-weight="700" text-anchor="end" font-family="Noto Sans JP,sans-serif"></text><text x="12" y="30" font-size="12" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">←</text><path d="M6 40H154" stroke="#E5D8D0"/><rect x="12" y="50" width="136" height="100" rx="3" fill="#EBD8CD" stroke="none"/><text x="80" y="104" font-size="10" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">商品の写真</text><rect x="12" y="160" width="110" height="7" rx="3" fill="#F3ECE7" stroke="none"/><rect x="12" y="174" width="84" height="7" rx="3" fill="#F3ECE7" stroke="none"/><text x="26" y="218" font-size="11" fill="#B0006A" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">投稿</text><text x="56" y="218" font-size="8.5" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">いいね</text><rect x="74" y="202" width="76" height="24" rx="12" fill="#A80000" stroke="none"/><text x="112" y="217" font-size="6.6" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">楽天市場で詳細を見る</text><rect x="9" y="200" width="34" height="28" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/></svg><figcaption><b>2</b>左下の「投稿」を押す</figcaption></figure>
+        <figure><svg viewBox="0 0 160 240" role="img" aria-label="「商品紹介」に紹介文を貼る"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><text x="80" y="30" font-size="11.5" fill="#4A3730" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">商品投稿</text><text x="148" y="30" font-size="11" fill="#B0006A" font-weight="700" text-anchor="end" font-family="Noto Sans JP,sans-serif">投稿</text><text x="12" y="30" font-size="12" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">×</text><path d="M6 40H154" stroke="#E5D8D0"/><text x="14" y="58" font-size="8.5" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">オリジナル写真（なくてもOK）</text><rect x="14" y="64" width="30" height="30" rx="3" fill="#A59A95" stroke="none"/><text x="29" y="84" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">＋</text><text x="14" y="112" font-size="8.5" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">商品画像</text><rect x="14" y="118" width="29" height="29" rx="3" fill="#EBD8CD" stroke="none"/><rect x="48" y="118" width="29" height="29" rx="3" fill="#EBD8CD" stroke="none"/><rect x="82" y="118" width="29" height="29" rx="3" fill="#EBD8CD" stroke="none"/><rect x="116" y="118" width="29" height="29" rx="3" fill="#EBD8CD" stroke="none"/><text x="14" y="164" font-size="9.5" fill="#4A3730" font-weight="700" text-anchor="start" font-family="Noto Sans JP,sans-serif">商品紹介</text><text x="146" y="164" font-size="8" fill="#8A756B" font-weight="400" text-anchor="end" font-family="Noto Sans JP,sans-serif">0/500</text><rect x="14" y="170" width="132" height="54" rx="3" fill="#F3ECE7" stroke="none"/><text x="80" y="200" font-size="9.5" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">ここに紹介文を貼る</text><rect x="10" y="152" width="140" height="76" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/></svg><figcaption><b>3</b>「商品紹介」に紹介文を貼る</figcaption></figure>
+        <figure><svg viewBox="0 0 160 240" role="img" aria-label="右上の「投稿」を押す"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><text x="80" y="30" font-size="11.5" fill="#4A3730" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">商品投稿</text><text x="148" y="30" font-size="11" fill="#B0006A" font-weight="700" text-anchor="end" font-family="Noto Sans JP,sans-serif">投稿</text><text x="12" y="30" font-size="12" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">×</text><path d="M6 40H154" stroke="#E5D8D0"/><rect x="118" y="14" width="36" height="24" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/><text x="14" y="58" font-size="9.5" fill="#4A3730" font-weight="700" text-anchor="start" font-family="Noto Sans JP,sans-serif">商品紹介</text><rect x="14" y="66" width="118" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="14" y="79" width="128" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="14" y="92" width="96" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="14" y="105" width="122" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="14" y="118" width="80" height="6" rx="3" fill="#F3ECE7" stroke="none"/><rect x="14" y="146" width="132" height="72" rx="3" fill="#F7EEE8" stroke="#CDB6A9"/><text x="80" y="178" font-size="10.5" fill="#4A3730" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">投稿が完了しました</text><text x="80" y="198" font-size="9.5" fill="#8A756B" font-weight="400" text-anchor="middle" font-family="Noto Sans JP,sans-serif">と出たらOK</text></svg><figcaption><b>4</b>右上の「投稿」を押す</figcaption></figure>
+      </div>
+      <p class="why">画面はイメージです。赤い枠が、押すところや入力するところです。</p>
+    </div>
+      <div class="block">
+      <h3><em>ここを押すと、迷いやすいです</em></h3>
+      <div class="screens">
+        <figure><svg viewBox="0 0 160 240" role="img" aria-label="この画面は、投稿ではありません"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><text x="80" y="30" font-size="11.5" fill="#4A3730" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">コレクション作成</text><text x="148" y="30" font-size="11" fill="#B0006A" font-weight="700" text-anchor="end" font-family="Noto Sans JP,sans-serif"></text><text x="12" y="30" font-size="12" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">←</text><path d="M6 40H154" stroke="#E5D8D0"/><text x="14" y="62" font-size="10" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">ジャンル</text><text x="14" y="88" font-size="10" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">商品</text><text x="146" y="88" font-size="10" fill="#8A756B" font-weight="400" text-anchor="end" font-family="Noto Sans JP,sans-serif">0 ＞</text><text x="14" y="114" font-size="10" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">コレクション名</text><text x="14" y="140" font-size="10" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">紹介文</text><path d="M40 160 L120 226 M120 160 L40 226" stroke="#D2503F" stroke-width="5" stroke-linecap="round"/></svg><figcaption><b>×</b>この画面は、投稿ではありません</figcaption></figure>
+        <figure><svg viewBox="0 0 160 240" role="img" aria-label="下の「＋投稿」から始めるときは、上の3つ"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><text x="80" y="30" font-size="11.5" fill="#4A3730" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">＋投稿のメニュー</text><text x="148" y="30" font-size="11" fill="#B0006A" font-weight="700" text-anchor="end" font-family="Noto Sans JP,sans-serif"></text><text x="12" y="30" font-size="12" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif"></text><path d="M6 40H154" stroke="#E5D8D0"/><rect x="10" y="50" width="140" height="28" rx="3" fill="#F3ECE7" stroke="none"/><text x="18" y="68" font-size="8.6" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">購入履歴から投稿</text><rect x="10" y="84" width="140" height="28" rx="3" fill="#F3ECE7" stroke="none"/><text x="18" y="102" font-size="8.6" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">お気に入りから投稿</text><rect x="10" y="118" width="140" height="28" rx="3" fill="#F3ECE7" stroke="none"/><text x="18" y="136" font-size="8.6" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">商品キーワード検索から投稿</text><rect x="10" y="152" width="140" height="28" rx="3" fill="#F3ECE7" stroke="none"/><text x="18" y="170" font-size="8.6" fill="#A59A95" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">新規コーディネート作成</text><rect x="10" y="186" width="140" height="28" rx="3" fill="#F3ECE7" stroke="none"/><text x="18" y="204" font-size="8.6" fill="#A59A95" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">新規コレクション作成</text><rect x="8" y="48" width="144" height="100" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/></svg><figcaption><b>○</b>下の「＋投稿」から始めるときは、上の3つ</figcaption></figure>
+      </div>
+      <p class="why">「コレクション」は、投稿した商品をテーマごとにまとめる棚のような機能です。1つも投稿していないと、入れる商品がないので進めません。紹介文と一緒に商品を選ぶ画面が出てこないときは、いったん戻って、商品の検索からやり直してみてくださいね。</p>
+    </div><div class="block tips">
+      <h3><em>ほかの投稿のしかた</em></h3>
+      <ul class="tipl">
+        <li><b>楽天市場の商品ページから</b><span>ブラウザで楽天市場の商品ページを開き、下のほうにある「ROOMに投稿」を押すと、同じ投稿画面が開きます。パソコンで進めたいときに使いやすいです。</span></li>
+        <li><b>前に買ったものから</b><span>アプリの下にある「＋投稿」から「楽天市場の購入履歴から投稿」を選びます。使った感想を書けるので、2つ目からの投稿におすすめです。</span></li>
+      </ul>
+    </div>
+      <p class="why">人気の商品は、同じものがたくさん並ぶことがあります。ほかの人の投稿を開いて「投稿」を押しても大丈夫。紹介文は空の状態から、自分の文章を入れられます。</p>
+      <label class="done"><input type="checkbox" data-key="r9">ここまでできた</label>
     </div>
   </article>
 
-  <!-- RECIPE 07 -->
-  <article class="recipe" id="r7" aria-labelledby="r7-title">
+  <!-- RECIPE 10 -->
+  <article class="recipe" id="r10" aria-labelledby="r10-title">
     <div class="recipe-head">
-      <div class="num"><span>RECIPE</span><strong>07</strong></div>
+      <div class="num"><span>RECIPE</span><strong>10</strong></div>
       <div>
-        <h2 id="r7-title">1日の振り返りをする</h2>
-        <span class="when">毎日の終わり</span>
+        <h2 id="r10-title">投稿を見つけてもらう</h2>
+        <span class="when">1投稿目ができたら</span><span class="tag tag-do">自分で操作</span>
+      </div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900">
+    </div>
+    <div class="recipe-body">
+      <div class="block">
+        <h3><em>手順</em></h3>
+        <ol class="method">
+          <li><span>楽天ROOMの検索で、自分が紹介した商品の種類（例：保存容器）を入れてみます。</span></li>
+          <li><span>一覧に並んだとき、紹介文は最初の30字くらいしか見えません。自分の1文目で、誰のどんな困りごとに合う商品なのかが伝わるかを見ます。</span></li>
+          <li><span>いいねが多い投稿を2つか3つ開いて、1文目と写真の見せ方を参考にします。文章はそのまま写さず、自分の言葉で書きます。</span></li>
+          <li><span>参考になった投稿にいいねをして、好きなROOMを1人以上フォローします。</span></li>
+          <li><span>2つ目の投稿に進みます。同じチャットで「次はC」と送ると、次の紹介文ができます。</span></li>
+        </ol>
+      </div>
+      
+      
+      <p class="why">投稿の数に、決まった正解はありません。まずは1日1件、続けられるペースで大丈夫です。投稿が増えてきたら、「コレクション」でテーマごとにまとめておくと、見に来た人が探しやすくなります。検索とフォロー、いいねは、Cランクに上がる条件にも入っています。</p>
+      <label class="done"><input type="checkbox" data-key="r10">ここまでできた</label>
+    </div>
+  </article>
+
+  <!-- RECIPE 11 -->
+  <article class="recipe" id="r11" aria-labelledby="r11-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>11</strong></div>
+      <div>
+        <h2 id="r11-title">1日の振り返りをする</h2>
+        <span class="when">毎日の終わり</span><span class="tag">ChatGPTに貼る</span>
       </div>
       <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900">
     </div>
@@ -633,7 +780,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 <path class="arh" d="M166 46 L177 52 L166 58 Z"/>
 <rect class="bx" x="181" y="10" width="156" height="84" rx="3"/><text class="n" x="195" y="34">2</text><text class="t" x="195" y="59">数字をメモ</text><text class="s" x="195" y="80">クリック・いいね</text>
 <path class="arh" d="M341 46 L352 52 L341 58 Z"/>
-<rect class="bx" x="356" y="10" width="156" height="84" rx="3"/><text class="n" x="370" y="34">3</text><text class="t" x="370" y="59">振り返る</text><text class="s" x="370" y="80">RECIPE 07に貼る</text>
+<rect class="bx" x="356" y="10" width="156" height="84" rx="3"/><text class="n" x="370" y="34">3</text><text class="t" x="370" y="59">振り返る</text><text class="s" x="370" y="80">RECIPE 11に貼る</text>
 <path class="arh" d="M516 46 L527 52 L516 58 Z"/>
 <rect class="bx-on" x="531" y="10" width="156" height="84" rx="3"/><text class="n" x="545" y="34">4</text><text class="t" x="545" y="59">明日試すこと</text><text class="s" x="545" y="80">1つだけ変える</text>
 <path class="ar" d="M609 98 V120 H84 V104"/><path class="arh" d="M78 106 L84 96 L90 106 Z"/><text class="s" x="346" y="138" text-anchor="middle">次の日も、同じチャットで続ける</text>
@@ -649,10 +796,18 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         </ol>
         <p class="why">いいねとフォロワーの数は「my ROOM」で見られます。クリック数は、「my ROOM」の右上にある歯車の「売上確認」から確認します。同じ歯車の中の「ダッシュボード」では、投稿が見られた回数の目安も分かります（更新は毎週月曜日の予定）。売上だけを見ていると、最初の時期はどうしても不安になります。クリックやいいねの小さな変化も一緒に残しておくと、次に何を変えればいいかが見えてきます。いいねは、気になった投稿に自分の手でつけてくださいね。</p>
       </div>
+      <div class="block tips">
+      <h3><em>数字を見て、次に直すところ</em></h3>
+      <ul class="tipl">
+        <li><b>クリック数が少ないとき</b><span>まだ見つけてもらえていないか、良さが伝わっていないのかもしれません。商品がテーマに合っているか、1文目が具体的か、プロフィールで何のROOMか分かるかを見直します。</span></li>
+        <li><b>クリックはあるのに、売れないとき</b><span>商品ページに進んだあとの理由を考えます。価格、在庫、サイズ、送料が、紹介文と合っているかを確認します。</span></li>
+        <li><b>直すのは、1回に1つだけ</b><span>次は書き出しだけ、その次は写真だけ、と変えていきます。結果は1日ごとではなく、1週間くらいのまとまりで見ると落ち着いて判断できます。</span></li>
+      </ul><p class="why">売れたときの通知は、次の日の夕方ごろにアプリへ届くのが目安です。当日に何も届かなくても、心配しなくて大丈夫です。</p>
+    </div>
       <div class="block">
         <span class="where">ChatGPTの同じチャットで送る</span>
         <div class="prompt">
-          <div class="prompt-head"><span>RECIPE 07｜プロンプト</span><button class="copy" type="button" data-target="text-p7">コピーする</button></div>
+          <div class="prompt-head"><span>RECIPE 11｜プロンプト</span><button class="copy" type="button" data-target="text-p7">コピーする</button></div>
           <pre id="text-p7" tabindex="0">今日の楽天ROOMの振り返りをします。
 
 まず、次の6つをまとめて聞いてください。「わからないものは、不明で大丈夫です」と添えてください。
@@ -678,9 +833,48 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         </div>
         <p class="toast" id="toast-p7" aria-live="polite"></p>
       </div>
-      <label class="done"><input type="checkbox" data-key="r7">ここまでできた</label>
+      <label class="done"><input type="checkbox" data-key="r11">ここまでできた</label>
     </div>
   </article>
+
+  <section class="prep" id="more" aria-labelledby="more-t">
+    <p class="section-label">慣れてきたら読むところ</p>
+    <h2 id="more-t">ランク、続け方、気をつけること</h2>
+    <p class="why">1投稿目が終わってからで大丈夫です。気になるところを押すと開きます。</p>
+    <details class="more"><summary>ランクの上げ方（E→D→C→B→A→S）</summary><div>
+      <ul class="tipl">
+        <li><b>Cランク</b><span>プロフィールの設定、ROOMでの検索、1人以上のフォロー、1回以上のいいね。RECIPE 08と10をやれば、ほとんど終わっています。</span></li>
+        <li><b>Bランク（報酬に＋1%）</b><span>Cランクの条件に、自分で撮ったオリジナル写真の投稿が加わります。必要な枚数は月によって変わり、審査に数日かかることもあるので、月末の5日前までに出しておくと安心です。</span></li>
+        <li><b>Aランク（＋2%）・Sランク（＋3%）</b><span>自分の投稿から、どれだけの人が楽天市場に進んだかで決まります。はっきりした人数は公開されていません。</span></li>
+      </ul>
+      <p class="why">最新の条件は、楽天ROOMの「ランクについて」のページで確認してください。</p>
+    </div></details>
+    <details class="more"><summary>最初の3か月の進め方</summary><div>
+      <ul class="tipl">
+        <li><b>1か月目：土台を作る</b><span>家にあるものや、普段の買い物で買ったものから、1日1件ずつ投稿します。慣れたら1日2件に増やします。自分で撮った写真も使って、Bランクを目指します。</span></li>
+        <li><b>2か月目：見直す</b><span>反応があった投稿の共通点を探して、書き出しや写真を直します。</span></li>
+        <li><b>3か月目：しぼる</b><span>反応がよかった種類の商品を増やして、セールの時期に合わせて紹介します。</span></li>
+      </ul>
+      <p class="why">最初の目標は、1件目の報酬です。報酬率を4%とすると、月1万円には25万円分、月5万円には125万円分、月10万円には250万円分のお買い物が必要という計算になります。すぐに届く数字ではないので、あせらず進めてくださいね。</p>
+    </div></details>
+    <details class="more"><summary>セールの前にやっておくこと</summary><div>
+      <ol class="method">
+        <li><span>1週間前までに、紹介したい商品を3つほど決めておく</span></li>
+        <li><span>特徴と注意点を確認して、紹介文を先に作っておく</span></li>
+        <li><span>セールが始まったら、価格やクーポンの条件を見直して投稿する</span></li>
+        <li><span>終わったら「今だけ」などの期限のある言葉を直す</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>気をつけること</summary><div>
+      <ul class="tipl">
+        <li><b>写真</b><span>使うのは、投稿画面に最初から入っている商品画像か、自分で撮った写真だけ。商品ページの画像を加工したものや、AIで作った画像は使いません。</span></li>
+        <li><b>価格やセール</b><span>書く前に、必ず商品ページで確認します。</span></li>
+        <li><b>美容やダイエットの商品</b><span>「痩せる」「シミが消える」のように、効果を言い切る書き方はしません。</span></li>
+        <li><b>家族や友だち</b><span>自分のリンクから買ってもらうのは、禁止されています。</span></li>
+        <li><b>ポイント10倍</b><span>買った人がもらえるポイントのことで、紹介した人の報酬とは別のものです。</span></li>
+      </ul>
+    </div></details>
+  </section>
 
   <section class="prep" aria-labelledby="honest">
     <p class="section-label">さいごに</p>
@@ -688,19 +882,19 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     <p class="why">このレシピは、楽天ROOMを迷わずに始めて、続けるためのものです。使えば必ず売れる、というものではありません。</p>
     <p class="why">紹介文が整っても、見てくれる人がいなければ、なかなか購入まではつながりません。「自分の場合は、どうやって見てもらえばいいんだろう？」というところは、テーマや使える時間によって答えが変わります。</p>
     <p class="why">個別相談会では、あなたの生活や得意なことに合わせて、どう組み合わせていくのがよさそうかを1対1でお話ししています。1人で考えて止まってしまったときは、頼ってくださいね。</p>
-    <p class="small">※このページは2026年12月22日時点の内容です。楽天ROOMやChatGPTの画面、ルール、報酬の条件は変わることがあります。投稿の前に、公式の案内と利用規約を確認してください。</p>
+    <p class="small">※このページは2026年12月23日時点の内容です。楽天ROOMやChatGPTの画面、ルール、報酬の条件は変わることがあります。投稿の前に、公式の案内と利用規約を確認してください。</p>
   </section>
 
   <section class="today" aria-labelledby="today">
     <p class="section-label">今日これだけは</p>
     <h2 id="today">まずは、テーマを1つ決めるところまで</h2>
     <ul class="checks">
-      <li><span>ChatGPTで新しいチャットを1つ作る</span></li>
-      <li><span>RECIPE 01を貼って、3つの質問に答える</span></li>
+      <li><span>RECIPE 01の準備をする</span></li>
+      <li><span>RECIPE 02を貼って、3つの質問に答える</span></li>
       <li><span>続けられそうなテーマを1つ選ぶ</span></li>
     </ul>
     <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="923">
-    <p class="why">時間がある日は、そのまま「楽天ROOMに投稿する」まで進めて、1投稿目を出してみましょう。全部を1日でやろうとすると1時間近くかかることもあるので、2日に分けても大丈夫です。</p>
+    <p class="why">時間がある日は、そのままRECIPE 09「楽天ROOMに投稿する」まで進めて、1投稿目を出してみましょう。全部を1日でやろうとすると1時間近くかかることもあるので、2日に分けても大丈夫です。</p>
   </section>
 
   <section class="closing" aria-labelledby="bye">
@@ -746,7 +940,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
   });
 
   /* 「ここまでできた」のチェックを、このブラウザに覚えておく */
-  var KEY='yura-room-recipe-done';
+  var KEY='yura-room-recipe-done-v2';
   var state={};
   try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
   function paint(){
