@@ -296,7 +296,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         <h3><em>手順</em></h3>
         <ol class="method">
           <li><span>スマホに「ChatGPT」のアプリを入れて開きます。GoogleやAppleのアカウントか、メールアドレスで登録できます。</span></li>
-          <li><span>ChatGPTで新しいチャットを1つ作ります。画面の下の入力欄に文章を入れて送ると、返事が届きます。</span></li>
+          <li><span>ChatGPTの使い方は、画面の下の入力欄に文章を入れて送るだけです。試しに「こんにちは」と送ると、返事が届きます。</span></li>
           <li><span>楽天会員のIDとパスワードを確認します。楽天市場で買い物をしたことがあれば、そのIDが使えます。はじめての場合は、無料の会員登録をします。</span></li>
           <li><span>スマホに「楽天ROOM」のアプリを入れておきます。登録はRECIPE 08で一緒に進めるので、まだしなくて大丈夫です。</span></li>
         </ol>
@@ -381,7 +381,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
         <ol class="method">
           <li><span>貼って送ると、ニックネームを聞かれるので答えます。</span></li>
           <li><span>ユーザー名、自己紹介、URLの文字の案と、登録画面で選ぶジャンル3つが出てきます。</span></li>
-          <li><span>「ユーザー名は2、自己紹介はA、URLは1」のように選ぶと、コピーしやすい形にまとめてくれます。</span></li>
+          <li><span>「ユーザー名は2、自己紹介はA、URLは1」のように選ぶと、コピーしやすい形にまとめてくれます。ジャンルは登録画面で選ぶので、ここでは答えなくて大丈夫です。</span></li>
         </ol>
         <p class="why">ROOMのURLは、登録したあとに変えられません。名前やテーマが変わっても使える、短い文字にしておくと安心です。ここではまだ登録しなくて大丈夫。RECIPE 08でまとめて入力します。</p>
       </div>
@@ -406,7 +406,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 ・私が話していない経歴や実績は書かない。
 ・絵文字は1〜2個まで。飾りの特殊な記号は使わない。
 
-私が選んだら、ユーザー名、URLの文字、自己紹介を、コピーできるように別々のコードブロックで出してください。最後に、選んだジャンル3つと「URLの欄には最初から仮の文字が入っています。登録ボタンを押す前に、上の文字に書きかえてください」を添えてください。</pre>
+私が選んだら、ユーザー名、URLの文字、自己紹介を、コピーできるように別々のコードブロックで出してください。最後に、選んだジャンル3つと「URLの欄には最初から仮の文字が入っています。登録ボタンを押す前に、上の文字に書きかえてください」「登録はまだしなくて大丈夫です。次はアイコンを作りましょう」を添えてください。</pre>
         </div>
         <p class="toast" id="toast-p2" aria-live="polite"></p>
       </div>
@@ -526,9 +526,9 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 
 【出し方】
 商品を8個、A〜Hの記号をつけて、1つずつ箇条書きにしてください。スマホで見るので、横に長い表にはしないでください。
-記号／商品名（ブランド名まで）／どんな困りごとに合うか／売れやすいと考えた理由／価格の目安／楽天ROOMで検索する言葉／参考にしたページのリンク
+記号／商品名（ブランド名まで）／どんな困りごとに合うか／売れやすいと考えた理由／価格の目安／検索する言葉／参考にしたページのリンク
 
-・「楽天ROOMで検索する言葉」は、その商品がすぐ見つかるように、ブランド名と商品名を短くまとめる。
+・「検索する言葉」は、その商品がすぐ見つかるように、ブランド名と商品名を短くまとめる。
 ・一覧の下に、最初に紹介するならどれがいいか、おすすめを3つ、理由と一緒に書く。
 
 【守ること】
@@ -536,7 +536,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 ・ランキングの順位、レビューの数、価格は、確認できたものだけを書く。わからないものは「未確認」と書く。
 ・投稿の割合やROOMの方向性など、頼んでいない提案は書かない。
 
-最後に「気になる商品を楽天ROOMで検索して、今も買えるかを確認してください。紹介したい商品が決まったら、次のプロンプトに進みましょう」と伝えてください。</pre>
+最後に「気になる商品を楽天市場で検索して、今も買えるかを確認してください。紹介したい商品が決まったら、次のプロンプトに進みましょう」と伝えてください。</pre>
         </div>
         <p class="toast" id="toast-p4" aria-live="polite"></p>
       </div>
@@ -600,10 +600,11 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
 5. 「こんな人におすすめ」を2〜3個
 6. ハッシュタグを3〜5個：商品を探す人が検索しそうな言葉。「#」は半角
 
-コードブロックの下に、次の4つを短く書いてください。
+コードブロックの下に、次の5つを短く書いてください。
 ・楽天ROOMの検索に入れる言葉（コピーできるように、別のコードブロックで）
 ・別の書き出しの案を2つ
 ・投稿前に商品ページで確認すること（サイズ、色、価格など、この商品に合わせて具体的に）
+・投稿のしかた：「楽天ROOMのアプリでこの商品を検索して開き、左下の『投稿』を押して、『商品紹介』の欄に貼ってください。『コレクション作成』ではありません」
 ・「次に紹介したい商品があれば、記号を送ってください」のひと言
 
 【守ること】
@@ -640,7 +641,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
           <li><span>直したいところがなければ、ここは飛ばして大丈夫です。直したいときだけ、貼って送ります。</span></li>
           <li><span>好きな書き出しと、「自分ならこう言わない」と思うところを伝えます。</span></li>
           <li><span>直した紹介文と、投稿前に確認することが出てきます。</span></li>
-          <li><span>終わったら、また「次はC」と送れば、次の紹介文に進めます。</span></li>
+          <li><span>仕上がったら、楽天ROOMに移ります。はじめての投稿はRECIPE 08へ、2回目からはRECIPE 09へ進みます。</span></li>
         </ol>
         <p class="why">ちゃんと自分の言葉で書いてほしいので、出てきた文は見本として活用してください。ひと言でも自分の言葉に変えると、ぐっとあなたらしい紹介になります。</p>
       </div>
@@ -680,16 +681,22 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <div class="block">
         <h3><em>手順</em></h3>
         <ol class="method">
-          <li><span>楽天ROOMのアプリを開いて、楽天会員のIDでログインします。</span></li>
-          <li><span>アカウント登録の画面で、「プロフィール画像」にRECIPE 04のアイコンを、「ROOMユーザー名」にRECIPE 03の名前を入れます。</span></li>
-          <li><span>「あなたのROOM URL」を、RECIPE 03で決めた文字に書きかえます。最初から「room_」で始まる仮の文字が入っています。<b>URLはあとから変更できない</b>ので、「登録して次へ」を押す前に必ず見てください。</span></li>
+          <li><span><b class="app rm">楽天ROOM</b>アプリを開いて、楽天会員のIDでログインします。</span></li>
+          <li><span>アカウント登録の画面で、「プロフィール画像」に、スマホに保存したアイコンを入れます。</span></li>
+          <li><span><b class="app">ChatGPT</b>RECIPE 03で決めたユーザー名をコピーして、楽天ROOMの「ROOMユーザー名」に貼ります。</span></li>
+          <li><span><b class="app">ChatGPT</b>URLの文字も同じようにコピーして、「あなたのROOM URL」を書きかえます。最初から「room_」で始まる仮の文字が入っています。<b>URLはあとから変更できない</b>ので、「登録して次へ」を押す前に必ず見てください。</span></li>
           <li><span>興味のあるジャンルを3つ以上選びます。最初からチェックが入っているものもあるので、いらないものは外します。</span></li>
           <li><span>登録できたら、右下の「my ROOM」を開いて、右上の歯車（設定）から「プロフィール編集」に進みます。</span></li>
-          <li><span>自己紹介の欄に、RECIPE 03の自己紹介を貼って保存します。</span></li>
+          <li><span><b class="app">ChatGPT</b>自己紹介をコピーして、自己紹介の欄に貼って保存します。</span></li>
           <li><span>「my ROOM」に戻って、アイコン、名前、自己紹介の最初の1文を見ます。何を紹介しているROOMなのかが伝われば完成です。</span></li>
         </ol>
       </div>
-      <div class="block">
+      <div class="block tips">
+      <h3><em>前にROOMを作ったことがある方へ</em></h3>
+      <ul class="tipl">
+        <li><b>新しく登録しなくて大丈夫です</b><span>ログインすると、前のROOMがそのまま開きます。「my ROOM」の歯車から「プロフィール編集」を開いて、アイコン、名前、自己紹介を、今回作ったものに入れかえてください。URLだけは変えられないので、前のまま使います。</span></li>
+      </ul>
+    </div><div class="block">
       <h3><em>登録で入力するところ</em></h3>
       <div class="screens">
         <figure><svg viewBox="0 0 160 240" role="img" aria-label="URLは、ここで必ず書きかえる"><rect x="2" y="2" width="156" height="236" rx="14" fill="#FFFFFF" stroke="#CDB6A9"/><text x="80" y="30" font-size="11.5" fill="#4A3730" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">ROOMアカウント登録</text><text x="148" y="30" font-size="11" fill="#B0006A" font-weight="700" text-anchor="end" font-family="Noto Sans JP,sans-serif"></text><text x="12" y="30" font-size="12" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif"></text><path d="M6 40H154" stroke="#E5D8D0"/><text x="14" y="58" font-size="9" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">プロフィール画像</text><rect x="14" y="63" width="132" height="26" rx="3" fill="#F3ECE7" stroke="none"/><text x="22" y="80" font-size="9.5" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">アイコンを選ぶ</text><text x="14" y="106" font-size="9" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">ROOMユーザー名</text><rect x="14" y="111" width="132" height="26" rx="3" fill="#F3ECE7" stroke="none"/><text x="22" y="128" font-size="9.5" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">RECIPE 03の名前</text><text x="14" y="151" font-size="9" fill="#4A3730" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">あなたのROOM URL</text><rect x="14" y="159" width="132" height="26" rx="3" fill="#F3ECE7" stroke="none"/><text x="22" y="176" font-size="9.5" fill="#8A756B" font-weight="400" text-anchor="start" font-family="Noto Sans JP,sans-serif">room_ …を書きかえる</text><rect x="10" y="156" width="140" height="32" rx="6" fill="none" stroke="#D2503F" stroke-width="2.5"/><rect x="14" y="200" width="132" height="24" rx="3" fill="#C94A5A" stroke="none"/><text x="80" y="216" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Noto Sans JP,sans-serif">登録して次へ</text></svg><figcaption><b>1</b>URLは、ここで必ず書きかえる</figcaption></figure>
@@ -700,7 +707,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
       <p class="why">画面はイメージです。赤い枠が、押すところや入力するところです。</p>
     </div>
       
-      <p class="why">名前や自己紹介、アイコンは、あとから何度でも変えられます。名前には、本名や住所が分かることを入れないでくださいね。「おすすめユーザーをフォロー」のチェックは、外しても登録できます。</p>
+      <p class="why">名前や自己紹介、アイコンは、あとから何度でも変えられます。名前には、本名や住所が分かることを入れないでくださいね。「おすすめユーザーをフォロー」のチェックは、外しても登録できます。アプリの更新などで画面の並びが少し違うことがありますが、入力する内容は同じです。</p>
       <label class="done"><input type="checkbox" data-key="r8">ここまでできた</label>
     </div>
   </article>
@@ -761,7 +768,7 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
     </div>
   </article>
 
-  <aside class="cue room"><i>楽天ROOM</i><b>楽天ROOMの画面で、そのまま続けます</b><span>ChatGPTは、いったん使いません。</span></aside>
+  <aside class="cue room"><i>楽天ROOM</i><b>楽天ROOMの画面で、そのまま続けます</b><span>1投稿目、おつかれさまでした。ここからは、投稿を見つけてもらうためのひと工夫です。</span></aside>
 
   <!-- RECIPE 10 -->
   <article class="recipe" id="r10" aria-labelledby="r10-title">
@@ -781,12 +788,11 @@ footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
           <li><span>一覧に並んだとき、紹介文は最初の30字くらいしか見えません。自分の1文目で、誰のどんな困りごとに合う商品なのかが伝わるかを見ます。</span></li>
           <li><span>いいねが多い投稿を2つか3つ開いて、1文目と写真の見せ方を参考にします。文章はそのまま写さず、自分の言葉で書きます。</span></li>
           <li><span>参考になった投稿にいいねをして、好きなROOMを1人以上フォローします。</span></li>
-          <li><span>2つ目の投稿に進みます。同じチャットで「次はC」と送ると、次の紹介文ができます。</span></li>
         </ol>
       </div>
       
       
-      <p class="why">投稿の数に、決まった正解はありません。まずは1日1件、続けられるペースで大丈夫です。投稿が増えてきたら、「コレクション」でテーマごとにまとめておくと、見に来た人が探しやすくなります。検索とフォロー、いいねは、Cランクに上がる条件にも入っています。</p>
+      <p class="why">その日のうちにもう1つ投稿したいときは、ChatGPTの同じチャットに戻って「次はC」と送り、RECIPE 09をもう一度やってみてください。投稿の数に、決まった正解はありません。まずは1日1件、続けられるペースで大丈夫です。投稿が増えてきたら、「コレクション」でテーマごとにまとめておくと、見に来た人が探しやすくなります。検索とフォロー、いいねは、Cランクに上がる条件にも入っています。</p>
       <label class="done"><input type="checkbox" data-key="r10">ここまでできた</label>
     </div>
   </article>
