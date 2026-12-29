@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ゆらのMuse丸投げレシピ｜ゆらAI在宅</title>
+<meta name="description" content="懸賞、デジタルペーパー、スレッズ。無料で始められるAI「Muse」にお願いするプロンプト17本を、タブで選んでコピーできます。">
+<meta property="og:title" content="ゆらのMuse丸投げレシピ｜ゆらAI在宅">
+<meta property="og:description" content="懸賞、デジタルペーパー、スレッズ。無料で始められるAI「Muse」にお願いするプロンプト17本を、タブで選んでコピーできます。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://yura-zaitakuai.github.io/muse-recipe/img/yura_chibi_05_family.webp">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ground:#FFFFFF;
+  --paper:#FFFFFF;
+  --ink:#4A3426;
+  --muted:#8A7163;
+  --cocoa:#B07A63;
+  --cocoa-deep:#8E5A45;
+  --cocoa-ink:#FFFFFF;
+  --sage:#C6A15B;
+  --sage-soft:#F7EEE8;
+  --band:#E9D5CA;
+  --rule:#EFE3DA;
+  --rule-strong:#E0CBBE;
+  --box:#FFFCFA;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.9;padding:0 16px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:740px;margin:0 auto;padding-block:44px 64px;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.45;text-wrap:balance;margin:0}
+p{margin:0}
+ol,ul{margin:0;padding:0;list-style:none}
+
+/* 表紙 */
+.cover{position:relative;border:1px solid var(--sage);outline:1px solid var(--rule-strong);outline-offset:5px;border-radius:4px;padding:28px clamp(18px,4vw,34px);display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:end;background:radial-gradient(120% 90% at 85% 10%,#F6E9DE 0%,#FFFFFF 62%)}
+.cover>*{grid-column:1}
+.cover .chibi-hero{grid-column:2;grid-row:1 / span 3;align-self:end;width:clamp(110px,24vw,170px)}
+.cover .index{grid-column:1 / -1}
+@media (max-width:560px){.cover{grid-template-columns:1fr}.cover .chibi-hero{grid-column:1;grid-row:auto;justify-self:end;width:120px;margin-top:-8px}}
+.cover .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;letter-spacing:.14em;color:var(--muted)}
+.cover h1{font-size:clamp(28px,6vw,44px);letter-spacing:.02em;color:var(--ink)}
+.cover h1 .grad{background:linear-gradient(180deg,#C99A83 0%,#9A624C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover h1 small{display:block;font-size:.5em;letter-spacing:.08em;color:var(--cocoa);margin-bottom:6px}
+.cover .lead{max-width:34em;color:var(--muted)}
+.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}
+.index a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid var(--rule-strong);border-radius:999px;padding:9px 18px;background:#FFFFFF}
+.index a:hover{border-color:var(--cocoa)}
+.index a:focus-visible{outline:3px solid var(--cocoa);outline-offset:2px}
+.index b{font-family:var(--display);color:var(--cocoa);font-size:14px;letter-spacing:.1em;white-space:nowrap}
+.index a.is-done{background:var(--sage-soft);border-color:var(--sage)}
+.index a.is-done span::after{content:"　済";color:var(--sage);font-weight:700;font-size:13px}
+
+/* ひとこと */
+.note{display:grid;grid-template-columns:4px 1fr;gap:16px}
+.note::before{content:"";background:var(--sage)}
+.note p+p{margin-top:8px}
+.note .who{font-size:13px;color:var(--muted);letter-spacing:.08em}
+
+/* 全体図 */
+.section-label{font-size:12.5px;letter-spacing:.2em;color:var(--sage);font-weight:700}
+.overview{display:flex;flex-direction:column;gap:12px}
+.overview h2{font-size:22px}
+.fig{border:1px solid var(--rule-strong);background:var(--paper);padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:540px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+figure{margin:0}
+svg .bx{fill:var(--box);stroke:var(--rule-strong);stroke-width:1.2}
+svg .bx-on{fill:var(--sage-soft);stroke:var(--sage);stroke-width:1.6}
+svg .t{fill:var(--ink);font-family:var(--body);font-size:15px;font-weight:700}
+svg .s{fill:var(--muted);font-family:var(--body);font-size:12.5px}
+svg .n{fill:var(--cocoa);font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:.08em}
+svg .ar{stroke:var(--cocoa);stroke-width:1.6;fill:none}
+svg .arh{fill:var(--cocoa)}
+svg .pill{fill:var(--cocoa)}
+svg .pt{fill:var(--cocoa-ink);font-family:var(--body);font-size:12px;font-weight:700}
+
+/* 準備 */
+.prep{border:1px solid var(--rule-strong);border-radius:4px;padding:22px clamp(18px,4vw,34px);display:flex;flex-direction:column;gap:14px;background:var(--box)}
+.prep h2{font-size:20px}
+
+/* レシピカード */
+.recipe{background:var(--paper);border:1px solid var(--rule-strong);border-radius:4px;position:relative;overflow:hidden}
+.recipe-head{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px clamp(18px,4vw,34px);background:linear-gradient(90deg,#EBD8CD,#F4E7DF);border-bottom:1px solid var(--sage)}
+.recipe-head .chibi-side{width:clamp(76px,16vw,110px);margin-block:-6px -18px}
+@media (max-width:480px){.recipe-head{grid-template-columns:auto 1fr}.recipe-head .chibi-side{display:none}}
+.num{font-family:var(--display);color:var(--cocoa-deep);text-align:center;line-height:1.1;border-right:1px solid var(--sage);padding-right:18px}
+.num span{display:block;font-size:11px;letter-spacing:.2em}
+.num strong{display:block;font-size:40px}
+.recipe-head h2{font-size:clamp(21px,4vw,27px)}
+.recipe-head .when{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--sage);letter-spacing:.06em}
+.recipe-body{padding:24px clamp(18px,4vw,34px) 28px;display:flex;flex-direction:column;gap:24px}
+.block{display:flex;flex-direction:column;gap:12px}
+.block+.block{border-top:1px dashed var(--rule-strong);padding-top:22px}
+h3{font-size:17px;letter-spacing:.06em;display:flex;gap:10px;align-items:baseline}
+h3 em{font-style:normal;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--sage)}
+.ingredients li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dotted var(--rule-strong);padding-block:6px}
+.ingredients li span:last-child{color:var(--muted);font-size:14px;text-align:right}
+.method{counter-reset:m;display:flex;flex-direction:column;gap:12px}
+.method li{counter-increment:m;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.method li::before{content:counter(m,decimal-leading-zero);font-family:var(--display);font-weight:800;color:var(--cocoa);font-size:17px;line-height:1.9}
+.why{color:var(--muted);font-size:14.5px}
+.checks{display:flex;flex-direction:column;gap:8px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.checks li::before{content:"";width:16px;height:16px;border:1.5px solid var(--cocoa);border-radius:3px;margin-top:7px}
+.caution{background:var(--sage-soft);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.caution strong{font-family:var(--display);font-size:16px}
+.caution li{display:grid;grid-template-columns:16px 1fr;gap:6px}
+.caution li::before{content:"―";color:var(--sage);font-weight:700}
+
+/* プロンプト枠 */
+.prompt{border:1.5px solid var(--rule-strong);border-radius:4px;background:var(--box)}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-bottom:1.5px solid var(--rule-strong);background:#FBF3EE}
+.prompt-head span{font-size:13px;font-weight:700;letter-spacing:.06em}
+.copy{appearance:none;border:0;border-radius:999px;background:linear-gradient(180deg,#BE8B73,#9E6650);color:var(--cocoa-ink);font:700 14px var(--body);padding:8px 18px;cursor:pointer;white-space:nowrap}
+.copy:hover{filter:brightness(1.08)}
+.copy:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.prompt pre{margin:0;padding:16px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.85 var(--body);color:var(--ink)}
+.prompt pre:focus-visible{outline:3px solid var(--sage);outline-offset:-3px}
+.toast{font-size:13px;color:var(--cocoa);font-weight:700;min-height:1.2em}
+.small{font-size:13px;color:var(--muted)}
+.where{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.04em;border:1px solid var(--sage);color:var(--cocoa-deep);border-radius:999px;padding:2px 12px;background:#FFFFFF}
+.where.new{background:var(--cocoa);border-color:var(--cocoa);color:var(--cocoa-ink)}
+
+/* できたチェック */
+.done{display:flex;align-items:center;gap:10px;align-self:flex-start;cursor:pointer;font-weight:700;font-size:14.5px;border:1.5px solid var(--cocoa);border-radius:999px;padding:8px 20px 8px 14px;color:var(--cocoa-deep);background:#FFFFFF}
+.done input{width:18px;height:18px;accent-color:#9E6650;margin:0}
+.done:has(input:checked){background:var(--sage-soft);border-color:var(--sage)}
+.done:has(input:focus-visible){outline:3px solid var(--sage);outline-offset:2px}
+
+/* 今日これだけ・おわりに */
+.today{border:1px solid var(--sage);border-radius:4px;padding:22px clamp(18px,4vw,34px);display:grid;grid-template-columns:1fr auto;gap:12px 18px;background:radial-gradient(100% 120% at 100% 100%,#F6E9DE 0%,#FFFFFF 60%)}
+.today>*{grid-column:1}.today .chibi-side{grid-column:2;grid-row:1 / span 4;align-self:end;width:clamp(90px,18vw,130px)}
+@media (max-width:560px){.today{grid-template-columns:1fr}.today .chibi-side{grid-column:1;grid-row:auto;justify-self:end}}
+.today h2{font-size:22px}
+.closing{border-top:1px solid var(--sage);border-bottom:1px solid var(--sage);padding-block:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.closing .chibi-family{align-self:center;width:min(360px,90%);margin-top:6px}
+.closing h2{font-size:20px}
+.chibi-hero,.chibi-side,.chibi-family{display:block;height:auto;max-width:100%}
+.channel{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:var(--cocoa-ink);background:linear-gradient(180deg,#BE8B73,#9E6650);border-radius:999px;padding:14px 22px}
+.channel:hover{filter:brightness(1.06)}
+.channel:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.channel-name{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.04em;line-height:1.5;flex:1 1 16em}
+.channel-name small{font-size:14px;letter-spacing:0}
+.channel-go{font-weight:700;font-size:14.5px;background:#FFFFFF;color:var(--cocoa-deep);border-radius:999px;padding:6px 16px}
+footer{font-size:12px;letter-spacing:.2em;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.fig figcaption a,.checks a{color:var(--cocoa-deep);font-weight:700}
+
+/* muse-recipe */
+.wrap{gap:28px}
+.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;padding:10px 0;border-bottom:2px solid var(--cocoa)}
+.tabs a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px 4px;border:1.5px solid var(--rule-strong);border-radius:10px;background:var(--box);color:var(--cocoa-deep);font-weight:700;font-size:15px;line-height:1.35;text-decoration:none}
+.tabs a[aria-selected="true"]{background:var(--cocoa-deep);border-color:var(--cocoa-deep);color:#fff}
+.tabs a:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:28px;scroll-margin-top:86px}
+.js .panel[hidden]{display:none}
+.recipe{scroll-margin-top:90px}
+.recipe-head .num strong{font-size:32px;white-space:nowrap}
+.panel-head{display:flex;flex-direction:column;gap:10px}
+.panel-head h2{font-size:clamp(24px,5vw,31px);color:var(--cocoa-deep)}
+.tag{display:inline-block;margin:4px 8px 0 0;padding:1px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--cocoa-deep);color:#fff}
+.tag.plus{background:#fff;color:var(--cocoa-deep);border:1px solid var(--cocoa)}
+.prompt pre mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 2px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:f}
+.flow li{counter-increment:f;position:relative;border:1.5px solid var(--rule-strong);border-radius:8px;background:var(--box);padding:12px;line-height:1.5}
+.flow li::before{content:counter(f);display:block;font-family:var(--display);font-weight:800;color:var(--cocoa)}
+.flow b{display:block;font-size:15px}
+.flow span{display:block;font-size:13px;color:var(--muted)}
+.flow .me{background:var(--sage-soft);border-color:var(--sage)}
+.flow i{display:inline-block;margin-top:6px;font-style:normal;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 9px;background:var(--cocoa);color:#fff}
+.flow .me i{background:#8A6A1F}
+.cap{font-size:13px;color:var(--muted);margin-top:10px}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.go a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--cocoa);border-radius:10px;padding:16px;background:#fff;line-height:1.6}
+.go a:hover{background:var(--sage-soft)}
+.go a:focus-visible,.next a:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.go small{font-weight:700;color:var(--cocoa)}
+.go b{font-family:var(--display);font-size:19px}
+.go span{font-size:13.5px;color:var(--muted)}
+.papers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.papers svg{display:block;width:100%;max-width:210px;height:auto;margin:0 auto}
+.papers figcaption{text-align:center;font-size:14px;margin-top:8px;line-height:1.6}
+.papers b{display:block;color:var(--cocoa-deep)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.week li{border:1.5px solid var(--rule-strong);border-radius:8px;padding:8px 2px;font-size:13px;line-height:1.5;background:var(--box)}
+.week b{display:block;font-size:16px}
+.week .on{background:var(--cocoa-deep);border-color:var(--cocoa-deep);color:#fff}
+.tablewrap{overflow-x:auto}
+.season{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
+.season th,.season td{border:1px solid var(--rule-strong);padding:8px 10px;text-align:left}
+.season th{background:var(--sage-soft);color:var(--cocoa-deep);white-space:nowrap}
+.say{display:grid;gap:8px}
+.say li{border-left:3px solid var(--sage);padding:2px 0 2px 12px}
+.next{text-align:center}
+.next a{display:inline-block;color:var(--cocoa-deep);font-weight:700;border:1.5px solid var(--cocoa);border-radius:999px;padding:10px 22px;text-decoration:none;background:#fff}
+@media (max-width:600px){
+  .tabs{gap:4px}
+  .tabs a{font-size:13px;padding:6px 1px}
+  .flow{grid-template-columns:1fr 1fr}
+  .go{grid-template-columns:1fr}
+  .week{gap:3px}
+  .week li{font-size:11px}
+  .prompt pre{font-size:15px}
+}
+
+/* line-cta:start */
+.line-cta{align-self:stretch;display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.line-cta .line-banner{display:block;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(80,50,40,.14);transition:transform .15s}
+.line-cta .line-banner:hover{transform:translateY(-2px)}
+.line-cta .line-banner img{display:block;width:100%;height:auto}
+.line-cta .line-btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.04em;color:#fff;background:#06C755;border-radius:999px;padding:15px 20px;box-shadow:0 3px 0 #04983F}
+.line-cta .line-btn:hover{filter:brightness(1.05)}
+.line-cta .line-btn:focus-visible,.line-cta .line-banner:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.line-cta .arrow{text-align:center;font-size:22px;color:var(--cocoa-deep,#9E6650);line-height:1;margin:0}
+/* line-cta:end */
+</style>
+
+<main class="wrap">
+  <header class="cover">
+    <div class="meta"><span>ゆらAI在宅</span></div>
+    <h1><small>コピーして、お願いするだけ</small>ゆらの<br><span class="grad">Muse<br>丸投げレシピ</span></h1>
+    <p class="lead">懸賞、デジタルペーパー、スレッズ。やってみたいものをタブで選んで、上から順番に貼るだけ。プロンプトは全部で17本です。</p>
+    <img class="chibi-hero" src="img/yura_chibi_01_wave.webp" alt="スマホを持って手を振るゆら" width="520" height="945">
+  </header>
+
+  <nav class="tabs" aria-label="レシピの切り替え">
+    <a href="#start" id="tab-start">はじめに</a>
+    <a href="#kensho" id="tab-kensho">懸賞</a>
+    <a href="#paper" id="tab-paper">デジタル<br>ペーパー</a>
+    <a href="#threads" id="tab-threads">スレッズ</a>
+  </nav>
+
+  <div class="panel" id="start">
+  <section class="note" aria-label="ゆらからのひとこと"><div>
+    <p class="who">ゆらより</p>
+    <p>動画を見てくださって、本当にありがとうございます。</p>
+    <p>動画で使ったプロンプトを、そのままコピーして使えるようにまとめました。3つ全部をやらなくて大丈夫です。「私はこれにしよう」と思ったものを、1つ選んで始めてみてくださいね。</p>
+  </div></section>
+
+  <section class="prep" aria-labelledby="choose">
+    <p class="section-label">まずはここから</p>
+    <h2 id="choose">どれから始める？</h2>
+    <div class="go">
+      <a href="#kensho"><small>Museが探す</small><b>懸賞</b><span>まずMuseに慣れたい方に。今日すぐに試せます</span></a>
+      <a href="#paper"><small>Museが作る</small><b>デジタルペーパー</b><span>自分の商品を作って、販売してみたい方に</span></a>
+      <a href="#threads"><small>Museが続ける</small><b>スレッズ</b><span>毎日の投稿づくりを、ラクに続けたい方に</span></a>
+    </div>
+    <p class="why">迷ったら、懸賞がおすすめです。「お願いして、待って、確認する」という流れに慣れると、あとの2つも進めやすくなります。</p>
+  </section>
+
+  <section class="prep" aria-labelledby="setup">
+    <p class="section-label">最初に1回だけ</p>
+    <h2 id="setup">Museの準備と、2つの設定</h2>
+    <ul class="checks">
+  <li><span>Museのアプリを入れて、InstagramかFacebookのアカウント、またはメールアドレスでログインする</span></li>
+  <li><span>設定の「データコントロール」を開いて、「AIモデルの改善にご協力ください」をオフにする</span></li>
+  <li><span>スマホの設定で、Museの通知をオンにする</span></li>
+</ul>
+    <p class="why">2つ目の設定をオフにすると、Museとのやり取りがAIの学習に使われなくなります。通知をオンにしておくと、毎朝の懸賞や、夜の下書きが届いたときに気づけます。</p>
+  </section>
+
+  <section class="prep" aria-labelledby="howto">
+    <p class="section-label">進め方</p>
+    <h2 id="howto">このページの使い方</h2>
+    <ol class="method">
+      <li><span>上のタブで、やってみたいものを選ぶ</span></li>
+      <li><span>Museで新しいチャットを1つ作る（懸賞、デジタルペーパー、スレッズで分ける）</span></li>
+      <li><span>番号の順番に「コピーする」を押して、同じチャットに貼って送る</span></li>
+      <li><span>黄色の［　］があるときは、自分の内容に書きかえてから送る</span></li>
+    </ol>
+    <p class="why">「動画で実演」と書いてあるレシピは、動画でも同じ番号の順番で紹介しています。「特典だけ」のレシピは、慣れてきたら使ってみてください。</p>
+  </section>
+
+  <section class="caution" aria-label="大切な約束">
+    <strong>これだけは守ってください</strong>
+    <ul class="">
+  <li><span>住所、電話番号、パスワード、口座番号は、チャットに書かない</span></li>
+  <li><span>応募、出品、投稿の最後のボタンは、内容を確認してから自分で押す</span></li>
+  <li><span>Museも間違えることがあるので、締め切りや条件は公式ページで確かめる</span></li>
+</ul>
+  </section>
+
+  <section class="prep" aria-labelledby="trouble">
+    <h2 id="trouble">途中で止まったら</h2>
+    <ul class="say">
+      <li><b>「上限に達しました」のように出た</b><br>無料で使える量には上限があります。時間をあけて、同じチャットの続きから進めてください。</li>
+      <li><b>「許可しますか？」と聞かれた</b><br>何をしようとしているかを読んで、お願いした内容と合っていれば許可を押します。</li>
+      <li><b>毎日届くはずが、1回しか届かない</b><br>同じチャットに「毎日くり返す設定に直してください」と送ります。</li>
+      <li><b>思っていたものと違う</b><br>最初からやり直さなくて大丈夫。「ここを、こう直して」とひと言で伝えます。</li>
+    </ul>
+  </section>
+</div>
+  <div class="panel" id="kensho">
+  <header class="panel-head"><p class="section-label">Museが探す</p><h2>懸賞</h2>
+  <p>応募できる懸賞を探して、条件を読むところまでをMuseにお任せします。</p></header>
+  <nav class="index" aria-label="このタブのレシピ">
+  <a href="#r1-1" data-key="r1-1"><b>1-1</b><span>約束ごとを渡す</span></a>
+  <a href="#r1-2" data-key="r1-2"><b>1-2</b><span>欲しいものを探してもらう</span></a>
+  <a href="#r1-3" data-key="r1-3"><b>1-3</b><span>応募条件を読んでもらう</span></a>
+  <a href="#r1-4" data-key="r1-4"><b>1-4</b><span>応募コメントの下書き</span></a>
+  <a href="#r1-5" data-key="r1-5"><b>1-5</b><span>毎朝届けてもらう</span></a>
+  <a href="#r1-6" data-key="r1-6"><b>1-6</b><span>地域の懸賞を探す</span></a>
+</nav>
+  <section class="prep"><div class="block"><h3>お願いするところと、自分でやるところ</h3><ol class="flow">
+  <li class="muse"><b>探す</b><span>欲しい順に一覧へ</span><i>Muse</i></li>
+  <li class="muse"><b>条件を読む</b><span>応募規約を短く</span><i>Muse</i></li>
+  <li class="me"><b>選んで応募</b><span>ボタンは自分で</span><i>自分</i></li>
+  <li class="muse"><b>次の日も届く</b><span>毎朝7時に</span><i>Muse</i></li>
+</ol><p class="cap">AIを使った応募を無効にしている懸賞もあります。応募は、必ず自分でします。</p></div></section>
+
+  <article class="recipe" id="r1-1" aria-labelledby="r1-1-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>1-1</strong></div>
+      <div><h3 id="r1-1-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">約束ごとを渡す</h3><span class="tag">動画で実演</span><span class="when">最初に1回</span></div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>Museで新しいチャットを作り、名前を「懸賞」にします。</span></li>
+          <li><span>コピーして貼り、そのまま送ります。</span></li>
+          <li><span>「この内容で進めていいですか？」と聞かれたら、「はい、お願いします」と送ります。</span></li>
+        </ol>
+        <p class="why">先に約束を伝えておくと、勝手に応募されたり、個人情報を入力されたりする心配を減らせます。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「懸賞」のチャットで送る</span>
+        
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 1-1｜プロンプト</span><button class="copy" type="button" data-target="text-1-1">コピーする</button></div>
+          <pre id="text-1-1" tabindex="0">これから、懸賞を探すのを手伝ってください。先に、必ず守ってほしい約束を伝えます。
+
+【約束】
+1. 応募はしない。探して、調べて、一覧にするところまでをお願いします。応募ボタンは私が押します。
+2. 私の名前、住所、電話番号、メールアドレスを、どこにも入力しない。私にも聞かない。
+3. 主催者がはっきりしない懸賞、送料やカード番号を求める懸賞は、一覧に入れない。
+4. 有料の登録や、商品の購入が必要な懸賞は、一覧に入れない。
+5. 一度紹介した懸賞は、もう出さない。
+6. 締め切りや条件が確認できないときは、推測せずに「未確認」と書く。
+
+まだ探し始めないでください。
+約束を1行ずつ短くまとめて、「この内容で進めていいですか？」とだけ聞いてください。</pre>
+        </div>
+        <p class="toast" id="toast-1-1" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r1-1">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r1-2" aria-labelledby="r1-2-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>1-2</strong></div>
+      <div><h3 id="r1-2-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">欲しいものを探してもらう</h3><span class="tag">動画で実演</span><span class="when">懸賞を探すとき</span></div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>［　］の中を、自分の家で本当に欲しいものに書きかえます。</span></li>
+          <li><span>送ると、Museがサイトを開いて調べ始めます。</span></li>
+          <li><span>気になる懸賞があれば、公式ページのリンクを開いて、締め切りと賞品を確かめます。</span></li>
+        </ol>
+        <p class="why">欲しい順に書くのがポイントです。数を増やすより、当たったらうれしいものに絞ると続けやすくなります。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「懸賞」のチャットで送る</span>
+        <p class="why">黄色の［　］の中は、自分の内容に書きかえてから送ってください。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 1-2｜プロンプト</span><button class="copy" type="button" data-target="text-1-2">コピーする</button></div>
+          <pre id="text-1-2" tabindex="0">約束を守って、今応募できる懸賞を探してください。
+
+【わが家が欲しいもの（上から欲しい順）】
+1. <mark>［お米や食品の詰め合わせ］</mark>
+2. <mark>［おむつや洗剤などの日用品］</mark>
+3. <mark>［家族で行ける宿泊券やお出かけ券］</mark>
+
+【応募の方法】
+<mark>［Webの応募フォーム、Instagram、X、LINE］</mark>で応募できるもの
+
+【探し方】
+・必ずWebで検索して、主催者の公式ページか公式アカウントまで確認する。
+・締め切りが、今日から3日以上先のものだけにする。
+
+【出し方】
+最大10件。欲しい順に、1件ずつ次の形で書いてください。
+番号／賞品と当選人数／主催者／応募の方法／締め切り／応募にかかる時間の目安／公式ページのリンク
+
+10件に足りなければ、少ないままで大丈夫です。
+最後に「この中で、応募条件を詳しく見てほしい番号はありますか？」と聞いてください。</pre>
+        </div>
+        <p class="toast" id="toast-1-2" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r1-2">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r1-3" aria-labelledby="r1-3-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>1-3</strong></div>
+      <div><h3 id="r1-3-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">応募条件を読んでもらう</h3><span class="tag">動画で実演</span><span class="when">応募する前に</span></div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>一覧から選んだ番号を［　］に入れて送ります。</span></li>
+          <li><span>「応募してよさそう」と出たものは、自分で公式ページを開いて確認します。</span></li>
+          <li><span>条件が大丈夫なら、自分で応募します。</span></li>
+        </ol>
+        <p class="why">「読めなかった」「自分で確認してから」と出たものは、公式ページの応募規約を自分で読んでから決めてください。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「懸賞」のチャットで送る</span>
+        <p class="why">黄色の［　］の中は、自分の内容に書きかえてから送ってください。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 1-3｜プロンプト</span><button class="copy" type="button" data-target="text-1-3">コピーする</button></div>
+          <pre id="text-1-3" tabindex="0"><mark>［1番、2番、3番］</mark>の応募条件を、公式ページの応募規約まで開いて読んでください。
+
+1件ずつ、次の6つを短く教えてください。
+1. 応募できる人（年齢、住んでいる場所など）
+2. 1人何回まで応募できるか
+3. 応募に必要なこと（フォロー、コメントなど）
+4. AIや自動のツールを使った応募について、書かれていること
+5. 当選の連絡方法と時期
+6. 応募したあとに気をつけること（フォローを外さない、など）
+
+書かれていないことは「記載なし」、開けなかったページは「読めなかった」と書いてください。
+
+最後に、それぞれ「応募してよさそう」「自分で確認してから」「やめておく」のどれかと、その理由を1行で書いてください。
+応募はしないでください。</pre>
+        </div>
+        <p class="toast" id="toast-1-3" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r1-3">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r1-4" aria-labelledby="r1-4-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>1-4</strong></div>
+      <div><h3 id="r1-4-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">応募コメントの下書き</h3><span class="tag plus">特典だけ</span><span class="when">コメントが必要なとき</span></div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>番号を入れて送ると、「誰と、どんなふうに使いたいか」を聞かれるので答えます。</span></li>
+          <li><span>2つの案から選んで、自分の言葉に直してから応募します。</span></li>
+        </ol>
+        <p class="why">自分の思い出や、使いたい場面をひと言入れると、自分らしいコメントになります。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「懸賞」のチャットで送る</span>
+        <p class="why">黄色の［　］の中は、自分の内容に書きかえてから送ってください。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 1-4｜プロンプト</span><button class="copy" type="button" data-target="text-1-4">コピーする</button></div>
+          <pre id="text-1-4" tabindex="0"><mark>［1番］</mark>の懸賞に応募するコメントの、下書きを作ってください。
+
+まず「この賞品が当たったら、誰と、どんなふうに使いたいですか？」とだけ聞いてください。
+私が答えたら、答えに書いてあることだけを使って、80字前後の案を2つ作ってください。
+
+・話していないことは付け足さない。
+・応募条件に指定の言葉やハッシュタグがあれば、必ず入れる。
+・応募条件で、AIで作ったコメントが禁止されている場合は、作らずに教えてください。</pre>
+        </div>
+        <p class="toast" id="toast-1-4" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r1-4">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r1-5" aria-labelledby="r1-5-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>1-5</strong></div>
+      <div><h3 id="r1-5-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">毎朝届けてもらう</h3><span class="tag">動画で実演</span><span class="when">最初に1回</span></div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>送ったあとに許可を聞かれたら、内容を読んで許可します。</span></li>
+          <li><span>「毎日くり返す設定」になっているか、次に届く日時と一緒に確認します。</span></li>
+          <li><span>次の日の朝、通知が届いたら、気になるものだけ選びます。</span></li>
+        </ol>
+        <p class="why">時間を変えたいときは、「朝7時」のところを好きな時間に書きかえてください。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「懸賞」のチャットで送る</span>
+        
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 1-5｜プロンプト</span><button class="copy" type="button" data-target="text-1-5">コピーする</button></div>
+          <pre id="text-1-5" tabindex="0">これから毎日、朝7時に、新しい懸賞の一覧を届けてください。1回だけではなく、毎日くり返すタスクとして登録してください。
+
+【毎朝やること】
+・最初に決めた約束と、わが家が欲しいものの順番を守る。
+・昨日までに紹介した懸賞は出さない。
+・新しいものを、多くても5件まで。締め切りが近いものには「急ぎ」とつける。
+・新しいものがない日は「今日はありません」とだけ伝える。
+・途中で私の返事を待たずに、最後まで進めて届ける。
+・応募はしない。
+
+登録できたら、「毎日くり返す設定になっているか」と「次に届く日時」を教えてください。</pre>
+        </div>
+        <p class="toast" id="toast-1-5" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r1-5">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r1-6" aria-labelledby="r1-6-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>1-6</strong></div>
+      <div><h3 id="r1-6-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">地域の懸賞を探す</h3><span class="tag plus">特典だけ</span><span class="when">慣れてきたら</span></div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>［　］に、自分の住んでいる地方を入れて送ります。「関西」のように、広い範囲で大丈夫です。</span></li>
+          <li><span>出てきたものは、RECIPE 1-3で条件を確認します。</span></li>
+        </ol>
+        <p class="why">地域のお店や自治体のキャンペーンは、住んでいる人だけが応募できるものもあります。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「懸賞」のチャットで送る</span>
+        <p class="why">黄色の［　］の中は、自分の内容に書きかえてから送ってください。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 1-6｜プロンプト</span><button class="copy" type="button" data-target="text-1-6">コピーする</button></div>
+          <pre id="text-1-6" tabindex="0">大きな会社の懸賞だけでなく、応募する人が少なそうな懸賞も探してください。
+
+・<mark>［関西］</mark>で応募できる、スーパー、商店街、道の駅、鉄道会社、市役所や町役場のキャンペーン
+・商品を作っている会社の公式サイトや、フォロワーが少なめの公式アカウントのキャンペーン
+
+最大5件。1-2と同じ形で、「応募する人が少なそうだと考えた理由」も1行つけてください。
+当たりやすさを数字で言い切らないでください。</pre>
+        </div>
+        <p class="toast" id="toast-1-6" aria-live="polite"></p>
+      </div>
+      <div class="caution"><strong>「当選しました」と連絡が来たら</strong><ul>
+      <li><span>応募したときの公式アカウントから届いているか、アカウント名まで見る</span></li>
+      <li><span>送料やカード番号を求められたら、入力しない</span></li>
+      <li><span>届いたリンクはすぐに押さず、公式ページから確かめる</span></li></ul></div>
+      <label class="done"><input type="checkbox" data-key="r1-6">ここまでできた</label>
+    </div>
+  </article>
+<p class="next"><a href="#paper">次は、デジタルペーパー →</a></p></div>
+  <div class="panel" id="paper">
+  <header class="panel-head"><p class="section-label">Museが作る</p><h2>デジタルペーパー</h2>
+  <p>お便りやカードの背景に使える「柄のデータ」を作って、BOOTHで販売する準備まで進めます。</p></header>
+  <nav class="index" aria-label="このタブのレシピ">
+  <a href="#r2-1" data-key="r2-1"><b>2-1</b><span>売れる使い道を調べる</span></a>
+  <a href="#r2-2" data-key="r2-2"><b>2-2</b><span>柄を5枚作る</span></a>
+  <a href="#r2-3" data-key="r2-3"><b>2-3</b><span>商品名・説明文・タグを作る</span></a>
+  <a href="#r2-4" data-key="r2-4"><b>2-4</b><span>出品の準備を任せる</span></a>
+  <a href="#r2-5" data-key="r2-5"><b>2-5</b><span>次の季節のセットを考える</span></a>
+</nav>
+  <section class="prep"><div class="block"><h3>お願いするところと、自分でやるところ</h3><ol class="flow">
+  <li class="muse"><b>使い道を調べる</b><span>誰が何に使うか</span><i>Muse</i></li>
+  <li class="muse"><b>柄を5枚作る</b><span>Canvaを使って</span><i>Muse</i></li>
+  <li class="me"><b>3つを確認</b><span>柄・説明・似すぎ</span><i>自分</i></li>
+  <li class="muse"><b>下書きを作る</b><span>公開は自分で</span><i>Muse</i></li>
+</ol><p class="cap">最後に下書きを見て、公開ボタンは自分で押します。</p></div></section>
+
+  <section class="prep" aria-labelledby="p-ready">
+    <p class="section-label">最初に1回だけ</p><h2 id="p-ready">自分で用意しておくもの</h2>
+    <ul class="checks">
+  <li><span>Canvaに登録する</span></li>
+  <li><span>Museの設定から「コネクター」を開いて、Canvaをつなぐ</span></li>
+  <li><span>BOOTHのアカウントと、自分のショップを作る</span></li>
+  <li><span>BOOTHに、本人の情報と、売上の振込先を登録する</span></li>
+</ul>
+    <p class="why">名前、住所、口座は、Museには渡さずに、必ず自分で入力してください。</p>
+  </section>
+
+  <article class="recipe" id="r2-1" aria-labelledby="r2-1-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>2-1</strong></div>
+      <div><h3 id="r2-1-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">売れる使い道を調べる</h3><span class="tag">動画で実演</span><span class="when">作る前に</span></div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>Museで新しいチャットを作り、名前を「デジタルペーパー」にします。</span></li>
+          <li><span>［3月と4月］は、今から2か月くらい先の月に書きかえて送ります。</span></li>
+          <li><span>出てきた使い道の中から、使う人の顔が思い浮かぶものを1つ選んで返事をします。</span></li>
+        </ol>
+        <p class="why">「かわいい柄」よりも「誰が、何に使う柄か」が分かるほうが、探している人に見つけてもらいやすくなります。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「デジタルペーパー」のチャットで送る</span>
+        <p class="why">黄色の［　］の中は、自分の内容に書きかえてから送ってください。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 2-1｜プロンプト</span><button class="copy" type="button" data-target="text-2-1">コピーする</button></div>
+          <pre id="text-2-1" tabindex="0">デジタルペーパー（印刷したり、画像の背景に使ったりする柄のデータ）を作って、BOOTHで販売したいです。
+作る前に、BOOTHを開いて調べてください。
+
+【調べること】
+1. 「デジタルペーパー」で検索したときの、商品のおよその数
+2. 人気の商品は、何に使うものとして売られているか（多い順に5つ）
+3. 「園だより」「お便り 背景」「保育 フレーム」「入園 背景」で検索したときの、それぞれの商品の数と、価格の幅
+4. <mark>［3月と4月］</mark>に使う柄で、探す人がいそうなのに、商品がまだ少ない使い道を3つ
+
+【出し方】
+・調べた言葉と、見たページのリンクも書く。
+・確認できない数字は「未確認」と書く。売れる数や金額を予想で言い切らない。
+
+最後に「どの使い道で作りますか？」と聞いてください。</pre>
+        </div>
+        <p class="toast" id="toast-2-1" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r2-1">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r2-2" aria-labelledby="r2-2-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>2-2</strong></div>
+      <div><h3 id="r2-2-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">柄を5枚作る</h3><span class="tag">動画で実演</span><span class="when">柄を作るとき</span></div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      <div class="block"><h3>お便りに使いやすい柄は？</h3><div class="papers">
+      <figure><svg viewBox="0 0 200 282" role="img" aria-label="全体に花があり、文字が読みにくい紙"><rect x="1" y="1" width="198" height="280" rx="4" fill="#FFFBFA" stroke="#CDB6A9"/><circle cx="24" cy="16.4" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="33.120000000000005" cy="23.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="29.64" cy="33.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="18.36" cy="33.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="14.879999999999999" cy="23.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="24" cy="26" r="4.199999999999999" fill="#F7DC8B"/><circle cx="52" cy="11.6" r="4.96" fill="#F3B9C4"/><circle cx="58.08" cy="16.0" r="4.96" fill="#F3B9C4"/><circle cx="55.76" cy="23.2" r="4.96" fill="#F3B9C4"/><circle cx="48.24" cy="23.2" r="4.96" fill="#F3B9C4"/><circle cx="45.92" cy="16.0" r="4.96" fill="#F3B9C4"/><circle cx="52" cy="18" r="2.8" fill="#F7DC8B"/><circle cx="176" cy="16.4" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="185.12" cy="23.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="181.64" cy="33.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="170.36" cy="33.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="166.88" cy="23.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="176" cy="26" r="4.199999999999999" fill="#F7DC8B"/><circle cx="150" cy="11.6" r="4.96" fill="#F3B9C4"/><circle cx="156.08" cy="16.0" r="4.96" fill="#F3B9C4"/><circle cx="153.76" cy="23.2" r="4.96" fill="#F3B9C4"/><circle cx="146.24" cy="23.2" r="4.96" fill="#F3B9C4"/><circle cx="143.92" cy="16.0" r="4.96" fill="#F3B9C4"/><circle cx="150" cy="18" r="2.8" fill="#F7DC8B"/><circle cx="22" cy="52.4" r="4.34" fill="#F3B9C4"/><circle cx="27.32" cy="56.25" r="4.34" fill="#F3B9C4"/><circle cx="25.29" cy="62.55" r="4.34" fill="#F3B9C4"/><circle cx="18.71" cy="62.55" r="4.34" fill="#F3B9C4"/><circle cx="16.68" cy="56.25" r="4.34" fill="#F3B9C4"/><circle cx="22" cy="58" r="2.4499999999999997" fill="#F7DC8B"/><circle cx="178" cy="54.4" r="4.34" fill="#F3B9C4"/><circle cx="183.32" cy="58.25" r="4.34" fill="#F3B9C4"/><circle cx="181.29" cy="64.55" r="4.34" fill="#F3B9C4"/><circle cx="174.71" cy="64.55" r="4.34" fill="#F3B9C4"/><circle cx="172.68" cy="58.25" r="4.34" fill="#F3B9C4"/><circle cx="178" cy="60" r="2.4499999999999997" fill="#F7DC8B"/><circle cx="24" cy="246.4" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="33.120000000000005" cy="253.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="29.64" cy="263.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="18.36" cy="263.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="14.879999999999999" cy="253.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="24" cy="256" r="4.199999999999999" fill="#F7DC8B"/><circle cx="54" cy="257.6" r="4.96" fill="#F3B9C4"/><circle cx="60.08" cy="262.0" r="4.96" fill="#F3B9C4"/><circle cx="57.76" cy="269.2" r="4.96" fill="#F3B9C4"/><circle cx="50.24" cy="269.2" r="4.96" fill="#F3B9C4"/><circle cx="47.92" cy="262.0" r="4.96" fill="#F3B9C4"/><circle cx="54" cy="264" r="2.8" fill="#F7DC8B"/><circle cx="176" cy="246.4" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="185.12" cy="253.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="181.64" cy="263.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="170.36" cy="263.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="166.88" cy="253.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="176" cy="256" r="4.199999999999999" fill="#F7DC8B"/><circle cx="148" cy="257.6" r="4.96" fill="#F3B9C4"/><circle cx="154.08" cy="262.0" r="4.96" fill="#F3B9C4"/><circle cx="151.76" cy="269.2" r="4.96" fill="#F3B9C4"/><circle cx="144.24" cy="269.2" r="4.96" fill="#F3B9C4"/><circle cx="141.92" cy="262.0" r="4.96" fill="#F3B9C4"/><circle cx="148" cy="264" r="2.8" fill="#F7DC8B"/><circle cx="20" cy="220.4" r="4.34" fill="#F3B9C4"/><circle cx="25.32" cy="224.25" r="4.34" fill="#F3B9C4"/><circle cx="23.29" cy="230.55" r="4.34" fill="#F3B9C4"/><circle cx="16.71" cy="230.55" r="4.34" fill="#F3B9C4"/><circle cx="14.68" cy="224.25" r="4.34" fill="#F3B9C4"/><circle cx="20" cy="226" r="2.4499999999999997" fill="#F7DC8B"/><circle cx="180" cy="220.4" r="4.34" fill="#F3B9C4"/><circle cx="185.32" cy="224.25" r="4.34" fill="#F3B9C4"/><circle cx="183.29" cy="230.55" r="4.34" fill="#F3B9C4"/><circle cx="176.71" cy="230.55" r="4.34" fill="#F3B9C4"/><circle cx="174.68" cy="224.25" r="4.34" fill="#F3B9C4"/><circle cx="180" cy="226" r="2.4499999999999997" fill="#F7DC8B"/><circle cx="70" cy="56.4" r="10.54" fill="#F3B9C4"/><circle cx="82.92" cy="65.75" r="10.54" fill="#F3B9C4"/><circle cx="77.99" cy="81.05" r="10.54" fill="#F3B9C4"/><circle cx="62.01" cy="81.05" r="10.54" fill="#F3B9C4"/><circle cx="57.08" cy="65.75" r="10.54" fill="#F3B9C4"/><circle cx="70" cy="70" r="5.949999999999999" fill="#F7DC8B"/><circle cx="130" cy="69.6" r="11.16" fill="#F3B9C4"/><circle cx="143.68" cy="79.5" r="11.16" fill="#F3B9C4"/><circle cx="138.46" cy="95.7" r="11.16" fill="#F3B9C4"/><circle cx="121.54" cy="95.7" r="11.16" fill="#F3B9C4"/><circle cx="116.32" cy="79.5" r="11.16" fill="#F3B9C4"/><circle cx="130" cy="84" r="6.3" fill="#F7DC8B"/><circle cx="88" cy="115.6" r="11.16" fill="#F3B9C4"/><circle cx="101.68" cy="125.5" r="11.16" fill="#F3B9C4"/><circle cx="96.46" cy="141.7" r="11.16" fill="#F3B9C4"/><circle cx="79.54" cy="141.7" r="11.16" fill="#F3B9C4"/><circle cx="74.32" cy="125.5" r="11.16" fill="#F3B9C4"/><circle cx="88" cy="130" r="6.3" fill="#F7DC8B"/><circle cx="142" cy="136.4" r="10.54" fill="#F3B9C4"/><circle cx="154.92" cy="145.75" r="10.54" fill="#F3B9C4"/><circle cx="149.99" cy="161.05" r="10.54" fill="#F3B9C4"/><circle cx="134.01" cy="161.05" r="10.54" fill="#F3B9C4"/><circle cx="129.08" cy="145.75" r="10.54" fill="#F3B9C4"/><circle cx="142" cy="150" r="5.949999999999999" fill="#F7DC8B"/><circle cx="62" cy="170.4" r="10.54" fill="#F3B9C4"/><circle cx="74.92" cy="179.75" r="10.54" fill="#F3B9C4"/><circle cx="69.99" cy="195.05" r="10.54" fill="#F3B9C4"/><circle cx="54.01" cy="195.05" r="10.54" fill="#F3B9C4"/><circle cx="49.08" cy="179.75" r="10.54" fill="#F3B9C4"/><circle cx="62" cy="184" r="5.949999999999999" fill="#F7DC8B"/><circle cx="118" cy="191.6" r="11.16" fill="#F3B9C4"/><circle cx="131.68" cy="201.5" r="11.16" fill="#F3B9C4"/><circle cx="126.46" cy="217.7" r="11.16" fill="#F3B9C4"/><circle cx="109.54" cy="217.7" r="11.16" fill="#F3B9C4"/><circle cx="104.32" cy="201.5" r="11.16" fill="#F3B9C4"/><circle cx="118" cy="206" r="6.3" fill="#F7DC8B"/><circle cx="100" cy="40.4" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="109.12" cy="47.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="105.64" cy="57.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="94.36" cy="57.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="90.88" cy="47.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="100" cy="50" r="4.199999999999999" fill="#F7DC8B"/><circle cx="160" cy="102.4" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="169.12" cy="109.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="165.64" cy="119.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="154.36" cy="119.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="150.88" cy="109.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="160" cy="112" r="4.199999999999999" fill="#F7DC8B"/><circle cx="42" cy="99.6" r="8.06" fill="#F3B9C4"/><circle cx="51.88" cy="106.75" r="8.06" fill="#F3B9C4"/><circle cx="48.11" cy="118.45" r="8.06" fill="#F3B9C4"/><circle cx="35.89" cy="118.45" r="8.06" fill="#F3B9C4"/><circle cx="32.12" cy="106.75" r="8.06" fill="#F3B9C4"/><circle cx="42" cy="110" r="4.55" fill="#F7DC8B"/><rect x="62" y="88" width="76" height="9" rx="2" fill="#6B564C"/><rect x="46" y="112" width="108" height="5" rx="2" fill="#6B564C"/><rect x="46" y="136" width="108" height="5" rx="2" fill="#6B564C"/><rect x="46" y="160" width="108" height="5" rx="2" fill="#6B564C"/><rect x="46" y="184" width="108" height="5" rx="2" fill="#6B564C"/><rect x="46" y="208" width="108" height="5" rx="2" fill="#6B564C"/></svg><figcaption><b>△ 全体に柄</b>上に書いた文字が読みにくい</figcaption></figure>
+      <figure><svg viewBox="0 0 200 282" role="img" aria-label="まわりだけに花があり、真ん中の文字が読みやすい紙"><rect x="1" y="1" width="198" height="280" rx="4" fill="#FFFBFA" stroke="#CDB6A9"/><circle cx="24" cy="16.4" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="33.120000000000005" cy="23.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="29.64" cy="33.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="18.36" cy="33.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="14.879999999999999" cy="23.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="24" cy="26" r="4.199999999999999" fill="#F7DC8B"/><circle cx="52" cy="11.6" r="4.96" fill="#F3B9C4"/><circle cx="58.08" cy="16.0" r="4.96" fill="#F3B9C4"/><circle cx="55.76" cy="23.2" r="4.96" fill="#F3B9C4"/><circle cx="48.24" cy="23.2" r="4.96" fill="#F3B9C4"/><circle cx="45.92" cy="16.0" r="4.96" fill="#F3B9C4"/><circle cx="52" cy="18" r="2.8" fill="#F7DC8B"/><circle cx="176" cy="16.4" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="185.12" cy="23.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="181.64" cy="33.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="170.36" cy="33.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="166.88" cy="23.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="176" cy="26" r="4.199999999999999" fill="#F7DC8B"/><circle cx="150" cy="11.6" r="4.96" fill="#F3B9C4"/><circle cx="156.08" cy="16.0" r="4.96" fill="#F3B9C4"/><circle cx="153.76" cy="23.2" r="4.96" fill="#F3B9C4"/><circle cx="146.24" cy="23.2" r="4.96" fill="#F3B9C4"/><circle cx="143.92" cy="16.0" r="4.96" fill="#F3B9C4"/><circle cx="150" cy="18" r="2.8" fill="#F7DC8B"/><circle cx="22" cy="52.4" r="4.34" fill="#F3B9C4"/><circle cx="27.32" cy="56.25" r="4.34" fill="#F3B9C4"/><circle cx="25.29" cy="62.55" r="4.34" fill="#F3B9C4"/><circle cx="18.71" cy="62.55" r="4.34" fill="#F3B9C4"/><circle cx="16.68" cy="56.25" r="4.34" fill="#F3B9C4"/><circle cx="22" cy="58" r="2.4499999999999997" fill="#F7DC8B"/><circle cx="178" cy="54.4" r="4.34" fill="#F3B9C4"/><circle cx="183.32" cy="58.25" r="4.34" fill="#F3B9C4"/><circle cx="181.29" cy="64.55" r="4.34" fill="#F3B9C4"/><circle cx="174.71" cy="64.55" r="4.34" fill="#F3B9C4"/><circle cx="172.68" cy="58.25" r="4.34" fill="#F3B9C4"/><circle cx="178" cy="60" r="2.4499999999999997" fill="#F7DC8B"/><circle cx="24" cy="246.4" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="33.120000000000005" cy="253.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="29.64" cy="263.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="18.36" cy="263.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="14.879999999999999" cy="253.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="24" cy="256" r="4.199999999999999" fill="#F7DC8B"/><circle cx="54" cy="257.6" r="4.96" fill="#F3B9C4"/><circle cx="60.08" cy="262.0" r="4.96" fill="#F3B9C4"/><circle cx="57.76" cy="269.2" r="4.96" fill="#F3B9C4"/><circle cx="50.24" cy="269.2" r="4.96" fill="#F3B9C4"/><circle cx="47.92" cy="262.0" r="4.96" fill="#F3B9C4"/><circle cx="54" cy="264" r="2.8" fill="#F7DC8B"/><circle cx="176" cy="246.4" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="185.12" cy="253.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="181.64" cy="263.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="170.36" cy="263.8" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="166.88" cy="253.0" r="7.4399999999999995" fill="#F3B9C4"/><circle cx="176" cy="256" r="4.199999999999999" fill="#F7DC8B"/><circle cx="148" cy="257.6" r="4.96" fill="#F3B9C4"/><circle cx="154.08" cy="262.0" r="4.96" fill="#F3B9C4"/><circle cx="151.76" cy="269.2" r="4.96" fill="#F3B9C4"/><circle cx="144.24" cy="269.2" r="4.96" fill="#F3B9C4"/><circle cx="141.92" cy="262.0" r="4.96" fill="#F3B9C4"/><circle cx="148" cy="264" r="2.8" fill="#F7DC8B"/><circle cx="20" cy="220.4" r="4.34" fill="#F3B9C4"/><circle cx="25.32" cy="224.25" r="4.34" fill="#F3B9C4"/><circle cx="23.29" cy="230.55" r="4.34" fill="#F3B9C4"/><circle cx="16.71" cy="230.55" r="4.34" fill="#F3B9C4"/><circle cx="14.68" cy="224.25" r="4.34" fill="#F3B9C4"/><circle cx="20" cy="226" r="2.4499999999999997" fill="#F7DC8B"/><circle cx="180" cy="220.4" r="4.34" fill="#F3B9C4"/><circle cx="185.32" cy="224.25" r="4.34" fill="#F3B9C4"/><circle cx="183.29" cy="230.55" r="4.34" fill="#F3B9C4"/><circle cx="176.71" cy="230.55" r="4.34" fill="#F3B9C4"/><circle cx="174.68" cy="224.25" r="4.34" fill="#F3B9C4"/><circle cx="180" cy="226" r="2.4499999999999997" fill="#F7DC8B"/><rect x="62" y="88" width="76" height="9" rx="2" fill="#6B564C"/><rect x="46" y="112" width="108" height="5" rx="2" fill="#6B564C"/><rect x="46" y="136" width="108" height="5" rx="2" fill="#6B564C"/><rect x="46" y="160" width="108" height="5" rx="2" fill="#6B564C"/><rect x="46" y="184" width="108" height="5" rx="2" fill="#6B564C"/><rect x="46" y="208" width="108" height="5" rx="2" fill="#6B564C"/></svg><figcaption><b>◎ まわりだけに柄</b>真ん中に文字を書ける</figcaption></figure>
+    </div></div>
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>動画と同じ春のセットなら、そのまま送ります。ほかの季節で作るときは、月と5枚の柄を書きかえます。</span></li>
+          <li><span>Canvaを使っていいか聞かれたら、許可を押します。</span></li>
+          <li><span>できた5枚を1枚ずつ大きくして、ゆがみや変なところがないかを見ます。</span></li>
+        </ol>
+        <p class="why">Canvaの中にあるイラストや写真を並べただけの柄は、素材として販売できません。「AIで新しく描く」の一文は、消さずに送ってください。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「デジタルペーパー」のチャットで送る</span>
+        
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 2-2｜プロンプト</span><button class="copy" type="button" data-target="text-2-2">コピーする</button></div>
+          <pre id="text-2-2" tabindex="0">Canvaを使って、保育園や幼稚園のお便りの背景に使えるデジタルペーパーを5枚作ってください。
+3月と4月に使う、春のセットです。
+
+【5枚の柄】
+1. 桜：淡いピンク。花と、舞っている花びら
+2. たんぽぽ：クリーム色。花と綿毛
+3. チューリップ：淡いオレンジ。小さめの花を下のほうに並べる
+4. ちょうちょ：淡い水色。ふんわり飛んでいるちょうちょと小花
+5. クローバー：淡い黄緑。三つ葉と四つ葉
+
+【5枚でそろえること】
+・A4の縦。印刷してもきれいに見える、できるだけ大きなサイズ
+・柄はまわりだけ。真ん中の7割は、文字を書けるように、ほぼ無地の明るい色にする
+・やわらかい水彩のタッチ。色は薄めで、上に黒い文字を置いても読みやすくする
+・文字、人物、ロゴ、キャラクターは入れない
+
+【守ること】
+・Canvaの中にあるイラスト、写真、テンプレートは使わず、柄はすべてAIで新しく描く。
+・特定の作家、作品、ブランドに似せない。
+
+1枚ずつ別の画像として、PNGで書き出してください。
+できあがったら、5枚の画像と、それぞれの画像の大きさ（ピクセル）、Canvaの素材を使っていないかを教えてください。</pre>
+        </div>
+        <p class="toast" id="toast-2-2" aria-live="polite"></p>
+      </div>
+      <div class="block"><h3>直してほしいときの言い方</h3><ul class="say">
+      <li>3枚目だけ、色をもう少し薄くして</li><li>1枚目の真ん中を、もっと広く空けて</li><li>5枚の色の濃さをそろえて</li></ul></div>
+      <label class="done"><input type="checkbox" data-key="r2-2">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r2-3" aria-labelledby="r2-3-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>2-3</strong></div>
+      <div><h3 id="r2-3-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">商品名・説明文・タグを作る</h3><span class="tag">動画で実演</span><span class="when">柄ができたら</span></div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>送ると、商品名、説明文、タグ、価格の案がまとめて出てきます。</span></li>
+          <li><span>商品名と価格を1つずつ決めます。</span></li>
+          <li><span>説明文の枚数や大きさが、実際の画像と合っているかを確認します。</span></li>
+        </ol>
+        <p class="why">AIを使って作ったことも、説明文に入れるようにしてあります。買う人が、分かったうえで選べるようにするためです。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「デジタルペーパー」のチャットで送る</span>
+        
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 2-3｜プロンプト</span><button class="copy" type="button" data-target="text-2-3">コピーする</button></div>
+          <pre id="text-2-3" tabindex="0">この5枚を1つのセットにして、BOOTHで販売します。出品に必要な文章を作ってください。
+
+1. 商品名を3案：「園だより」「春」「背景」が最初のほうに入り、何に使うものか一目で分かるもの
+2. 商品説明：次の順番で書く
+　・誰が、何に使えるか
+　・入っているもの（枚数、柄の名前、ファイルの形式、大きさ）
+　・使っていい範囲（園のお便りや掲示物、個人の印刷に使ってOK。データをそのまま、または加工して配ったり売ったりするのはNG）
+　・「画像はAIを使って作成しています」という一文
+　・データの商品なので、発送はないこと
+3. タグを8個：買う人が検索しそうな言葉
+4. 価格の案を2つ：2-1で調べた近い商品の価格と比べた理由も書く
+
+「著作権フリー」という言葉は使わないでください。
+まだ出品はしないでください。</pre>
+        </div>
+        <p class="toast" id="toast-2-3" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r2-3">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r2-4" aria-labelledby="r2-4-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>2-4</strong></div>
+      <div><h3 id="r2-4-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">出品の準備を任せる</h3><span class="tag">動画で実演</span><span class="when">出品するとき</span></div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>［　］に、選んだ商品名の番号と価格を入れて送ります。</span></li>
+          <li><span>ログインの画面が出たら、自分で入力します。</span></li>
+          <li><span>下書きができたら、下のチェックリストで確認して、自分で公開ボタンを押します。</span></li>
+        </ol>
+        <p class="why">いきなり公開せず、下書きで止めるようにお願いしています。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「デジタルペーパー」のチャットで送る</span>
+        <p class="why">黄色の［　］の中は、自分の内容に書きかえてから送ってください。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 2-4｜プロンプト</span><button class="copy" type="button" data-target="text-2-4">コピーする</button></div>
+          <pre id="text-2-4" tabindex="0">BOOTHの私のショップに、この5枚セットをダウンロード商品として登録してください。
+
+・商品名は<mark>［1］</mark>番、価格は<mark>［　］</mark>円にする。
+・説明文とタグは、さっき作ったものを使う。
+・5枚の画像を、購入した人が受け取るファイルとして入れる。
+・商品の見本の画像には、5枚を並べて「SAMPLE」と入れた画像を作って使う。
+
+公開はせずに、下書きの状態で止めてください。
+ログインやパスワードの画面が出たら、私が入力するので待っていてください。
+終わったら、入力した内容を一覧にして見せてください。</pre>
+        </div>
+        <p class="toast" id="toast-2-4" aria-live="polite"></p>
+      </div>
+      <div class="block"><h3>公開する前のチェックリスト</h3>
+      <ul class="checks">
+  <li><span>柄にゆがみや、変なところがない</span></li>
+  <li><span>真ん中に文字を置いても読める</span></li>
+  <li><span>人気の作品や、キャラクターに似ていない</span></li>
+  <li><span>使っていい範囲が、説明文に書いてある</span></li>
+  <li><span>AIを使って作ったことが、説明文に書いてある</span></li>
+  <li><span>買った人が受け取るファイルに、SAMPLEの文字が入っていない</span></li>
+  <li><span>同じような柄ばかり、たくさん並べていない</span></li>
+</ul></div>
+      <div class="block"><h3>500円で売れたら、いくら残る？</h3>
+      <p><b>500円 − 手数料73円 ＝ 427円</b></p>
+      <p class="why">BOOTHの手数料は、売れた金額の5.6％と、1回の注文につき45円です（2026年12月に確認）。売上を振り込んでもらうときの手数料は、別にかかります。</p></div>
+      <label class="done"><input type="checkbox" data-key="r2-4">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r2-5" aria-labelledby="r2-5-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>2-5</strong></div>
+      <div><h3 id="r2-5-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">次の季節のセットを考える</h3><span class="tag plus">特典だけ</span><span class="when">2セット目から</span></div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      <div class="block"><h3>季節の目安</h3><div class="tablewrap"><table class="season">
+      <thead><tr><th>作る時期</th><th>使う時期</th><th>柄の例</th></tr></thead><tbody><tr><td>1〜2月</td><td>3〜4月</td><td>桜、たんぽぽ、チューリップ</td></tr><tr><td>3〜4月</td><td>5〜6月</td><td>新緑、あじさい、しずく</td></tr><tr><td>5〜6月</td><td>7〜8月</td><td>朝顔、ひまわり、海</td></tr><tr><td>7〜8月</td><td>9〜10月</td><td>お月見、どんぐり、落ち葉</td></tr><tr><td>9〜10月</td><td>11〜12月</td><td>もみじ、雪、リース</td></tr><tr><td>11〜12月</td><td>1〜2月</td><td>お正月、椿、雪だるま</td></tr></tbody></table></div></div>
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>同じチャットに貼って送ります。</span></li>
+          <li><span>3つの案から1つ選んだら、RECIPE 2-2の月と柄を書きかえて作ります。</span></li>
+        </ol>
+        <p class="why">色だけを変えた似た柄をたくさん並べるより、使う場面を変えて増やすのがおすすめです。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「デジタルペーパー」のチャットで送る</span>
+        
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 2-5｜プロンプト</span><button class="copy" type="button" data-target="text-2-5">コピーする</button></div>
+          <pre id="text-2-5" tabindex="0">次に作るデジタルペーパーのセットを考えてください。
+
+・今日の日付から、2か月後と3か月後に使われる季節や行事を調べる。
+・「誰が、何に使うか」がはっきりした案を3つ出す。
+・それぞれ、5枚の柄の内容と、BOOTHで似た商品がどのくらいあるかも書く。
+・前に作ったセットと、色だけが違うような案は出さない。</pre>
+        </div>
+        <p class="toast" id="toast-2-5" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r2-5">ここまでできた</label>
+    </div>
+  </article>
+<p class="next"><a href="#threads">次は、スレッズ →</a></p></div>
+  <div class="panel" id="threads">
+  <header class="panel-head"><p class="section-label">Museが続ける</p><h2>スレッズ×楽天アフィリエイト</h2>
+  <p>投稿の下書きが、毎晩Museから届く仕組みを作ります。</p></header>
+  <nav class="index" aria-label="このタブのレシピ">
+  <a href="#r3-1" data-key="r3-1"><b>3-1</b><span>発信メモを作る</span></a>
+  <a href="#r3-2" data-key="r3-2"><b>3-2</b><span>困りごとを調べる</span></a>
+  <a href="#r3-3" data-key="r3-3"><b>3-3</b><span>投稿を1本作る</span></a>
+  <a href="#r3-4" data-key="r3-4"><b>3-4</b><span>毎晩、下書きを届けてもらう</span></a>
+  <a href="#r3-5" data-key="r3-5"><b>3-5</b><span>週に1回、振り返る</span></a>
+  <a href="#r3-6" data-key="r3-6"><b>3-6</b><span>プロフィールとアイコンを作る</span></a>
+</nav>
+  <section class="prep"><div class="block"><h3>お願いするところと、自分でやるところ</h3><ol class="flow">
+  <li class="muse"><b>困りごとを調べる</b><span>届けたい人の悩み</span><i>Muse</i></li>
+  <li class="me"><b>商品を選ぶ</b><span>楽天で確認</span><i>自分</i></li>
+  <li class="muse"><b>下書きを作る</b><span>毎晩9時に届く</span><i>Muse</i></li>
+  <li class="me"><b>直して投稿</b><span>自分の言葉に</span><i>自分</i></li>
+</ol><p class="cap">スレッズへの投稿は、中身を確認してから自分でします。</p></div></section>
+
+  <section class="prep" aria-labelledby="t-ready">
+    <p class="section-label">まだの方はこちらから</p><h2 id="t-ready">アカウントと楽天アフィリエイトの準備</h2>
+    <p>登録のやり方は、チャンネルの1本目の動画で、画面を見せながらお話ししています。</p>
+    <ul class="checks">
+      <li><span><a href="https://youtu.be/agDMOLMUJ5c?t=463" target="_blank" rel="noopener">スレッズのアカウントを作る（7:43から）</a></span></li>
+      <li><span><a href="https://youtu.be/agDMOLMUJ5c?t=811" target="_blank" rel="noopener">楽天アフィリエイトに登録する（13:31から）</a></span></li>
+    </ul>
+  </section>
+
+  <article class="recipe" id="r3-1" aria-labelledby="r3-1-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>3-1</strong></div>
+      <div><h3 id="r3-1-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">発信メモを作る</h3><span class="tag">動画で実演</span><span class="when">最初に1回</span></div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>Museで新しいチャットを作り、名前を「スレッズ」にします。</span></li>
+          <li><span>質問が1つずつ届くので、普段の言葉で答えます。</span></li>
+          <li><span>「発信メモ」ができたら、違うところがないか確認します。</span></li>
+        </ol>
+        <p class="why">きれいな文章で答えなくて大丈夫です。普段の話し方が伝わるほうが、自分らしい投稿になります。住所や勤め先、保育園の名前は書かないでくださいね。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「スレッズ」のチャットで送る</span>
+        
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 3-1｜プロンプト</span><button class="copy" type="button" data-target="text-3-1">コピーする</button></div>
+          <pre id="text-3-1" tabindex="0">これから、スレッズで楽天の商品を紹介する発信を手伝ってください。
+最初に、私のことを覚えてもらうための「発信メモ」を一緒に作ります。
+
+【進め方】
+質問は1回に1つだけ。私が答えてから、次に進んでください。
+「わからない」と答えたら、例を3つ出してください。
+
+【質問】
+1. 今の暮らしと、毎日の中で「面倒だな」と感じることは何ですか？
+2. どんな人の役に立ちたいですか？
+3. ふだん、友達にはどんな話し方をしますか？ 使いたくない言葉はありますか？
+
+【答えがそろったら】
+次の5つを「発信メモ」としてまとめてください。
+・誰に届けるか
+・どんな困りごとを助けるか
+・紹介する商品のジャンル
+・話し方
+・書かないこと（使っていない商品を使ったように書かない、効果を言い切らない、を必ず入れる）
+
+私が話していない経験や実績は、足さないでください。</pre>
+        </div>
+        <p class="toast" id="toast-3-1" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r3-1">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r3-2" aria-labelledby="r3-2-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>3-2</strong></div>
+      <div><h3 id="r3-2-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">困りごとを調べる</h3><span class="tag">動画で実演</span><span class="when">商品を選ぶ前に</span></div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>送ると、困りごとが5つ出てきます。「これ、分かる！」と思うものを1つ選びます。</span></li>
+          <li><span>「楽天市場で検索する言葉」をコピーして、楽天アフィリエイトの画面で商品を探します。</span></li>
+          <li><span>商品の特徴を2〜3個メモして、紹介リンクを作っておきます。</span></li>
+        </ol>
+        <p class="why">売れている商品からではなく、困りごとから探すと、「私のことだ」と思ってもらえる投稿になります。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「スレッズ」のチャットで送る</span>
+        
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 3-2｜プロンプト</span><button class="copy" type="button" data-target="text-3-2">コピーする</button></div>
+          <pre id="text-3-2" tabindex="0">発信メモの「届ける人」が、毎日の中で困っていることをWebで調べてください。
+
+困りごとを5つ、次の形で出してください。
+番号／どんな場面で困っているか／助けになりそうな商品の種類／楽天市場で検索する言葉／参考にしたページのリンク
+
+・売れている商品からではなく、困りごとから考える。
+・医療や健康の悩みは入れない。
+・確認できないことは書かない。
+
+最後に「自分も分かる、と思う番号はどれですか？」と聞いてください。</pre>
+        </div>
+        <p class="toast" id="toast-3-2" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r3-2">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r3-3" aria-labelledby="r3-3-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>3-3</strong></div>
+      <div><h3 id="r3-3-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">投稿を1本作る</h3><span class="tag">動画で実演</span><span class="when">投稿を作るとき</span></div>
+      <img class="chibi-side" src="img/yura_chibi_02_point.webp" alt="スマホの画面を指さすゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>［　］に、困りごとの番号、商品名、特徴、感想を入れて送ります。</span></li>
+          <li><span>1行目の案が3つ出るので、1つ選びます。</span></li>
+          <li><span>できた文章を自分の言葉に直して、リンクを入れて投稿します。</span></li>
+        </ol>
+        <p class="why">使ったことがない商品は、「ない」と書いて大丈夫です。使ったように見せず、「気になっている」と正直に書いてもらえます。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「スレッズ」のチャットで送る</span>
+        <p class="why">黄色の［　］の中は、自分の内容に書きかえてから送ってください。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 3-3｜プロンプト</span><button class="copy" type="button" data-target="text-3-3">コピーする</button></div>
+          <pre id="text-3-3" tabindex="0">スレッズの投稿を1本作ってください。
+
+・困りごと：<mark>［3］</mark>番
+・紹介する商品：<mark>［商品名］</mark>
+・商品ページで確認した特徴：<mark>［特徴を2〜3個］</mark>
+・使ったことがあるか：<mark>［ある／ない］</mark>
+・気になった理由や感想：<mark>［ひと言］</mark>
+
+【作り方】
+まず、1行目の案を3つだけ見せてください。私が選んでから、続きを書いてください。
+
+【投稿の形】
+1つ目の投稿：困りごとの場面が思い浮かぶ文。150字以内。商品名は出さない
+2つ目の投稿（1つ目への返信）：商品の紹介。特徴と、買う前に知っておきたいことを1つ。最初に「#PR」、最後に「（ここにリンク）」と入れる
+
+・使っていない商品は「気になっている」と正直に書く。
+・価格や「今だけ」のように、変わりやすいことは書かない。
+・投稿はしない。下書きまで。</pre>
+        </div>
+        <p class="toast" id="toast-3-3" aria-live="polite"></p>
+      </div>
+      <div class="block"><h3>投稿する前のチェックリスト</h3><ul class="checks">
+  <li><span>「#PR」が入っている</span></li>
+  <li><span>使っていない商品を、使ったように書いていない</span></li>
+  <li><span>「（ここにリンク）」を、自分の紹介リンクに変えた</span></li>
+  <li><span>「私なら、こうは言わない」というところを直した</span></li>
+</ul></div>
+      <label class="done"><input type="checkbox" data-key="r3-3">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r3-4" aria-labelledby="r3-4-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>3-4</strong></div>
+      <div><h3 id="r3-4-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">毎晩、下書きを届けてもらう</h3><span class="tag">動画で実演</span><span class="when">週に1回、商品を入れかえる</span></div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      <div class="block"><h3>1週間の投稿の分け方</h3><ul class="week"><li class="on"><b>月</b>商品</li><li class=""><b>火</b>日常</li><li class="on"><b>水</b>商品</li><li class=""><b>木</b>日常</li><li class="on"><b>金</b>商品</li><li class=""><b>土</b>日常</li><li class=""><b>日</b>日常</li></ul>
+      <p class="cap">商品＝おすすめを紹介する日／日常＝「わかる」と思ってもらえる話をする日</p></div>
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>［　］に、今週紹介する商品を3つ入れて送ります。</span></li>
+          <li><span>「毎日くり返す設定」になっているか、次に届く日時と一緒に確認します。</span></li>
+          <li><span>夜に下書きが届いたら、確認して、直してから投稿します。</span></li>
+        </ol>
+        <p class="why">商品が決まったら、次の週からは「今週の商品はこの3つに変えてください」と送るだけで大丈夫です。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「スレッズ」のチャットで送る</span>
+        <p class="why">黄色の［　］の中は、自分の内容に書きかえてから送ってください。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 3-4｜プロンプト</span><button class="copy" type="button" data-target="text-3-4">コピーする</button></div>
+          <pre id="text-3-4" tabindex="0">これから毎日、夜9時に、スレッズの下書きを1本届けてください。1回だけではなく、毎日くり返すタスクとして登録してください。
+
+【今週紹介する商品】
+1. <mark>［商品名／特徴／使ったことがあるか］</mark>
+2. <mark>［商品名／特徴／使ったことがあるか］</mark>
+3. <mark>［商品名／特徴／使ったことがあるか］</mark>
+
+【曜日ごとの内容】
+・月、水、金：上の商品から1つを紹介する
+・火、木、土、日：商品は出さず、届ける人が「わかる」と思う毎日の出来事か、小さな工夫を書く
+
+【守ること】
+・発信メモと、さっきの投稿の形を守る。
+・最近の投稿と、書き出しや内容が重ならないようにする。
+・私が話していない体験を作らない。出来事が必要なときは「（ここに自分の体験を入れる）」と書く。
+・途中で私の返事を待たずに、下書きまで仕上げる。
+・スレッズへの投稿はしない。
+
+登録できたら、「毎日くり返す設定になっているか」と「次に届く日時」を教えてください。</pre>
+        </div>
+        <p class="toast" id="toast-3-4" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r3-4">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r3-5" aria-labelledby="r3-5-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>3-5</strong></div>
+      <div><h3 id="r3-5-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">週に1回、振り返る</h3><span class="tag">動画で実演</span><span class="when">最初に1回</span></div>
+      <img class="chibi-side" src="img/yura_chibi_04_check.webp" alt="チェックリストを持ってグッドサインをするゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>［　］に、自分のスレッズのアカウント名を入れて送ります。</span></li>
+          <li><span>日曜日の朝に届いたら、来週試すことを1つだけ決めます。</span></li>
+        </ol>
+        <p class="why">一度に全部を変えると、何がよかったのか分からなくなります。変えるのは、1週間に1つで十分です。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「スレッズ」のチャットで送る</span>
+        <p class="why">黄色の［　］の中は、自分の内容に書きかえてから送ってください。</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 3-5｜プロンプト</span><button class="copy" type="button" data-target="text-3-5">コピーする</button></div>
+          <pre id="text-3-5" tabindex="0">毎週日曜日の朝10時に、1週間の振り返りを届けてください。毎週くり返すタスクとして登録してください。
+
+私のスレッズのアカウント：<mark>［@アカウント名］</mark>
+
+【内容】
+1. よく見られた投稿と、あまり見られなかった投稿を1つずつ。何を見て判断したかも書く
+2. 2つの違いとして考えられること。言い切らず「かもしれない」で書く
+3. 来週試すことを1つだけ
+4. 来週取り上げる困りごとの案を3つと、楽天市場で検索する言葉
+
+数字が見られないときは、作らずに「表示回数を教えてください」と書いてください。
+
+登録できたら、次に届く日時を教えてください。</pre>
+        </div>
+        <p class="toast" id="toast-3-5" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r3-5">ここまでできた</label>
+    </div>
+  </article>
+
+  <article class="recipe" id="r3-6" aria-labelledby="r3-6-title">
+    <div class="recipe-head">
+      <div class="num"><span>RECIPE</span><strong>3-6</strong></div>
+      <div><h3 id="r3-6-title" style="display:block;font-size:clamp(20px,4vw,26px);letter-spacing:0">プロフィールとアイコンを作る</h3><span class="tag plus">特典だけ</span><span class="when">アカウントを整えるとき</span></div>
+      <img class="chibi-side" src="img/yura_chibi_03_idea.webp" alt="ひらめいた顔のゆら" width="520" height="900" loading="lazy">
+    </div>
+    <div class="recipe-body">
+      
+      <div class="block">
+        <h3>使い方</h3>
+        <ol class="method">
+          <li><span>RECIPE 3-1の「発信メモ」ができてから送ります。</span></li>
+          <li><span>名前と自己紹介を選んで、スレッズのプロフィールに貼ります。</span></li>
+          <li><span>アイコンの画像を保存して、設定します。</span></li>
+        </ol>
+        <p class="why">名前を見ただけで、何を発信している人か分かるようにしておくと、フォローしてもらいやすくなります。</p>
+      </div>
+      <div class="block">
+        <span class="where">Museの「スレッズ」のチャットで送る</span>
+        
+        <div class="prompt">
+          <div class="prompt-head"><span>RECIPE 3-6｜プロンプト</span><button class="copy" type="button" data-target="text-3-6">コピーする</button></div>
+          <pre id="text-3-6" tabindex="0">発信メモをもとに、スレッズのプロフィールを作ってください。
+
+1. 名前を3案：何を発信している人か、一目で分かるもの
+2. 自己紹介を2案：150字以内。誰の、どんな困りごとに役立つかを最初に書く
+3. アイコンの画像を1枚：正方形。顔は出さず、後ろ姿か横顔のやさしいイラスト。文字は入れない。丸く切り抜いても欠けないように、人物は真ん中に置く
+
+本名や、住んでいる場所が分かる言葉は入れないでください。</pre>
+        </div>
+        <p class="toast" id="toast-3-6" aria-live="polite"></p>
+      </div>
+      
+      <label class="done"><input type="checkbox" data-key="r3-6">ここまでできた</label>
+    </div>
+  </article>
+</div>
+
+  <p class="small">※このページは2026年12月29日時点の内容です。Muse、Canva、BOOTH、スレッズ、楽天アフィリエイトの画面やルールは変わることがあります。始める前に、公式の案内を確認してください。懸賞の当選や、販売、収益を約束するものではありません。</p>
+
+  <section class="closing" aria-labelledby="bye">
+    <h2 id="bye">最後まで見てくださって、ありがとうございます</h2>
+    <p>このチャンネルでは、2児ママの私がやってきた在宅副業や、AIを使って稼げる副業の最新情報をお届けしていきます。</p>
+    <p>使ってみた感想や、「ここが分からなかった」ということがあれば、ぜひ動画のコメント欄で教えてください。ひとつずつ読ませていただいています。</p>
+    <p>Museに任せられることが増えるほど大事になるのが、「誰に、何を届けるか」を決める力です。その力を育てていくのにぴったりなのがインスタ。写真やリールで自分の想いまで伝えられるので、続けた分だけ発信のスキルが積み上がっていきますよ。</p>
+    <p>公式LINEで、この画像の「<b>こちらをタップ</b>」を押してみてくださいね！</p>
+    <div class="line-cta">
+      <a class="line-banner" href="https://utage-system.com/line/open/DiKlWtTBWHQ1?mtid=vOQH2rKXSEsv" target="_blank" rel="noopener"><img src="img/yura_line_insta_kyoumi.webp" alt="AI×インスタで収益化する方法 興味あります！こちらをタップ" width="781" height="390" loading="lazy"></a>
+      <p class="arrow" aria-hidden="true">▼</p>
+    </div>
+    <p><b>公式LINE限定</b>で、こちらの「<b>AI×インスタ ゼロからの完全ロードマップ</b>」の記事をプレゼントしています！</p>
+    <div class="line-cta">
+      <a class="line-banner" href="https://utage-system.com/line/open/DiKlWtTBWHQ1?mtid=vOQH2rKXSEsv" target="_blank" rel="noopener"><img src="img/yura_insta_roadmap.webp" alt="AI×インスタ ゼロからの完全ロードマップ" width="892" height="501" loading="lazy"></a>
+      <a class="line-btn" href="https://utage-system.com/line/open/DiKlWtTBWHQ1?mtid=vOQH2rKXSEsv" target="_blank" rel="noopener">公式LINEで受け取る</a>
+    </div>
+    <img class="chibi-family" src="img/yura_chibi_05_family.webp" alt="手を振るゆらと息子2人" width="720">
+  </section>
+
+<footer>YURA AI ZAITAKU</footer>
+</main>
+
+<script>
+(function(){
+  function selectText(el){
+    var r=document.createRange(); r.selectNodeContents(el);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-target');
+      var pre=document.getElementById(id);
+      var toast=document.getElementById(id.replace('text','toast'));
+      var msg=btn.getAttribute('data-toast')||'Museに貼り付けて送ってください。';
+      var text=pre.textContent;
+      function ok(){btn.textContent='コピーしました';toast.textContent=msg;setTimeout(function(){btn.textContent='コピーする';},2200);}
+      function ng(){selectText(pre);toast.textContent='自動でコピーできなかったので、選択した文字をコピーしてください。';}
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,ng);}else{ng();}
+      }catch(e){ng();}
+    });
+  });
+
+  /* 「ここまでできた」のチェックを、このブラウザに覚えておく */
+  var KEY='yura-muse-recipe-done';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  function paint(){
+    document.querySelectorAll('.index a[data-key]').forEach(function(a){
+      a.classList.toggle('is-done',!!state[a.getAttribute('data-key')]);
+    });
+  }
+  document.querySelectorAll('.done input').forEach(function(cb){
+    var k=cb.getAttribute('data-key');
+    cb.checked=!!state[k];
+    cb.addEventListener('change',function(){
+      state[k]=cb.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<script>
+/* タブの切り替え。#paper や #r2-3 のようなリンクで開いても、正しいタブを表示する */
+(function(){
+  document.documentElement.classList.add('js');
+  var nav=document.querySelector('.tabs'),tabs=[].slice.call(nav.querySelectorAll('a'));
+  var panels=tabs.map(function(t){return document.getElementById(t.hash.slice(1));});
+  nav.setAttribute('role','tablist');
+  tabs.forEach(function(t,i){
+    t.setAttribute('role','tab');t.setAttribute('aria-controls',panels[i].id);
+    panels[i].setAttribute('role','tabpanel');panels[i].setAttribute('aria-labelledby',t.id);
+  });
+  function show(n){
+    tabs.forEach(function(t,i){
+      t.setAttribute('aria-selected',i===n?'true':'false');t.tabIndex=i===n?0:-1;panels[i].hidden=i!==n;
+    });
+  }
+  function open(){
+    var el=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var n=-1;
+    if(el){panels.forEach(function(p,i){if(p===el||p.contains(el))n=i;});}
+    if(n<0){if(!location.hash)show(0);return;}
+    show(n);
+    el.scrollIntoView({block:'start'});
+  }
+  nav.addEventListener('keydown',function(e){
+    var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0,i=tabs.indexOf(document.activeElement);
+    if(!d||i<0)return;
+    e.preventDefault();var t=tabs[(i+d+tabs.length)%tabs.length];t.click();t.focus({preventScroll:true});
+  });
+  show(0);open();
+  window.addEventListener('hashchange',open);
+})();
+</script>
+<!-- checklist-tap:start -->
+<style>
+.check li[data-ck],.checks li[data-ck]{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.check li[data-ck]::before,.checks li[data-ck]::before{transition:background-color .15s}
+.check li.is-done::before,.checks li.is-done::before{background-color:var(--ck-color,#F4B400)!important;border-color:var(--ck-color,#F4B400)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:85%!important}
+.check li.is-done > b,.check li.is-done > strong,.checks li.is-done > b,.checks li.is-done > strong{opacity:.7}
+.check li[data-ck]:focus-visible,.checks li[data-ck]:focus-visible{outline:2px solid var(--ck-color,#F4B400);outline-offset:3px;border-radius:6px}
+</style>
+<script>
+(function(){
+  var KEY = "ck:" + location.pathname;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  var items = document.querySelectorAll(".check li, .checks li");
+  Array.prototype.forEach.call(items, function(li, i){
+    if (li.querySelector("input")) return;
+    var id = String(i);
+    li.setAttribute("data-ck", id);
+    li.setAttribute("role", "checkbox");
+    li.setAttribute("tabindex", "0");
+    try {
+      var c = getComputedStyle(li, "::before").borderTopColor;
+      if (c && c !== "rgba(0, 0, 0, 0)") li.style.setProperty("--ck-color", c);
+    } catch (e) {}
+    function render(){
+      var on = !!saved[id];
+      li.classList.toggle("is-done", on);
+      li.setAttribute("aria-checked", on ? "true" : "false");
+    }
+    function toggle(ev){
+      if (ev && ev.target && ev.target.closest && ev.target.closest("a,button,input")) return;
+      saved[id] = !saved[id];
+      if (!saved[id]) delete saved[id];
+      save(); render();
+    }
+    li.addEventListener("click", toggle);
+    li.addEventListener("keydown", function(ev){
+      if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); toggle(ev); }
+    });
+    render();
+  });
+})();
+</script>
+<!-- checklist-tap:end -->
+</body>
+</html>
